@@ -16,10 +16,10 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 - `src/layouts/ArticleLayout.astro` — article template (top disclosure, breadcrumbs, sticky CTA, JSON-LD Article/BreadcrumbList/ItemList/FAQPage/Review).
 - `src/pages/fireflies-vs-otter.astro` — flagship article; copy it for new pages.
 - `docs/KEYWORD_PLAN.md` — the 20-page plan.
-- `scripts/indexnow.mjs` — IndexNow pinger, inactive until you add this site's own key (see file header).
+- `scripts/indexnow.mjs` — IndexNow pinger (`npm run indexnow -- <urls>` or `-- --all`).
 
 ## Before launch (TODO)
-1. Create the Cloudflare Pages project, then replace `https://example.pages.dev` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.
+1. (Done) Canonical is `https://bv-inovations.pages.dev` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`, `scripts/indexnow.mjs`.
 2. Resolve the remaining `verify` figures in `src/data/tools.ts` (list via `unverifiedFigures()`); figures were browser-verified on 2026-12-05.
 3. Apply to the affiliate programs and paste tracked links into `affiliate.ts`; set `contactEmail` in `site.ts`.
 4. Rename the brand if wanted; regenerate `public/og-default.png`.

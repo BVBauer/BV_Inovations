@@ -4,9 +4,9 @@ export const SITE = {
   tagline: 'Independent AI meeting assistant and note-taker comparisons, with every figure tied to a vendor page and a check date.',
   description:
     'Compare AI meeting assistants and note-takers — Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai — with pricing and limits checked against each vendor’s own pages.',
-  // TODO: set the real Cloudflare Pages URL. Keep in sync with `site` in astro.config.mjs, public/robots.txt, public/llms.txt.
-  url: 'https://example.pages.dev',
-  contactEmail: 'hello@example.com', // placeholder
+  // Live Cloudflare Pages URL. Keep in sync with `site` in astro.config.mjs, public/robots.txt, public/llms.txt, scripts/indexnow.mjs.
+  url: 'https://bv-inovations.pages.dev',
+  contactEmail: 'celtbauer@gmail.com',
 };
 
 // FTC one-sentence disclosure — shown at the TOP of every page.

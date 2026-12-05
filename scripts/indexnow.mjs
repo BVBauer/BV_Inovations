@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 /**
- * IndexNow pinger (no dependencies). NOT ACTIVE until you set up a key:
- *   1. Generate a key (8–128 hex chars) and create public/<KEY>.txt containing exactly the key.
- *   2. Set HOST (the real Cloudflare Pages host) and KEY below.
+ * IndexNow pinger (no dependencies). Key file: public/15d059b98c0aeab194eceeb9b585f6f0.txt (public by design).
  * Usage:
- *   node scripts/indexnow.mjs https://HOST/page-a/ https://HOST/page-b/
+ *   node scripts/indexnow.mjs https://bv-inovations.pages.dev/page-a/ https://bv-inovations.pages.dev/page-b/
  *   node scripts/indexnow.mjs --all     # every URL in dist/sitemap-0.xml (run `npm run build` first)
  * Prints the HTTP status; 200 or 202 = accepted.
  */
@@ -12,15 +10,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HOST = 'example.pages.dev'; // TODO: real host
-const KEY = '';                   // TODO: this site's own IndexNow key (do not reuse another site's key)
+const HOST = 'bv-inovations.pages.dev';
+const KEY = '15d059b98c0aeab194eceeb9b585f6f0';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 
-if (!KEY || HOST === 'example.pages.dev') {
-  console.error('IndexNow is not configured: set HOST and KEY in scripts/indexnow.mjs and add public/<KEY>.txt first.');
-  process.exit(2);
-}
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 
