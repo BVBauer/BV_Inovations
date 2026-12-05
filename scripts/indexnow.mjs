@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * IndexNow pinger (no dependencies). Key file: public/15d059b98c0aeab194eceeb9b585f6f0.txt (public by design).
+ * IndexNow pinger (no dependencies). Key file: public/916b5ac6e36d4a35b71ef58642772f66.txt (public by design).
  * Usage:
  *   node scripts/indexnow.mjs https://bv-inovations.pages.dev/page-a/ https://bv-inovations.pages.dev/page-b/
  *   node scripts/indexnow.mjs --all     # every URL in dist/sitemap-0.xml (run `npm run build` first)
@@ -11,7 +11,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HOST = 'bv-inovations.pages.dev';
-const KEY = '15d059b98c0aeab194eceeb9b585f6f0';
+const KEY = '916b5ac6e36d4a35b71ef58642772f66';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 

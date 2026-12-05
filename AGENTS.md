@@ -24,5 +24,5 @@ Full documentation: https://docs.astro.build
 - The FTC sentence lives in `src/config/site.ts` (`DISCLOSURE_SENTENCE`); the site name is `SITE.name` there.
 - Article titles use the three formats in `docs/KEYWORD_PLAN.md`.
 - Never put tokens in the git remote URL or git config; push with a one-off `http.extraHeader` (see README).
-- IndexNow: key `15d059b98c0aeab194eceeb9b585f6f0` (public; file `public/15d059b98c0aeab194eceeb9b585f6f0.txt`), host `bv-inovations.pages.dev`. After `git push origin main`, wait 60 seconds for the Cloudflare deploy, then run `npm run indexnow -- <new page URLs>` (or `-- --all` after a build). HTTP 200/202 = accepted.
+- IndexNow: key `916b5ac6e36d4a35b71ef58642772f66` (public; file `public/916b5ac6e36d4a35b71ef58642772f66.txt`), host `bv-inovations.pages.dev`. After `git push origin main`, wait 60 seconds for the Cloudflare deploy, then run `npm run indexnow -- <new page URLs>` (or `-- --all` after a build). HTTP 200/202 = accepted.
 - Canonical URL: `https://bv-inovations.pages.dev`; contact email `celtbauer@gmail.com` (both in `src/config/site.ts`).
