@@ -1,11 +1,11 @@
-// Placeholder brand — change `name` here and it updates everywhere (header, footer, schema, titles).
+// Brand — change `name` here and it updates everywhere (header, footer, schema, titles). Spelling of the domain is "sightplain" (not plainsight).
 export const SITE = {
-  name: 'NoteTakerCompare',
-  tagline: 'Independent AI meeting assistant and note-taker comparisons, with every figure tied to a vendor page and a check date.',
+  name: 'PlainSight Notes',
+  tagline: 'Honest, data-backed comparisons of AI meeting assistants and note-takers.',
   description:
     'Compare AI meeting assistants and note-takers — Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai — with pricing and limits checked against each vendor’s own pages.',
-  // Live Cloudflare Pages URL. Keep in sync with `site` in astro.config.mjs, public/robots.txt, public/llms.txt, scripts/indexnow.mjs.
-  url: 'https://bv-inovations.pages.dev',
+  // Live site URL (custom domain on the bv-inovations Cloudflare Pages project). Keep in sync with `site` in astro.config.mjs, public/robots.txt, public/llms.txt, scripts/indexnow.mjs.
+  url: 'https://www.sightplainreviews.com',
   contactEmail: 'celtbauer@gmail.com',
 };
 

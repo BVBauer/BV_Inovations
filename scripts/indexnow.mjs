@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * IndexNow pinger (no dependencies). Key file: public/916b5ac6e36d4a35b71ef58642772f66.txt (public by design).
+ * IndexNow pinger (no dependencies). Key file: public/da03537d86da4c0290e4471931b3406f.txt (public by design).
  * Usage:
- *   node scripts/indexnow.mjs https://bv-inovations.pages.dev/page-a/ https://bv-inovations.pages.dev/page-b/
+ *   node scripts/indexnow.mjs https://www.sightplainreviews.com/page-a/ https://www.sightplainreviews.com/page-b/
  *   node scripts/indexnow.mjs --all     # every URL in dist/sitemap-0.xml (run `npm run build` first)
  * Prints the HTTP status; 200 or 202 = accepted.
  */
@@ -10,8 +10,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HOST = 'bv-inovations.pages.dev';
-const KEY = '916b5ac6e36d4a35b71ef58642772f66';
+const HOST = 'www.sightplainreviews.com';
+const KEY = 'da03537d86da4c0290e4471931b3406f';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 

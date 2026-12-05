@@ -22,4 +22,4 @@ Fireflies.ai or Otter.ai for your meeting notes? We read both pricing pages in a
 
 Always confirm prices on the vendor's page before buying.
 
-Full comparison, with sources and check dates: https://bv-inovations.pages.dev/fireflies-vs-otter/
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fireflies-vs-otter/

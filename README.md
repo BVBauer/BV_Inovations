@@ -1,4 +1,4 @@
-# NoteTakerCompare (placeholder name) — Astro + Tailwind affiliate comparison site
+# PlainSight Notes — Astro + Tailwind affiliate comparison site
 
 Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-takers: Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai. Node >= 22.
 
@@ -20,7 +20,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 - `scripts/indexnow.mjs` — IndexNow pinger (`npm run indexnow -- <urls>` or `-- --all`).
 
 ## Before launch (TODO)
-1. (Done) Canonical is `https://bv-inovations.pages.dev` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`, `scripts/indexnow.mjs`.
+1. (Done) Canonical is `https://www.sightplainreviews.com` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`, `scripts/indexnow.mjs`.
 2. Resolve the remaining `verify` figures in `src/data/tools.ts` (list via `unverifiedFigures()`); figures were browser-verified on 2026-12-05.
 3. Apply to the affiliate programs and paste tracked links into `affiliate.ts`; set `contactEmail` in `site.ts`.
 4. Rename the brand if wanted; regenerate `public/og-default.png`.

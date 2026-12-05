@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bv-inovations.pages.dev/sitemap-index.xml
+Sitemap: https://www.sightplainreviews.com/sitemap-index.xml

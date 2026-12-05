@@ -1,13 +1,13 @@
-# NoteTakerCompare
+# PlainSight Notes
 > Independent comparisons of AI meeting assistants and note-takers (Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai). Pricing is read from vendors' official pages, with a source URL and check date; anything unconfirmed is flagged "verify". Affiliate links are marked rel="sponsored nofollow".
 
 ## Key pages
-- [Home / comparison matrix](https://bv-inovations.pages.dev/)
-- [All comparisons](https://bv-inovations.pages.dev/comparisons/)
-- [Fireflies vs Otter](https://bv-inovations.pages.dev/fireflies-vs-otter/)
-- [Alternatives roundups](https://bv-inovations.pages.dev/alternatives/)
-- [Reviews](https://bv-inovations.pages.dev/reviews/)
-- [Buyer guides](https://bv-inovations.pages.dev/guides/)
-- [Meeting Notes ROI Calculator (free)](https://bv-inovations.pages.dev/tools/meeting-roi-calculator/)
-- [AI Note-Taker Free Tier Checker (free)](https://bv-inovations.pages.dev/tools/free-tier-checker/)
-- [Affiliate disclosure](https://bv-inovations.pages.dev/affiliate-disclosure/)
+- [Home / comparison matrix](https://www.sightplainreviews.com/)
+- [All comparisons](https://www.sightplainreviews.com/comparisons/)
+- [Fireflies vs Otter](https://www.sightplainreviews.com/fireflies-vs-otter/)
+- [Alternatives roundups](https://www.sightplainreviews.com/alternatives/)
+- [Reviews](https://www.sightplainreviews.com/reviews/)
+- [Buyer guides](https://www.sightplainreviews.com/guides/)
+- [Meeting Notes ROI Calculator (free)](https://www.sightplainreviews.com/tools/meeting-roi-calculator/)
+- [AI Note-Taker Free Tier Checker (free)](https://www.sightplainreviews.com/tools/free-tier-checker/)
+- [Affiliate disclosure](https://www.sightplainreviews.com/affiliate-disclosure/)
