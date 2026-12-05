@@ -4,7 +4,7 @@ const { items } = Astro.props;
 ---
 <section aria-labelledby="faq-h" class="my-8">
   <h2 id="faq-h">Frequently asked questions</h2>
-  <div class="divide-y divide-slate-200 rounded-lg border border-slate-200">
+  <div class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
     {items.map((f) => (
       <details class="group p-4">
         <summary class="cursor-pointer font-semibold text-slate-900">{f.q}</summary>

@@ -2,7 +2,7 @@
 interface Props { title: string; pros: string[]; cons: string[] }
 const { title, pros, cons } = Astro.props;
 ---
-<section class="my-6 rounded-xl border border-slate-200 p-4 sm:p-5" aria-label={`${title} pros and cons`}>
+<section class="my-6 rounded-xl border border-slate-200 bg-white shadow-warm p-4 sm:p-5" aria-label={`${title} pros and cons`}>
   <h3 class="!mt-0 mb-3 text-lg font-semibold text-slate-900">{title}: pros &amp; cons</h3>
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-4">

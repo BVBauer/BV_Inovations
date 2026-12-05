@@ -6,7 +6,7 @@ const { items, emptyTitle, emptyText } = Astro.props;
 {items.length > 0 ? (
   <ul class="mt-6 grid gap-4 sm:grid-cols-2">
     {items.map((a) => (
-      <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+      <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
         <h2 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h2>
         <p class="mt-1 text-sm text-slate-600">{a.description}</p>
         <p class="mt-2 text-xs text-slate-500">Published <time datetime={a.date}>{a.date}</time></p>

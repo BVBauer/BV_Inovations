@@ -1,18 +1,74 @@
 @import "tailwindcss";
 
+/*
+ * PlainSight Notes — warm editorial palette. Tokens only here; components use utility classes so pages made by the
+ * daily routine inherit the look. Rules are documented in AGENTS.md ("Visual design").
+ * Existing utility names (brand-*, slate-*, amber-*, emerald-*, rose-*) are REMAPPED to the palette below, so
+ * `text-slate-900` = heading charcoal, `border-slate-200` = warm stone border, `bg-brand-600` = forest sage, etc.
+ */
 @theme {
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9eaff;
-  --color-brand-600: #1f5fd1;
-  --color-brand-700: #1a4dab;
-  --color-brand-900: #10294f;
+  /* Surfaces */
+  --color-linen: #FAF8F5;        /* page background */
+  --color-wash: #F4EFE6;         /* hero gradient start (to linen) */
+  --color-card: #FFFFFF;         /* cards and tables */
+  --color-line: #E7E2D8;         /* warm stone borders */
+  --color-row: #F7F4EE;          /* alternating table rows */
+
+  /* Primary: forest sage (CTA buttons, links, nav highlights, brand icons, calculator controls) */
+  --color-brand-50: #EFF4F1;
+  --color-brand-100: #DCE8E2;
+  --color-brand-600: #2E5A4C;
+  --color-brand-700: #23473C;    /* hover */
+  --color-brand-900: #1F3D33;    /* dark sage: table headers */
+
+  /* Secondary: terracotta (winner / Best pills, callout borders). Never use terra-500 as small text (3.5:1). */
+  --color-terra-50: #FEF6F0;
+  --color-terra-200: #F1D5C5;
+  --color-terra-500: #C26D4A;
+  --color-terra-700: #9A4B2C;    /* AA text on terra-50 (5.8:1) */
+
+  /* Neutrals: headings #1E293B (slate-900), body #475569 (slate-600) */
+  --color-slate-50: #F7F4EE;
+  --color-slate-100: #F0EBE1;
+  --color-slate-200: #E7E2D8;
+  --color-slate-300: #D6CFC1;
+  --color-slate-500: #5B6A7E;    /* AA on linen/white/row tint */
+  --color-slate-900: #1E293B;
+
+  /* Warm remaps for status/notice colors */
+  --color-amber-50: #FEF6F0;
+  --color-amber-200: #F6DFC9;
+  --color-amber-300: #E8B98F;
+  --color-amber-900: #7A3E22;
+  --color-emerald-50: #EFF4F1;
+  --color-emerald-100: #DCE8E2;
+  --color-emerald-200: #C5D8CF;
+  --color-emerald-800: #23473C;
+  --color-emerald-900: #1F3D33;
+  --color-emerald-950: #172E26;
+  --color-rose-50: #FBF1EC;
+  --color-rose-100: #F6DDD2;
+  --color-rose-200: #EBC4B2;
+  --color-rose-800: #8F3F26;
+  --color-rose-900: #7A3320;
+  --color-rose-950: #5C2515;
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+@utility shadow-warm { box-shadow: 0 1px 2px rgb(60 45 25 / 0.05), 0 6px 18px rgb(60 45 25 / 0.06); }
+@utility shadow-warm-lg { box-shadow: 0 2px 4px rgb(60 45 25 / 0.06), 0 12px 28px rgb(60 45 25 / 0.10); }
+
 html { scroll-behavior: smooth; }
-body { @apply bg-white text-slate-800 antialiased; }
+body { @apply bg-linen text-slate-600 antialiased; }
+h1, h2, h3, h4 { @apply text-slate-900; }
+:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+input, select { accent-color: var(--color-brand-600); background-color: var(--color-card); }
+input:focus, select:focus { outline: none; border-color: var(--color-brand-600); box-shadow: 0 0 0 3px rgb(46 90 76 / 0.2); }
+summary { @apply rounded; }
+
 .prose-article h2 { @apply mt-10 mb-3 text-2xl font-bold text-slate-900 scroll-mt-24; }
 .prose-article h3 { @apply mt-6 mb-2 text-lg font-semibold text-slate-900; }
 .prose-article p { @apply my-4 leading-7; }
 .prose-article ul { @apply my-4 list-disc pl-6 space-y-1; }
-.prose-article a:not(.btn) { @apply text-brand-600 underline underline-offset-2; }
+.prose-article a:not(.btn) { @apply text-brand-600 underline underline-offset-2 hover:text-brand-700; }

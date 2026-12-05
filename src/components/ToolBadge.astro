@@ -1,0 +1,16 @@
+---
+/** Small colored initial badge for a tool. Muted, distinct colors (white text ≥ 4.6:1). Unknown ids get a neutral sage. */
+interface Props { tool: string; name?: string; size?: 'sm' | 'md'; class?: string }
+const { tool, name = tool, size = 'sm', class: className = '' } = Astro.props;
+const COLORS: Record<string, string> = {
+  fireflies: '#8A6D3B', // ochre
+  otter: '#3F6C8C',     // steel blue
+  tldv: '#7A5C8E',      // plum
+  fathom: '#3E7F7A',    // teal
+  readai: '#8B5E4B',    // clay brown
+};
+const bg = COLORS[tool] ?? '#2E5A4C';
+const initial = name.trim().charAt(0).toUpperCase();
+const dim = size === 'md' ? 'h-7 w-7 text-sm' : 'h-6 w-6 text-xs';
+---
+<span aria-hidden="true" class:list={['inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white ring-2 ring-white/70', dim, className]} style={`background-color:${bg}`}>{initial}</span>

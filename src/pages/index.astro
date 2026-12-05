@@ -6,6 +6,12 @@ import { TOOLS, CHECKED } from '../data/tools';
 import { articlesOfType } from '../data/articles';
 import { SITE } from '../config/site';
 
+const svg = (d: string) => `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const trust = [
+  { text: 'Prices Verified Directly From Vendor Pages', icon: svg('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>') },
+  { text: 'Zero Paid Rankings', icon: svg('<path d="M12 3v18M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>') },
+  { text: 'Updated Daily', icon: svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/><path d="M12 8v4l3 2"/>') },
+];
 const title = `Best AI Meeting Assistants & Note-Takers Compared (2026) | ${SITE.name}`;
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, description: SITE.description },
@@ -27,19 +33,28 @@ const jsonLd = [
 ---
 <BaseLayout title={title} description={SITE.description} jsonLd={jsonLd}>
   <Disclosure slot="top" />
-  <main class="mx-auto max-w-5xl px-4 py-10">
-    <section class="mb-10">
+  <div class="bg-gradient-to-b from-wash to-linen">
+    <section class="mx-auto max-w-5xl px-4 pb-10 pt-12">
       <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">AI meeting assistants, compared with real pricing</h1>
       <p class="mt-4 max-w-3xl text-lg text-slate-600">{SITE.tagline} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+      <ul class="mt-8 grid list-none gap-3 sm:grid-cols-3" aria-label="Our editorial promises">
+        {trust.map((t) => (
+          <li class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-warm">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600" aria-hidden="true" set:html={t.icon}></span>
+            <span class="text-sm font-semibold text-slate-900">{t.text}</span>
+          </li>
+        ))}
+      </ul>
     </section>
-
+  </div>
+  <main class="mx-auto max-w-5xl px-4 pb-10 pt-2">
     <ComparisonMatrix tools={TOOLS} />
 
     <section class="mt-12" aria-labelledby="latest-h">
       <h2 id="latest-h" class="text-2xl font-bold text-slate-900">Latest comparisons</h2>
       <ul class="mt-4 grid gap-4 sm:grid-cols-2">
         {articlesOfType('vs', 'alt', 'review', 'guide').map((a) => (
-          <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+          <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
             <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
             <p class="mt-1 text-sm text-slate-600">{a.description}</p>
           </li>
@@ -51,7 +66,7 @@ const jsonLd = [
       <h2 id="tools-h" class="text-2xl font-bold text-slate-900">Free AI note-taker tools</h2>
       <ul class="mt-4 grid gap-4 sm:grid-cols-2">
         {articlesOfType('tool').map((a) => (
-          <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+          <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
             <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
             <p class="mt-1 text-sm text-slate-600">{a.description}</p>
           </li>

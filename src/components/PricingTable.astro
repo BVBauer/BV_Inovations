@@ -5,11 +5,12 @@ interface Props { tool: Tool; checked?: string }
 const { tool, checked = CHECKED } = Astro.props;
 const flagged = tool.plans.some((p) => p.monthly.status === 'verify' || p.yearly.status === 'verify');
 const cellText = (v: string | null) => v ?? 'Not confirmed';
+import ToolBadge from './ToolBadge.astro';
 ---
 <section class="my-6" aria-label={`${tool.name} pricing breakdown`}>
-  <h3 class="!mt-0 mb-2 text-lg font-semibold text-slate-900">{tool.name} pricing breakdown</h3>
+  <h3 class="!mt-0 mb-2 flex items-center gap-2 text-lg font-semibold text-slate-900"><ToolBadge tool={tool.id} name={tool.name} />{tool.name} pricing breakdown</h3>
   {tool.plans.length > 0 ? (
-    <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
       <table class="w-full min-w-[34rem] text-left text-sm">
         <caption class="sr-only">{tool.name} plans and prices (USD), checked {checked}</caption>
         <thead class="bg-slate-100 text-slate-700">

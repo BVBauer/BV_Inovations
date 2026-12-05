@@ -2,8 +2,15 @@
 import type { Tool, Fig } from '../data/tools';
 import { CHECKED, MATRIX_FIELDS } from '../data/tools';
 import AffiliateLink from './AffiliateLink.astro';
-interface Props { tools: Tool[]; id?: string; heading?: string }
-const { tools, id = 'matrix', heading = 'AI meeting assistant comparison matrix' } = Astro.props;
+import ToolBadge from './ToolBadge.astro';
+import WinnerBadge from './WinnerBadge.astro';
+interface Props { tools: Tool[]; id?: string; heading?: string; winners?: { tool: string; label: string }[] }
+const { tools, id = 'matrix', heading = 'AI meeting assistant comparison matrix', winners = [] } = Astro.props;
+// "Lowest entry price" pill: the tool(s) with the lowest verified entry monthly price (schemaPrice) among those shown.
+const priced = tools.filter((t) => typeof t.schemaPrice === 'number');
+const minPrice = priced.length > 1 ? Math.min(...priced.map((t) => t.schemaPrice as number)) : null;
+const lowest = new Set(priced.filter((t) => t.schemaPrice === minPrice).map((t) => t.id));
+const winnerFor = (id: string) => winners.find((w) => w.tool === id)?.label;
 const cell = (t: Tool, key: string) => t[key as keyof Tool] as unknown as Fig;
 ---
 <section id={id} aria-labelledby={`${id}-h`} class="scroll-mt-20">
@@ -11,13 +18,18 @@ const cell = (t: Tool, key: string) => t[key as keyof Tool] as unknown as Fig;
   <p class="mt-1 text-sm text-slate-600">
     USD, read from each vendor’s official pricing page (check date <time datetime={CHECKED}>{CHECKED}</time>). Cells marked <span class="rounded bg-amber-200 px-1.5 text-xs font-semibold text-amber-900">verify</span> could not be confirmed — we never guess a figure. Per-seat pricing applies where noted.
   </p>
-  <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+  <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
     <table class="w-full min-w-[44rem] text-left text-sm">
       <caption class="sr-only">Comparison of {tools.map((t) => t.name).join(', ')}</caption>
       <thead class="bg-brand-900 text-white">
         <tr>
           <th scope="col" class="sticky left-0 bg-brand-900 px-3 py-3">&nbsp;</th>
-          {tools.map((t) => <th scope="col" class="px-3 py-3">{t.name}</th>)}
+          {tools.map((t) => (
+            <th scope="col" class="px-3 py-3 align-top">
+              <span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} size="md" />{t.name}</span>
+              {winnerFor(t.id) && <span class="mt-1.5 block"><WinnerBadge>{winnerFor(t.id)}</WinnerBadge></span>}
+            </th>
+          ))}
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-200 align-top">
@@ -28,6 +40,7 @@ const cell = (t: Tool, key: string) => t[key as keyof Tool] as unknown as Fig;
               const c = cell(t, f.key);
               return (
                 <td class="px-3 py-3">
+                  {f.key === 'entryMonthly' && lowest.has(t.id) && <span class="mb-1 block"><WinnerBadge>Lowest entry price</WinnerBadge></span>}
                   {c.value !== null ? <span class="font-medium">{c.value}</span> : <span class="text-slate-500">Not confirmed</span>}
                   {c.status === 'verify' && <span class="ml-1 rounded bg-amber-200 px-1.5 py-0.5 text-xs font-semibold text-amber-900">verify</span>}
                   {c.note && <p class="mt-1 text-xs text-slate-500">{c.note}</p>}

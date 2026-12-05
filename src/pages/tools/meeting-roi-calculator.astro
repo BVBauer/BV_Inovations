@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import ToolBadge from '../../components/ToolBadge.astro';
 import { TOOLS, CHECKED } from '../../data/tools';
 import { ROI_DEFAULTS as D, AUTO, WEEKS_PER_MONTH, calcSavings, quoteVendor, vendorCells, hasPrice, fmtNum, fmtUsd } from '../../lib/calculators';
 
@@ -57,7 +58,7 @@ const faqs = [
       </select>
       <p id="billing-h" class="mt-1 text-xs text-slate-500">Annual billing shows the per-month price when billed yearly. Otter’s annual prices are a promo.</p>
     </div>
-    <fieldset class="sm:col-span-2 rounded-lg border border-slate-200 p-4">
+    <fieldset class="sm:col-span-2 rounded-lg border border-slate-200 bg-white p-4">
       <legend class="px-1 text-sm font-semibold text-slate-900">Plan tier per vendor</legend>
       <p class="text-xs text-slate-500">Auto picks each vendor’s cheapest tier whose confirmed per-meeting limit covers your average meeting. Or choose one.</p>
       <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -80,14 +81,14 @@ const faqs = [
     <div id="roi-results" aria-live="polite">
       <h3>Time saved (estimate)</h3>
       <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Hours saved per week</dt><dd id="out-weeklyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.weeklyHours)}</dd></div>
-        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Hours saved per month</dt><dd id="out-monthlyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.monthlyHours)}</dd></div>
-        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Value per week</dt><dd id="out-weeklyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.weeklyUsd)}</dd></div>
-        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Value per month</dt><dd id="out-monthlyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.monthlyUsd)}</dd></div>
+        <div class="rounded-xl border border-slate-200 bg-white shadow-warm p-4"><dt class="text-sm text-slate-600">Hours saved per week</dt><dd id="out-weeklyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.weeklyHours)}</dd></div>
+        <div class="rounded-xl border border-slate-200 bg-white shadow-warm p-4"><dt class="text-sm text-slate-600">Hours saved per month</dt><dd id="out-monthlyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.monthlyHours)}</dd></div>
+        <div class="rounded-xl border border-slate-200 bg-white shadow-warm p-4"><dt class="text-sm text-slate-600">Value per week</dt><dd id="out-weeklyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.weeklyUsd)}</dd></div>
+        <div class="rounded-xl border border-slate-200 bg-white shadow-warm p-4"><dt class="text-sm text-slate-600">Value per month</dt><dd id="out-monthlyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.monthlyUsd)}</dd></div>
       </dl>
 
       <h3>Monthly seat cost and net ROI by vendor</h3>
-      <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
         <table class="w-full min-w-[52rem] text-left text-sm">
           <caption class="sr-only">Monthly seat cost and net ROI for Fireflies.ai, Otter.ai, tl;dv and Fathom</caption>
           <thead class="bg-slate-100 text-slate-700">
@@ -99,7 +100,7 @@ const faqs = [
           <tbody class="divide-y divide-slate-200 align-top">
             {results.map(({ v, cells }) => (
               <tr data-row={v.id}>
-                <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{v.name}</th>
+                <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={v.id} name={v.name} />{v.name}</span></th>
                 <td class="px-3 py-3"><span data-cell="tier">{cells.tier}</span><ul data-cell="notes" class="mt-1 list-disc space-y-0.5 pl-4 text-xs text-slate-500">{cells.notes.map((n) => <li>{n}</li>)}</ul></td>
                 <td class="px-3 py-3" data-cell="seats">{cells.seats}</td>
                 <td class="px-3 py-3" data-cell="perSeat">{cells.perSeat}</td>
@@ -114,7 +115,7 @@ const faqs = [
       </div>
       <p class="mt-2 text-xs text-slate-500">Net per month = value of time saved − monthly seat cost. Net ROI = net ÷ seat cost. Both rest entirely on the time-saved estimate above.</p>
 
-      <div class="mt-4 rounded-xl border border-brand-100 bg-brand-50 p-4" id="best-box">
+      <div class="mt-4 rounded-xl border border-terra-200 border-l-4 border-l-terra-500 bg-terra-50 p-4" id="best-box">
         <p class="font-semibold text-slate-900">Highest net value at your numbers: <span id="best-name">{best ? `${best.name} (${fmtUsd(best.net)} net per month)` : 'n/a'}</span></p>
         <p class="mt-1 text-sm text-slate-700">That is arithmetic on your inputs, not a product recommendation — check limits and features in our <a href="/comparisons/">comparisons</a>.</p>
         <div class="mt-3 flex flex-wrap gap-2">

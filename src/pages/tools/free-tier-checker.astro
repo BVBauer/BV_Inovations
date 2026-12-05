@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import ToolBadge from '../../components/ToolBadge.astro';
 import { TOOLS, CHECKED } from '../../data/tools';
 import { FREE_DEFAULTS as D, WEEKS_PER_MONTH, checkFree, FREE_LABEL, fmtNum } from '../../lib/calculators';
 
@@ -65,9 +66,9 @@ const faqs = [
     <p id="free-usage" class="text-sm text-slate-600">About {fmtNum(D.meetingsPerWeek * WEEKS_PER_MONTH)} meetings and {fmtNum(D.meetingsPerWeek * WEEKS_PER_MONTH * D.meetingMinutes, 0)} recorded minutes a month.</p>
     <ul id="free-results" aria-live="polite" class="mt-4 grid gap-4 md:grid-cols-2">
       {initial.map(({ v, c }) => (
-        <li class="flex flex-col rounded-xl border border-slate-200 p-4" data-card={v.id}>
+        <li class="flex flex-col rounded-xl border border-slate-200 bg-white shadow-warm p-4" data-card={v.id}>
           <div class="flex items-center justify-between gap-2">
-            <p class="font-semibold text-slate-900">{v.name} <span class="font-normal text-slate-500">· {v.planName} plan</span></p>
+            <p class="flex items-center gap-2 font-semibold text-slate-900"><ToolBadge tool={v.id} name={v.name} />{v.name} <span class="font-normal text-slate-500">· {v.planName} plan</span></p>
             <span data-cell="status" class={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone[c.status]}`}>{FREE_LABEL[c.status]}</span>
           </div>
           <ul data-cell="reasons" class="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
@@ -80,7 +81,7 @@ const faqs = [
         </li>
       ))}
     </ul>
-    <p id="free-summary" class="mt-4 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm text-slate-800">{summaryText}</p>
+    <p id="free-summary" class="mt-4 rounded-xl border border-terra-200 border-l-4 border-l-terra-500 bg-terra-50 p-4 text-sm text-slate-800">{summaryText}</p>
     <noscript><p class="mt-2 text-sm text-slate-600">Turn on JavaScript to change the numbers. The results above use the example values.</p></noscript>
   </section>
 

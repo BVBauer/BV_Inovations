@@ -10,7 +10,7 @@ const related = relatedArticles(slug, type, tools, 4);
     <h2 id="related-h">Related Comparisons &amp; Reviews</h2>
     <ul class="mt-4 grid list-none gap-4 !pl-0 sm:grid-cols-2">
       {related.map((a) => (
-        <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+        <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
           <p class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="!no-underline hover:text-brand-600">{a.title}</a></p>
           <p class="mt-1 text-sm text-slate-600">{a.description}</p>
         </li>
