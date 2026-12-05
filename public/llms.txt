@@ -1,0 +1,12 @@
+# NoteTakerCompare
+> Independent comparisons of AI meeting assistants and note-takers (Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai). Pricing is read from vendors' official pages, with a source URL and check date; anything unconfirmed is flagged "verify". Affiliate links are marked rel="sponsored nofollow".
+<!-- TODO: replace example.pages.dev with the real Cloudflare Pages URL. -->
+
+## Key pages
+- [Home / comparison matrix](https://example.pages.dev/)
+- [All comparisons](https://example.pages.dev/comparisons/)
+- [Fireflies vs Otter](https://example.pages.dev/fireflies-vs-otter/)
+- [Alternatives roundups](https://example.pages.dev/alternatives/)
+- [Reviews](https://example.pages.dev/reviews/)
+- [Buyer guides](https://example.pages.dev/guides/)
+- [Affiliate disclosure](https://example.pages.dev/affiliate-disclosure/)

@@ -1,0 +1,36 @@
+/**
+ * Registry of LIVE pages. Only published pages belong here — it feeds the homepage, /comparisons/,
+ * /alternatives/, /reviews/, /guides/ and the automatic "Related Comparisons & Reviews" section.
+ * The full plan lives in docs/KEYWORD_PLAN.md.
+ *
+ * Adding a page = add one entry here. `type` decides which index page lists it; `tools` (tool ids from
+ * src/data/tools.ts) drives related-page matching.
+ */
+export type ArticleType = 'vs' | 'alt' | 'review' | 'guide' | 'tool';
+export interface ArticleMeta { slug: string; title: string; description: string; date: string; type: ArticleType; tools: string[] }
+
+export const LIVE_ARTICLES: ArticleMeta[] = [
+  {
+    slug: 'fireflies-vs-otter',
+    title: 'Fireflies vs Otter: Pricing, Features & Which Is Better (2026)',
+    description: 'Fireflies.ai and Otter.ai compared side by side, using only figures read from each vendor’s pricing page — with anything unconfirmed flagged.',
+    date: '2026-12-05',
+    type: 'vs',
+    tools: ['fireflies', 'otter'],
+  },
+];
+
+export const articlesOfType = (...types: ArticleType[]) =>
+  LIVE_ARTICLES.filter((a) => types.includes(a.type)).sort((a, b) => b.date.localeCompare(a.date));
+
+/**
+ * 3–4 closely related LIVE pages: score = shared tools (10 each) + same type (3) + 1 baseline.
+ * Never returns the page itself, tool pages, or anything not listed in LIVE_ARTICLES.
+ */
+export function relatedArticles(slug: string, type: ArticleType, tools: string[], max = 4): ArticleMeta[] {
+  const scored = LIVE_ARTICLES
+    .filter((a) => a.slug !== slug && a.type !== 'tool')
+    .map((a) => ({ a, score: a.tools.filter((t) => tools.includes(t)).length * 10 + (a.type === type ? 3 : 0) + 1 }))
+    .sort((x, y) => y.score - x.score || y.a.date.localeCompare(x.a.date) || x.a.slug.localeCompare(y.a.slug));
+  return scored.slice(0, max).map((s) => s.a);
+}

@@ -1,0 +1,21 @@
+---
+interface Props { title: string; pros: string[]; cons: string[] }
+const { title, pros, cons } = Astro.props;
+---
+<section class="my-6 rounded-xl border border-slate-200 p-4 sm:p-5" aria-label={`${title} pros and cons`}>
+  <h3 class="!mt-0 mb-3 text-lg font-semibold text-slate-900">{title}: pros &amp; cons</h3>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+      <h4 class="mb-2 font-semibold text-emerald-800">Pros</h4>
+      <ul class="space-y-1.5 text-sm text-emerald-950">
+        {pros.map((p) => <li class="flex gap-2"><span aria-hidden="true">✓</span><span>{p}</span></li>)}
+      </ul>
+    </div>
+    <div class="rounded-lg border border-rose-200 bg-rose-50 p-4">
+      <h4 class="mb-2 font-semibold text-rose-800">Cons</h4>
+      <ul class="space-y-1.5 text-sm text-rose-950">
+        {cons.map((c) => <li class="flex gap-2"><span aria-hidden="true">✗</span><span>{c}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, show, CHECKED } from '../data/tools';
+
+const fireflies = toolById('fireflies');
+const otter = toolById('otter');
+const otterBusiness = otter.plans.find((p) => p.name === 'Business');
+if (!otterBusiness) throw new Error('Missing Otter Business plan in tools.ts');
+
+const faqs = [
+  {
+    q: 'Is Fireflies or Otter cheaper?',
+    a: `We can’t give a fair answer yet. The one Otter figure we confirmed is the Business plan billed monthly: ${otterBusiness.monthly.value}. Fireflies.ai: entry paid price (billed monthly) is “${show(fireflies.entryMonthly)}”. Until both sides are confirmed we won’t declare a winner on price. Checked ${CHECKED}.`,
+  },
+  {
+    q: 'Does Otter offer an annual discount?',
+    a: 'Otter showed annual prices on its pricing page on 2026-12-05, but they were a Cyber Monday promotion for first-time subscribers, and the regular annual price was not shown. We have not listed an annual figure, because a promotional price is not a reliable guide to what you will pay later.',
+  },
+  {
+    q: 'Do Fireflies and Otter charge per seat?',
+    a: `Both are sold as team software, so expect to pay per user on paid plans — but we have not confirmed the per-seat rules for either. Fireflies.ai: ${show(fireflies.perSeat)}. Otter.ai: ${show(otter.perSeat)}. Check each vendor’s pricing page before buying for a team.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `We have not confirmed free-tier limits for either tool. Fireflies.ai free tier: ${show(fireflies.freeTier)}. Otter.ai free tier: ${show(otter.freeTier)}. Try each on a few of your own meetings before paying.`,
+  },
+  {
+    q: 'How current is this comparison?',
+    a: `Figures were read from each vendor’s official pricing page in a browser on ${CHECKED}. Anything we could not confirm is marked “verify”, and AI-notetaker pricing changes often, so confirm on the vendor’s page before you buy.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fireflies vs Otter: Pricing, Features & Which Is Better (2026)"
+  description="Fireflies.ai and Otter.ai compared side by side, using only figures read from each vendor’s pricing page — with anything unconfirmed flagged."
+  slug="fireflies-vs-otter"
+  type="comparison"
+  tools={['fireflies', 'otter']}
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+>
+  <p>Fireflies.ai and Otter.ai are two of the best-known AI meeting assistants: they join or capture your online meetings, transcribe them and produce summaries you can search later. This page compares them using only figures we could read on the vendors’ pricing pages. Where a figure is missing, we say so rather than fill the gap.</p>
+
+  <h2>Fireflies vs Otter at a glance</h2>
+  <ComparisonMatrix tools={[fireflies, otter]} id="side-by-side" heading="Side-by-side comparison" />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD. Check date: <time datetime={CHECKED}>{CHECKED}</time>. Paid AI-notetaker plans are generally sold per seat, so a team’s real cost is the per-seat price times the number of seats.</p>
+  <PricingTable tool={fireflies} />
+  <PricingTable tool={otter} />
+  <h3>Reading Otter’s prices correctly</h3>
+  <ul>
+    <li><strong>Business, billed monthly:</strong> the page showed $30 struck through and $24 with the wording “3 months or more”. We have not confirmed how long the $24 applies.</li>
+    <li><strong>Annual prices:</strong> a Cyber Monday promotion for first-time subscribers only. Otter’s regular annual price was not shown, so we do not list one.</li>
+  </ul>
+
+  <h2>Features</h2>
+  <p>Both products are AI note-takers built around the same core job: recording and transcribing meetings, then summarizing them. Our matrix above lists transcription limits, maximum meeting length, storage, languages, integrations and HIPAA/SSO for each tool. Cells marked “verify” are not confirmed yet, so use the vendors’ pages to compare the details that matter for your workflow (for example, the CRM you use or whether you need HIPAA or SSO).</p>
+
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      'Purpose-built AI meeting assistant: records, transcribes and summarizes online meetings.',
+      'Publishes a pricing page we can check against (source linked above).',
+    ]}
+    cons={[
+      'Our confirmed Fireflies price data is incomplete, so we cannot yet say how its cost compares.',
+      'Free-tier limits, integrations and compliance details are not confirmed on this page yet.',
+    ]}
+  />
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      'Purpose-built AI meeting assistant: transcribes and summarizes online meetings.',
+      'Business plan billed monthly showed a discounted price ($24, down from a struck-through $30).',
+    ]}
+    cons={[
+      'Its annual prices were a first-time-subscriber promotion, and the regular annual price was not shown.',
+      'The $24 monthly figure came with “3 months or more” wording that we could not fully pin down, so treat it as a promotional price.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>On the data we can stand behind, there is no honest winner yet.</strong> We confirmed one Otter monthly price (promotional, with unclear duration) and no regular Otter annual price. Our confirmed Fireflies pricing is incomplete. Declaring one tool “better” on that basis would mean inventing facts.</p>
+  <p>What we’d do in your position: list the two or three things you actually need (a CRM integration, a meeting-length limit, HIPAA or SSO, a language), check those rows on each vendor’s page, and trial both on a few real meetings. This page will be updated as each “verify” cell is confirmed.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fireflies.ai if…</h3>
+  <p>its confirmed limits and integrations match what your team needs once you have checked the “verify” rows on its pricing page, and its per-seat price works for your headcount.</p>
+  <h3>Pick Otter.ai if…</h3>
+  <p>the Business plan fits your team and you are comfortable that the discounted $24 monthly figure and any annual promotion may not be what you pay long-term.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fireflies">See Fireflies.ai plans</AffiliateLink>
+    <AffiliateLink tool="otter">See Otter.ai plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fireflies.ai pricing: <a href={fireflies.pricingUrl} rel="nofollow noopener">{fireflies.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

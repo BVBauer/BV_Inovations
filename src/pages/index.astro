@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Disclosure from '../components/Disclosure.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import { TOOLS, CHECKED } from '../data/tools';
+import { articlesOfType } from '../data/articles';
+import { SITE } from '../config/site';
+
+const title = `Best AI Meeting Assistants & Note-Takers Compared (2026) | ${SITE.name}`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, description: SITE.description },
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name,
+    description: SITE.description, publisher: { '@id': `${SITE.url}/#organization` }, inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'AI meeting assistants compared',
+    itemListElement: TOOLS.map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: { '@type': 'SoftwareApplication', name: t.name, url: t.url, description: t.tagline, applicationCategory: 'BusinessApplication', operatingSystem: 'Web' },
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={SITE.description} jsonLd={jsonLd}>
+  <Disclosure slot="top" />
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <section class="mb-10">
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">AI meeting assistants, compared with real pricing</h1>
+      <p class="mt-4 max-w-3xl text-lg text-slate-600">{SITE.tagline} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+    </section>
+
+    <ComparisonMatrix tools={TOOLS} />
+
+    <section class="mt-12" aria-labelledby="latest-h">
+      <h2 id="latest-h" class="text-2xl font-bold text-slate-900">Latest comparisons</h2>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        {articlesOfType('vs', 'alt', 'review', 'guide').map((a) => (
+          <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+            <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
+            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="how-h">
+      <h2 id="how-h" class="text-2xl font-bold text-slate-900">How we check pricing</h2>
+      <p class="mt-2 text-slate-700">Every dollar figure comes from the vendor’s official pricing page, with the source URL and check date recorded next to it. Where a page does not show a figure, or we could not confirm it, we flag it as <strong>verify</strong> instead of guessing. Promotional prices are labelled as promotions.</p>
+    </section>
+  </main>
+</BaseLayout>

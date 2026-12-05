@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace example.pages.dev with the real Cloudflare Pages URL.
+Sitemap: https://example.pages.dev/sitemap-index.xml

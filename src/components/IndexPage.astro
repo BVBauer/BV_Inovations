@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Disclosure from './Disclosure.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ArticleCards from './ArticleCards.astro';
+import { articlesOfType, type ArticleType } from '../data/articles';
+import { SITE } from '../config/site';
+interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string }
+const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText } = Astro.props;
+const items = articlesOfType(...types);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: h1,
+    description,
+    url: new URL(path, Astro.site).href,
+    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+    ...(items.length ? { mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/${a.slug}/`, Astro.site).href, name: a.title })) } } : {}),
+  },
+];
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Disclosure slot="top" />
+  <main class="mx-auto max-w-5xl px-4 py-8">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: crumb, href: path }]} />
+    <h1 class="mt-4 text-3xl font-extrabold text-slate-900">{h1}</h1>
+    <p class="mt-2 max-w-3xl text-slate-600">{intro}</p>
+    <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} />
+  </main>
+</BaseLayout>

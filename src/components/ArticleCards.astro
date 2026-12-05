@@ -1,0 +1,22 @@
+---
+import type { ArticleMeta } from '../data/articles';
+interface Props { items: ArticleMeta[]; emptyTitle: string; emptyText: string }
+const { items, emptyTitle, emptyText } = Astro.props;
+---
+{items.length > 0 ? (
+  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+    {items.map((a) => (
+      <li class="rounded-xl border border-slate-200 p-4 hover:border-brand-600">
+        <h2 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h2>
+        <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+        <p class="mt-2 text-xs text-slate-500">Published <time datetime={a.date}>{a.date}</time></p>
+      </li>
+    ))}
+  </ul>
+) : (
+  <div class="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+    <p class="text-lg font-semibold text-slate-900">{emptyTitle}</p>
+    <p class="mt-2 text-slate-600">{emptyText}</p>
+    <p class="mt-4"><a class="font-semibold text-brand-600 hover:underline" href="/comparisons/">Browse comparisons in the meantime</a></p>
+  </div>
+)}

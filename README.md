@@ -1,0 +1,34 @@
+# NoteTakerCompare (placeholder name) — Astro + Tailwind affiliate comparison site
+
+Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-takers: Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai. Node >= 22.
+
+## Run
+    npm install
+    npm run dev       # http://localhost:4321
+    npm run build     # outputs to dist/ (rebuildable, not source)
+    npm run preview
+
+## Where things live
+- `src/config/site.ts` — brand name (change `SITE.name` once), canonical URL (placeholder), FTC disclosure sentence.
+- `src/config/affiliate.ts` — ALL affiliate links (plain vendor homepages, `placeholder: true`) plus each program's apply URL. tl;dv and Read.ai program = `unknown` (TODO: find one).
+- `src/data/tools.ts` — every figure as a `Fig` (`value`, `status`, `source`, `checked`). `value: null` + `'verify'` = not confirmed.
+- `src/data/articles.ts` — registry of LIVE pages; feeds the homepage, hubs and the automatic Related Comparisons & Reviews block.
+- `src/layouts/ArticleLayout.astro` — article template (top disclosure, breadcrumbs, sticky CTA, JSON-LD Article/BreadcrumbList/ItemList/FAQPage/Review).
+- `src/pages/fireflies-vs-otter.astro` — flagship article; copy it for new pages.
+- `docs/KEYWORD_PLAN.md` — the 20-page plan.
+- `scripts/indexnow.mjs` — IndexNow pinger, inactive until you add this site's own key (see file header).
+
+## Before launch (TODO)
+1. Create the Cloudflare Pages project, then replace `https://example.pages.dev` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.
+2. Fill every `verify` figure in `src/data/tools.ts` from the 2026-12-05 browser pricing report (only what was confirmed on the page).
+3. Apply to the affiliate programs and paste tracked links into `affiliate.ts`; set `contactEmail` in `site.ts`.
+4. Rename the brand if wanted; regenerate `public/og-default.png`.
+
+## Deploy (Cloudflare Pages)
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: 22 or newer (set `NODE_VERSION=22` if needed)
+- Then submit `https://YOURDOMAIN/sitemap-index.xml` in Google Search Console.
+
+## Pushing to GitHub without storing a token
+    git -c http.extraHeader="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_PAT_BV_CREATIONS" | base64 -w0)" push -u origin main

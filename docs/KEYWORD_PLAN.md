@@ -1,0 +1,28 @@
+# NoteTakerCompare — 20-page plan
+
+Tools: Fireflies.ai (`fireflies`), Otter.ai (`otter`), tl;dv (`tldv`), Fathom (`fathom`), Read.ai (`readai`).
+Formats: `X vs Y: Pricing, Features & Which Is Better (2026)` · `Best X Alternatives for [use case] (2026)` · `X Review: Honest Pros, Cons & Real Pricing`.
+Publishing rule: verify vendor pricing in a browser first; add each live page to `src/data/articles.ts`.
+
+| # | Status | Title |
+|---|--------|-------|
+| 1 | **LIVE** | Fireflies vs Otter: Pricing, Features & Which Is Better (2026) |
+| 2 | planned | Fireflies vs Fathom: Pricing, Features & Which Is Better (2026) |
+| 3 | planned | Otter vs Fathom: Pricing, Features & Which Is Better (2026) |
+| 4 | planned | Fireflies vs tl;dv: Pricing, Features & Which Is Better (2026) |
+| 5 | planned | Otter vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 6 | planned | Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) |
+| 7 | planned | Fathom vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 8 | planned | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 9 | planned | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 10 | planned | Best Otter Alternatives for Sales Teams (2026) |
+| 11 | planned | Best Fireflies Alternatives for Small Teams (2026) |
+| 12 | planned | Best Fathom Alternatives for Agencies (2026) |
+| 13 | planned | Best tl;dv Alternatives for Customer Success Calls (2026) |
+| 14 | planned | Best Read.ai Alternatives for Remote Teams (2026) |
+| 15 | planned | Best Fireflies Alternatives for Recruiters (2026) |
+| 16 | planned | Fireflies.ai Review: Honest Pros, Cons & Real Pricing |
+| 17 | planned | Otter.ai Review: Honest Pros, Cons & Real Pricing |
+| 18 | planned | tl;dv Review: Honest Pros, Cons & Real Pricing |
+| 19 | planned | Fathom Review: Honest Pros, Cons & Real Pricing |
+| 20 | planned | Read.ai Review: Honest Pros, Cons & Real Pricing |

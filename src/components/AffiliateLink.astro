@@ -1,0 +1,13 @@
+---
+import { affiliateUrl } from '../config/affiliate';
+interface Props { tool: string; class?: string; variant?: 'primary' | 'secondary' | 'text' }
+const { tool, class: className = '', variant = 'primary' } = Astro.props;
+const styles = {
+  primary: 'btn inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2',
+  secondary: 'btn inline-flex items-center justify-center rounded-lg border border-brand-600 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50',
+  text: 'btn font-semibold text-brand-600 underline',
+};
+---
+<a href={affiliateUrl(tool)} rel="sponsored nofollow noopener" target="_blank" class:list={[styles[variant], className]}>
+  <slot />
+</a>

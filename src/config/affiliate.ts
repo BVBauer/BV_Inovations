@@ -1,0 +1,55 @@
+/**
+ * ALL affiliate links live here. Components never hard-code vendor URLs for CTAs.
+ *
+ * HOW TO USE: apply to each program, then paste your tracked link into `url` and set `placeholder: false`.
+ * Until then `url` is the vendor's plain homepage (untracked).
+ *
+ * Every CTA renders with rel="sponsored nofollow noopener" (see AffiliateLink.astro).
+ */
+export interface AffiliateLink {
+  url: string;
+  placeholder: boolean;
+  program: string;          // program name, or 'unknown' when no program page has been found
+  applyUrl: string | null;  // partner program / signup page, or null when not found
+}
+
+export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
+  fireflies: {
+    url: 'https://fireflies.ai/', // REPLACE with your tracked Fireflies partner link
+    placeholder: true,
+    program: 'Fireflies.ai Partnership program',
+    applyUrl: 'https://fireflies.ai/partnership',
+  },
+  otter: {
+    url: 'https://otter.ai/', // REPLACE with your tracked Otter partner link
+    placeholder: true,
+    program: 'Otter.ai Partner Program',
+    applyUrl: 'https://otter.ai/partner-program',
+  },
+  tldv: {
+    url: 'https://tldv.io/', // REPLACE once a tl;dv affiliate/referral program is found and joined
+    placeholder: true,
+    // TODO: no tl;dv affiliate/partner program page was found — search again (check tldv.io footer, Rewardful/PartnerStack/Impact) before applying.
+    program: 'unknown',
+    applyUrl: null,
+  },
+  fathom: {
+    url: 'https://www.fathom.ai/', // REPLACE with your tracked Fathom partner link
+    placeholder: true,
+    program: 'Fathom Partner Programs',
+    applyUrl: 'https://www.fathom.ai/partner-programs',
+  },
+  readai: {
+    url: 'https://www.read.ai/', // REPLACE once a Read.ai affiliate/referral program is found and joined
+    placeholder: true,
+    // TODO: no Read.ai affiliate/partner program page was found — search again before applying.
+    program: 'unknown',
+    applyUrl: null,
+  },
+};
+
+export function affiliateUrl(id: string): string {
+  const link = AFFILIATE_LINKS[id];
+  if (!link) throw new Error(`No affiliate link configured for "${id}" in src/config/affiliate.ts`);
+  return link.url;
+}
