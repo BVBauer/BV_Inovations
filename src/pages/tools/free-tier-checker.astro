@@ -1,0 +1,132 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { TOOLS, CHECKED } from '../../data/tools';
+import { FREE_DEFAULTS as D, WEEKS_PER_MONTH, checkFree, FREE_LABEL, fmtNum } from '../../lib/calculators';
+
+const tools = TOOLS.filter((t) => t.freeCaps);
+const data = tools.map((t) => ({ id: t.id, name: t.name, pricingUrl: t.pricingUrl, planName: t.freeCaps!.planName, caps: t.freeCaps }));
+const input = { meetingsPerWeek: D.meetingsPerWeek, meetingMinutes: D.meetingMinutes, aiMeetings: null, uploads: null };
+const initial = data.map((v) => ({ v, c: checkFree(v.caps!, input) }));
+const tone: Record<string, string> = { fits: 'bg-emerald-100 text-emerald-900', hits: 'bg-rose-100 text-rose-900', unconfirmed: 'bg-amber-200 text-amber-900' };
+const cap = (id: string) => TOOLS.find((t) => t.id === id)!.freeCaps!;
+const summaryFits = initial.filter(({ c }) => c.status === 'fits').map(({ v }) => v.name);
+const summaryUnconf = initial.filter(({ c }) => c.status === 'unconfirmed').map(({ v }) => v.name);
+const summaryText =
+  (summaryFits.length ? `Free plans that fit with every checked cap confirmed: ${summaryFits.join(', ')}.` : 'No free plan clearly fits with every checked cap confirmed.') +
+  (summaryUnconf.length ? ` No confirmed cap is exceeded, but something is not confirmed for: ${summaryUnconf.join(', ')}.` : '');
+const faqs = [
+  { q: 'How does the checker decide a free plan “fits”?', a: `It compares your meetings per week and average meeting length with the free-plan caps we confirmed on each vendor’s pricing page (${CHECKED}). If any cap is exceeded it says “Hits a cap” and names the cap. A month is treated as ${WEEKS_PER_MONTH} weeks.` },
+  { q: 'Why does a plan say “Not confirmed” instead of “Fits”?', a: 'When a cap on a free plan could not be confirmed (for example Fathom’s per-meeting length and AI usage caps, or Read.ai’s AI caps and storage), the checker will not claim the plan fits. It shows what is not confirmed so you can check the vendor’s page.' },
+  { q: 'What is the difference between storage and a monthly limit?', a: `Fireflies’ ${cap('fireflies').storageMinutes} minutes of storage per team is a total, not a monthly allowance, and the page doesn’t say whether deleting recordings frees space. The checker flags it as a cap if one month of your meetings already exceeds it, and otherwise estimates how many months it would last.` },
+  { q: 'Do the AI summary and upload fields matter?', a: `They are optional. If you enter the number of meetings per month that need AI summaries, the checker compares it with tl;dv’s AI-notes limit (${cap('tldv').aiNotesMeetings} meetings) and Fireflies’ ${cap('fireflies').aiCredits} AI credits. Otter’s ${cap('otter').uploadsTotal} lifetime imports and tl;dv’s ${cap('tldv').uploadsTotal} uploads are compared with the uploads you expect to need, treated as a total. Where a vendor doesn’t say whether a limit is monthly or total, the result says so.` },
+  { q: 'Does this checker store or send my numbers?', a: 'No. It is plain JavaScript that runs in your browser with no server and no tracking of what you enter.' },
+];
+---
+<ToolLayout
+  title="Free Plan Checker: Which AI Note-Taker's Free Tier Fits Your Meetings? (Free Tool)"
+  description="Free checker: enter your meetings per week and length to see whether the Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai free plans fit, or which cap you would hit."
+  h1="AI Note-Taker Free Tier Checker"
+  slug="tools/free-tier-checker"
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+  featureList={['Checks Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai free plans against verified caps', 'Names the exact cap you would hit', 'Shows "not confirmed" where a cap could not be verified', 'Runs in the browser with no data collection']}
+>
+  <p>Can you stay on a free plan? Enter how many meetings you have and how long they run, and we’ll check each free plan against the caps we confirmed on the vendors’ pricing pages (<time datetime={CHECKED}>{CHECKED}</time>).</p>
+  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>How to read this.</strong> “Fits” means no confirmed cap is exceeded <em>and</em> every cap we checked is confirmed. Where a cap is not confirmed, we say “Not confirmed” rather than claim a fit. A month is treated as {WEEKS_PER_MONTH} weeks. The starting values are examples.</p>
+
+  <form id="free-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+    <div>
+      <label for="meetingsPerWeek" class="block text-sm font-semibold text-slate-900">Meetings per week</label>
+      <input id="meetingsPerWeek" type="number" inputmode="decimal" min="0" step="1" value={D.meetingsPerWeek} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="meetingsPerWeek-h" />
+      <p id="meetingsPerWeek-h" class="mt-1 text-xs text-slate-500">Meetings you want recorded. Example assumption.</p>
+    </div>
+    <div>
+      <label for="meetingMinutes" class="block text-sm font-semibold text-slate-900">Average meeting length (minutes)</label>
+      <input id="meetingMinutes" type="number" inputmode="decimal" min="1" step="5" value={D.meetingMinutes} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="meetingMinutes-h" />
+      <p id="meetingMinutes-h" class="mt-1 text-xs text-slate-500">Example assumption.</p>
+    </div>
+    <div>
+      <label for="aiMeetings" class="block text-sm font-semibold text-slate-900">Meetings per month needing AI summaries (optional)</label>
+      <input id="aiMeetings" type="number" inputmode="decimal" min="0" step="1" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="aiMeetings-h" />
+      <p id="aiMeetings-h" class="mt-1 text-xs text-slate-500">Leave blank to skip the AI-notes and AI-credit checks.</p>
+    </div>
+    <div>
+      <label for="uploads" class="block text-sm font-semibold text-slate-900">Uploads / imports you expect to need (optional)</label>
+      <input id="uploads" type="number" inputmode="decimal" min="0" step="1" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="uploads-h" />
+      <p id="uploads-h" class="mt-1 text-xs text-slate-500">Existing recordings you want to upload, as a total. Leave blank to skip.</p>
+    </div>
+  </form>
+
+  <section aria-labelledby="free-results-h" class="mt-8 min-h-[28rem]">
+    <h2 id="free-results-h">Your results</h2>
+    <p id="free-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"></p>
+    <p id="free-usage" class="text-sm text-slate-600">About {fmtNum(D.meetingsPerWeek * WEEKS_PER_MONTH)} meetings and {fmtNum(D.meetingsPerWeek * WEEKS_PER_MONTH * D.meetingMinutes, 0)} recorded minutes a month.</p>
+    <ul id="free-results" aria-live="polite" class="mt-4 grid gap-4 md:grid-cols-2">
+      {initial.map(({ v, c }) => (
+        <li class="flex flex-col rounded-xl border border-slate-200 p-4" data-card={v.id}>
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-semibold text-slate-900">{v.name} <span class="font-normal text-slate-500">· {v.planName} plan</span></p>
+            <span data-cell="status" class={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone[c.status]}`}>{FREE_LABEL[c.status]}</span>
+          </div>
+          <ul data-cell="reasons" class="mt-2 flex-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
+            {c.hits.map((h) => <li class="text-rose-900">{h}</li>)}
+            {c.unconfirmed.map((u) => <li class="text-amber-900">Not confirmed: {u}.</li>)}
+            {c.notes.map((n) => <li class="text-slate-600">{n}</li>)}
+          </ul>
+          <p class="mt-2 text-xs text-slate-500">Source: <a class="underline" href={v.pricingUrl} rel="nofollow noopener" target="_blank">{v.pricingUrl.replace('https://', '')}</a></p>
+          <AffiliateLink tool={v.id} variant="secondary" class="mt-3 w-full">See {v.name} plans</AffiliateLink>
+        </li>
+      ))}
+    </ul>
+    <p id="free-summary" class="mt-4 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm text-slate-800">{summaryText}</p>
+    <noscript><p class="mt-2 text-sm text-slate-600">Turn on JavaScript to change the numbers. The results above use the example values.</p></noscript>
+  </section>
+
+  <h2>Caps we check</h2>
+  <ul>
+    {tools.map((t) => <li><strong>{t.name} ({t.freeCaps!.planName}):</strong> {t.freeTier.value}{t.freeCaps!.unconfirmed.length > 0 && <span> — not confirmed: {t.freeCaps!.unconfirmed.join(', ')}</span>}</li>)}
+  </ul>
+  <p>Outgrown the free plans? Try the <a href="/tools/meeting-roi-calculator/">meeting notes ROI calculator</a> or see <a href="/fireflies-vs-otter/">Fireflies vs Otter</a>.</p>
+  <script type="application/json" id="free-data" set:html={JSON.stringify(data)}></script>
+</ToolLayout>
+
+<script>
+  import { checkFree, FREE_LABEL, fmtNum, WEEKS_PER_MONTH, type FreeInput } from '../../lib/calculators';
+  const data = JSON.parse((document.getElementById('free-data') as HTMLElement).textContent as string) as { id: string; name: string; caps: any }[];
+  const form = document.getElementById('free-form') as HTMLFormElement;
+  const raw = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  const err = document.getElementById('free-error') as HTMLElement;
+  const tone: Record<string, string[]> = { fits: ['bg-emerald-100', 'text-emerald-900'], hits: ['bg-rose-100', 'text-rose-900'], unconfirmed: ['bg-amber-200', 'text-amber-900'] };
+  const li = (text: string, cls: string) => { const e = document.createElement('li'); e.textContent = text; e.className = cls; return e; };
+  function update() {
+    const optional = (id: string) => (raw(id) === '' ? null : Number(raw(id)));
+    const i: FreeInput = { meetingsPerWeek: Number(raw('meetingsPerWeek')), meetingMinutes: Number(raw('meetingMinutes')), aiMeetings: optional('aiMeetings'), uploads: optional('uploads') };
+    let msg = '';
+    if (raw('meetingsPerWeek') === '' || raw('meetingMinutes') === '' || !Number.isFinite(i.meetingsPerWeek) || !Number.isFinite(i.meetingMinutes) || i.meetingsPerWeek < 0) msg = 'Enter meetings per week (0 or more) and an average meeting length.';
+    else if (i.meetingMinutes < 1) msg = 'Average meeting length must be at least 1 minute.';
+    else if ((i.aiMeetings !== null && !(i.aiMeetings >= 0)) || (i.uploads !== null && !(i.uploads >= 0))) msg = 'Optional fields must be a number of 0 or more, or left blank.';
+    err.textContent = msg; err.classList.toggle('hidden', !msg);
+    if (msg) return;
+    const perMonth = i.meetingsPerWeek * WEEKS_PER_MONTH;
+    (document.getElementById('free-usage') as HTMLElement).textContent = `About ${fmtNum(perMonth)} meetings and ${fmtNum(perMonth * i.meetingMinutes, 0)} recorded minutes a month.`;
+    const fits: string[] = []; const unconf: string[] = [];
+    for (const v of data) {
+      const c = checkFree(v.caps, i);
+      const card = document.querySelector(`[data-card="${v.id}"]`) as HTMLElement;
+      const badge = card.querySelector('[data-cell="status"]') as HTMLElement;
+      badge.textContent = FREE_LABEL[c.status];
+      badge.className = 'rounded-full px-2.5 py-0.5 text-xs font-semibold ' + tone[c.status].join(' ');
+      (card.querySelector('[data-cell="reasons"]') as HTMLElement).replaceChildren(
+        ...c.hits.map((h) => li(h, 'text-rose-900')), ...c.unconfirmed.map((u) => li(`Not confirmed: ${u}.`, 'text-amber-900')), ...c.notes.map((n) => li(n, 'text-slate-600')));
+      if (c.status === 'fits') fits.push(v.name); else if (c.status === 'unconfirmed') unconf.push(v.name);
+    }
+    (document.getElementById('free-summary') as HTMLElement).textContent =
+      (fits.length ? `Free plans that fit with every checked cap confirmed: ${fits.join(', ')}.` : 'No free plan clearly fits with every checked cap confirmed.') +
+      (unconf.length ? ` No confirmed cap is exceeded, but something is not confirmed for: ${unconf.join(', ')}.` : '');
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

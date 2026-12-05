@@ -8,4 +8,6 @@
 - [Alternatives roundups](https://bv-inovations.pages.dev/alternatives/)
 - [Reviews](https://bv-inovations.pages.dev/reviews/)
 - [Buyer guides](https://bv-inovations.pages.dev/guides/)
+- [Meeting Notes ROI Calculator (free)](https://bv-inovations.pages.dev/tools/meeting-roi-calculator/)
+- [AI Note-Taker Free Tier Checker (free)](https://bv-inovations.pages.dev/tools/free-tier-checker/)
 - [Affiliate disclosure](https://bv-inovations.pages.dev/affiliate-disclosure/)

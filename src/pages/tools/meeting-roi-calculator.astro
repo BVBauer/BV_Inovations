@@ -1,0 +1,180 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { TOOLS, CHECKED } from '../../data/tools';
+import { ROI_DEFAULTS as D, AUTO, WEEKS_PER_MONTH, calcSavings, quoteVendor, vendorCells, hasPrice, fmtNum, fmtUsd } from '../../lib/calculators';
+
+const vendorIds = ['fireflies', 'otter', 'tldv', 'fathom'];
+const vendors = vendorIds.map((id) => TOOLS.find((t) => t.id === id)!);
+const data = vendors.map((t) => ({ id: t.id, name: t.name, pricingUrl: t.pricingUrl, plans: t.plans.filter(hasPrice) }));
+const s = calcSavings(D);
+const results = data.map((v) => ({ v, cells: vendorCells(quoteVendor(v.plans, D, s, AUTO)), r: quoteVendor(v.plans, D, s, AUTO) }));
+const best = results.reduce<{ id: string; name: string; net: number } | null>((b, { v, r }) => (r && (!b || r.netMonthly > b.net) ? { id: v.id, name: v.name, net: r.netMonthly } : b), null);
+const fields = [
+  { id: 'teamSize', label: 'Team size (people who attend meetings)', min: 1, step: 1, value: D.teamSize, hint: 'Example assumption.' },
+  { id: 'meetingsPerWeek', label: 'Meetings per week, per person', min: 0, step: 1, value: D.meetingsPerWeek, hint: 'Example assumption.' },
+  { id: 'meetingMinutes', label: 'Average meeting length (minutes)', min: 1, step: 5, value: D.meetingMinutes, hint: 'Used to check each plan’s per-meeting recording limit. Example assumption.' },
+  { id: 'noteMinutes', label: 'Minutes spent on manual notes, per meeting', min: 0, step: 1, value: D.noteMinutes, hint: 'Writing up notes, summaries and action items by hand. Example assumption.' },
+  { id: 'savedPct', label: 'Share of that note time the tool saves (%)', min: 0, step: 5, value: D.savedPct, hint: 'Your estimate — not a vendor claim. Set it to what you actually expect.' },
+  { id: 'hourlyCost', label: 'Hourly cost of an attendee ($)', min: 0, step: 5, value: D.hourlyCost, hint: 'Fully loaded cost per hour. Example assumption.' },
+];
+const faqs = [
+  { q: 'How is the time saved calculated?', a: `Hours saved per week = team size × meetings per week × manual-note minutes per meeting × the share of that time you expect the tool to save ÷ 60. A month is treated as ${WEEKS_PER_MONTH} weeks. The dollar value is hours saved × the hourly cost you enter.` },
+  { q: 'Is the time saved a promise?', a: 'No. The share of note time saved is an estimate you control, and every starting value is an example assumption, not a benchmark. No vendor figure is used for time saved. Change the numbers to reflect your own meetings.' },
+  { q: 'Where do the seat prices come from?', a: `Per-seat prices come from each vendor’s official pricing page, read in a browser on ${CHECKED} and stored in our pricing data. The calculator multiplies the price by the seats you would be billed for, and raises the seat count to a plan’s minimum when there is one (for example, Fathom Team and Business need at least 2).` },
+  { q: 'Why is Otter’s annual price labelled a promo?', a: 'Otter’s annual prices on our check date were a Cyber Monday promotion for first-time subscribers, and its regular annual price was not shown. Treat annual Otter results as promotional. Monthly billing shows Otter’s monthly prices.' },
+  { q: 'What happens with annual-only plans?', a: 'Some Enterprise plans are sold with annual billing only. If you pick monthly billing, those plans still show their annual-billing price per seat per month and say that it is billed yearly.' },
+  { q: 'Which plan tier does the calculator pick?', a: 'By default (Auto) it picks each vendor’s cheapest priced tier whose confirmed per-meeting recording limit covers your average meeting length; if a limit is not confirmed, it still counts the tier and says the limit is not confirmed. You can also choose a tier yourself.' },
+  { q: 'Does this calculator store or send my numbers?', a: 'No. It is plain JavaScript that runs in your browser with no server and no tracking of what you enter.' },
+];
+---
+<ToolLayout
+  title="Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)"
+  description="Free calculator: estimate the hours and dollars an AI note-taker could save your team, and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom."
+  h1="Meeting Notes ROI Calculator"
+  slug="tools/meeting-roi-calculator"
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+  featureList={['Weekly and monthly hours saved and their dollar value', 'Exact monthly seat cost for Fireflies.ai, Otter.ai, tl;dv and Fathom from verified plan prices', 'Seat minimums, annual-only plans and promo prices labelled', 'Net ROI per vendor', 'Runs in the browser with no data collection']}
+>
+  <p>Estimate what an AI note-taker could be worth to your team, then see what each vendor would cost per month for your headcount. Enter how many people attend meetings, how many meetings they have, and how long they spend writing notes by hand.</p>
+  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Time saved is your estimate, not a vendor claim.</strong> The starting values are example assumptions, not benchmarks. A month is treated as {WEEKS_PER_MONTH} weeks. Prices are per seat, from each vendor’s official pricing page (checked <time datetime={CHECKED}>{CHECKED}</time>).</p>
+
+  <form id="roi-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+    {fields.map((f) => (
+      <div>
+        <label for={f.id} class="block text-sm font-semibold text-slate-900">{f.label}</label>
+        <input id={f.id} name={f.id} type="number" inputmode="decimal" min={f.min} step={f.step} value={f.value} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby={`${f.id}-h`} />
+        <p id={`${f.id}-h`} class="mt-1 text-xs text-slate-500">{f.hint}</p>
+      </div>
+    ))}
+    <div>
+      <label for="billing" class="block text-sm font-semibold text-slate-900">Billing</label>
+      <select id="billing" name="billing" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2" aria-describedby="billing-h">
+        <option value="monthly" selected>Monthly billing</option>
+        <option value="annual">Annual billing</option>
+      </select>
+      <p id="billing-h" class="mt-1 text-xs text-slate-500">Annual billing shows the per-month price when billed yearly. Otter’s annual prices are a promo.</p>
+    </div>
+    <fieldset class="sm:col-span-2 rounded-lg border border-slate-200 p-4">
+      <legend class="px-1 text-sm font-semibold text-slate-900">Plan tier per vendor</legend>
+      <p class="text-xs text-slate-500">Auto picks each vendor’s cheapest tier whose confirmed per-meeting limit covers your average meeting. Or choose one.</p>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {data.map((v) => (
+          <div>
+            <label for={`tier-${v.id}`} class="block text-sm font-medium text-slate-800">{v.name}</label>
+            <select id={`tier-${v.id}`} class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" data-tier={v.id}>
+              <option value={AUTO} selected>Auto</option>
+              {v.plans.map((p) => <option value={p.name}>{p.name}</option>)}
+            </select>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+
+  <section aria-labelledby="roi-results-h" class="mt-8 min-h-[28rem]">
+    <h2 id="roi-results-h">Your results</h2>
+    <p id="roi-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"></p>
+    <div id="roi-results" aria-live="polite">
+      <h3>Time saved (estimate)</h3>
+      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Hours saved per week</dt><dd id="out-weeklyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.weeklyHours)}</dd></div>
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Hours saved per month</dt><dd id="out-monthlyHours" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtNum(s.monthlyHours)}</dd></div>
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Value per week</dt><dd id="out-weeklyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.weeklyUsd)}</dd></div>
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Value per month</dt><dd id="out-monthlyUsd" class="mt-1 text-2xl font-extrabold text-slate-900">{fmtUsd(s.monthlyUsd)}</dd></div>
+      </dl>
+
+      <h3>Monthly seat cost and net ROI by vendor</h3>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full min-w-[52rem] text-left text-sm">
+          <caption class="sr-only">Monthly seat cost and net ROI for Fireflies.ai, Otter.ai, tl;dv and Fathom</caption>
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th scope="col" class="px-3 py-2">Vendor</th><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Seats billed</th>
+              <th scope="col" class="px-3 py-2">Price</th><th scope="col" class="px-3 py-2">Monthly seat cost</th><th scope="col" class="px-3 py-2">Net per month</th><th scope="col" class="px-3 py-2">Net ROI</th><th scope="col" class="px-3 py-2"><span class="sr-only">Visit</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 align-top">
+            {results.map(({ v, cells }) => (
+              <tr data-row={v.id}>
+                <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{v.name}</th>
+                <td class="px-3 py-3"><span data-cell="tier">{cells.tier}</span><ul data-cell="notes" class="mt-1 list-disc space-y-0.5 pl-4 text-xs text-slate-500">{cells.notes.map((n) => <li>{n}</li>)}</ul></td>
+                <td class="px-3 py-3" data-cell="seats">{cells.seats}</td>
+                <td class="px-3 py-3" data-cell="perSeat">{cells.perSeat}</td>
+                <td class="px-3 py-3 font-bold" data-cell="cost">{cells.cost}</td>
+                <td class="px-3 py-3 font-bold" data-cell="net">{cells.net}</td>
+                <td class="px-3 py-3 font-bold" data-cell="roi">{cells.roi}</td>
+                <td class="px-3 py-3"><AffiliateLink tool={v.id} variant="secondary">Try {v.name}</AffiliateLink></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs text-slate-500">Net per month = value of time saved − monthly seat cost. Net ROI = net ÷ seat cost. Both rest entirely on the time-saved estimate above.</p>
+
+      <div class="mt-4 rounded-xl border border-brand-100 bg-brand-50 p-4" id="best-box">
+        <p class="font-semibold text-slate-900">Highest net value at your numbers: <span id="best-name">{best ? `${best.name} (${fmtUsd(best.net)} net per month)` : 'n/a'}</span></p>
+        <p class="mt-1 text-sm text-slate-700">That is arithmetic on your inputs, not a product recommendation — check limits and features in our <a href="/comparisons/">comparisons</a>.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {data.map((v) => <span data-best={v.id} class={best && best.id === v.id ? '' : 'hidden'}><AffiliateLink tool={v.id}>Try {v.name}</AffiliateLink></span>)}
+        </div>
+      </div>
+    </div>
+    <noscript><p class="mt-2 text-sm text-slate-600">Turn on JavaScript to change the numbers. The results above use the example assumptions.</p></noscript>
+  </section>
+
+  <h2>How the math works</h2>
+  <ul>
+    <li><strong>Hours saved per week</strong> = team size × meetings per week × manual-note minutes × share saved ÷ 60.</li>
+    <li><strong>Hours per month</strong> = weekly hours × {WEEKS_PER_MONTH}. <strong>Value</strong> = hours × your hourly cost.</li>
+    <li><strong>Seat cost</strong> = seats billed × price per seat per month, with seats raised to the plan minimum (Fathom Team and Business: 2).</li>
+    <li><strong>Net</strong> = monthly value − seat cost; <strong>net ROI</strong> = net ÷ seat cost.</li>
+  </ul>
+  <p>Wondering whether a free plan is enough instead? Try the <a href="/tools/free-tier-checker/">free tier checker</a>, or read <a href="/fireflies-vs-otter/">Fireflies vs Otter</a>.</p>
+  <script type="application/json" id="roi-data" set:html={JSON.stringify(data)}></script>
+</ToolLayout>
+
+<script>
+  import { quoteVendor, calcSavings, vendorCells, fmtNum, fmtUsd, AUTO, type RoiInput, type Billing } from '../../lib/calculators';
+  const data = JSON.parse((document.getElementById('roi-data') as HTMLElement).textContent as string) as { id: string; name: string; plans: any[] }[];
+  const form = document.getElementById('roi-form') as HTMLFormElement;
+  const val = (id: string) => { const v = (document.getElementById(id) as HTMLInputElement).value; return v.trim() === '' ? NaN : Number(v); };
+  const set = (id: string, text: string) => { (document.getElementById(id) as HTMLElement).textContent = text; };
+  const err = document.getElementById('roi-error') as HTMLElement;
+  function update() {
+    const i: RoiInput = {
+      teamSize: val('teamSize'), meetingsPerWeek: val('meetingsPerWeek'), meetingMinutes: val('meetingMinutes'), noteMinutes: val('noteMinutes'),
+      savedPct: val('savedPct'), hourlyCost: val('hourlyCost'), billing: (document.getElementById('billing') as HTMLSelectElement).value as Billing,
+    };
+    const nums = [i.teamSize, i.meetingsPerWeek, i.meetingMinutes, i.noteMinutes, i.savedPct, i.hourlyCost];
+    let msg = '';
+    if (nums.some((n) => !Number.isFinite(n) || n < 0)) msg = 'Enter a number of 0 or more in every field.';
+    else if (i.savedPct > 100) msg = 'The share of note time saved cannot be more than 100%.';
+    else if (i.teamSize < 1 || !Number.isInteger(i.teamSize)) msg = 'Team size must be a whole number of at least 1.';
+    else if (i.meetingMinutes < 1) msg = 'Average meeting length must be at least 1 minute.';
+    err.textContent = msg; err.classList.toggle('hidden', !msg);
+    if (msg) return;
+    const s = calcSavings(i);
+    set('out-weeklyHours', fmtNum(s.weeklyHours)); set('out-monthlyHours', fmtNum(s.monthlyHours));
+    set('out-weeklyUsd', fmtUsd(s.weeklyUsd)); set('out-monthlyUsd', fmtUsd(s.monthlyUsd));
+    let best: { id: string; name: string; net: number } | null = null;
+    for (const v of data) {
+      const choice = (document.getElementById(`tier-${v.id}`) as HTMLSelectElement).value || AUTO;
+      const r = quoteVendor(v.plans, i, s, choice);
+      const c = vendorCells(r);
+      const row = document.querySelector(`[data-row="${v.id}"]`) as HTMLElement;
+      for (const k of ['tier', 'seats', 'perSeat', 'cost', 'net', 'roi'] as const) (row.querySelector(`[data-cell="${k}"]`) as HTMLElement).textContent = c[k];
+      const ul = row.querySelector('[data-cell="notes"]') as HTMLElement;
+      ul.replaceChildren(...c.notes.map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
+      if (r && (!best || r.netMonthly > best.net)) best = { id: v.id, name: v.name, net: r.netMonthly };
+    }
+    set('best-name', best ? `${best.name} (${fmtUsd(best.net)} net per month)` : 'n/a');
+    document.querySelectorAll('[data-best]').forEach((el) => el.classList.toggle('hidden', !best || (el as HTMLElement).dataset.best !== best.id));
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

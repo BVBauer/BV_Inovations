@@ -5,6 +5,8 @@ import PricingTable from '../components/PricingTable.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import { toolById, planOf, show, CHECKED } from '../data/tools';
+import { fmtMinutes } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
 
 const fireflies = toolById('fireflies');
 const otter = toolById('otter');
@@ -15,6 +17,31 @@ const ffEnt = planOf(fireflies, 'Enterprise');
 const otPro = planOf(otter, 'Pro');
 const otBiz = planOf(otter, 'Business');
 const otStudent = planOf(otter, 'Student');
+
+const ffCaps = fireflies.freeCaps!;
+const otCaps = otter.freeCaps!;
+const otEnt = planOf(otter, 'Enterprise');
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+
+// Quick Verdict picks — must agree with the "Our verdict" section below (Fireflies for most small teams; Otter for long meetings / CRM sync).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: `Business is ${ffBiz.yearly.value} billed annually (a regular price, not a promo); ${fireflies.languages.value} listed versus Otter’s ${otter.languages.value}.`,
+  },
+  free: {
+    tool: 'fireflies',
+    reason: `Free plan allows ${fmtMinutes(ffCaps.maxMeetingMinutes as number)} recordings; Otter Basic allows ${fmtMinutes(otCaps.maxMeetingMinutes as number)} conversations and ${otCaps.monthlyMinutes} minutes a month.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `Enterprise is ${ffEnt.yearly.value} (annual only) with SSO/SCIM and a HIPAA BAA; Otter Enterprise needs ${otEnt.minSeats}+ users.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Pick Otter instead if your meetings run past ${hours(ffBiz.maxMeetingMinutes)} (Otter Business allows ${hours(otBiz.maxMeetingMinutes)}) or CRM sync across the team is central. Otter Pro is also a little cheaper billed monthly (${otPro.monthly.value} vs ${ffPro.monthly.value}).`,
+  },
+};
 
 const faqs = [
   {
@@ -48,6 +75,7 @@ const faqs = [
   datePublished="2026-12-05"
   dateModified="2026-12-05"
   faqs={faqs}
+  quickVerdict={quickVerdict}
 >
   <p>Fireflies.ai and Otter.ai are two of the best-known AI meeting assistants: they capture your online meetings, transcribe them and produce searchable summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime={CHECKED}>{CHECKED}</time>. Where we couldn’t confirm something, we say so.</p>
 

@@ -1,5 +1,8 @@
 ---
 import { SITE } from '../config/site';
+import { articlesOfType } from '../data/articles';
+const calculators = articlesOfType('tool').slice().reverse();
+const short = (t: string) => t.replace(/ \(Free( Tool)?\)$/, '');
 ---
 <header class="border-b border-slate-200 bg-white">
   <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
@@ -10,6 +13,16 @@ import { SITE } from '../config/site';
       <a href="/alternatives/" class="hover:text-brand-600">Alternatives</a>
       <a href="/reviews/" class="hover:text-brand-600">Reviews</a>
       <a href="/guides/" class="hover:text-brand-600">Guides</a>
+      {calculators.length > 0 && (
+        <details class="group relative">
+          <summary class="cursor-pointer list-none hover:text-brand-600 [&::-webkit-details-marker]:hidden">Free Tools <span aria-hidden="true">▾</span></summary>
+          <ul class="absolute left-0 z-50 mt-2 w-72 rounded-lg border border-slate-200 bg-white p-2 shadow-lg sm:right-0 sm:left-auto">
+            {calculators.map((a) => (
+              <li><a href={`/${a.slug}/`} class="block rounded px-3 py-2 hover:bg-brand-50 hover:text-brand-600">{short(a.title)}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <a href="/affiliate-disclosure/" class="hover:text-brand-600">Disclosure</a>
     </nav>
   </div>

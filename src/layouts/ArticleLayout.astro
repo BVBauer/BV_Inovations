@@ -10,6 +10,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import StickyCTA from '../components/StickyCTA.astro';
 import FAQ from '../components/FAQ.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
+import QuickVerdict from '../components/QuickVerdict.astro';
+import type { QuickVerdictPicks } from '../data/verdict';
 import { SITE } from '../config/site';
 import { toolById } from '../data/tools';
 
@@ -22,9 +24,11 @@ interface Props {
   datePublished: string;  // ISO date
   dateModified: string;   // ISO date
   faqs?: { q: string; a: string }[];
+  quickVerdict?: QuickVerdictPicks; // REQUIRED for type 'comparison' (build fails without it)
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
 }
-const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review } = Astro.props;
+const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review, quickVerdict } = Astro.props;
+if (type === 'comparison' && !quickVerdict) throw new Error(`Comparison article "${slug}" needs a quickVerdict prop (Best Overall / Best Free-Starter Value / Best for Teams).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(toolById);
@@ -112,6 +116,7 @@ if (faqs.length) {
           By the {SITE.name} editorial team · Published <time datetime={datePublished}>{datePublished}</time> · Updated <time datetime={dateModified}>{dateModified}</time>
         </p>
       </header>
+      {quickVerdict && <QuickVerdict picks={quickVerdict} />}
       <div class="prose-article">
         <slot />
         {faqs.length > 0 && <FAQ items={faqs} />}

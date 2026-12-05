@@ -38,6 +38,28 @@ export interface Plan {
   minSeats?: number;      // minimum seats/licenses/users, when the vendor requires one
   includes: string[];
   note?: string;
+  // Numeric mirrors of the verified figures above, used by the calculators (see NUMERIC below; a test checks they match the strings).
+  monthlyUsd?: number;       // per seat per month, billed monthly
+  yearlyUsd?: number;        // per seat per month, billed annually
+  annualOnly?: boolean;      // only sold with annual billing
+  promoAnnual?: boolean;     // the annual price is a promotion (Otter Cyber Monday)
+  maxMeetingMinutes?: number; // verified per-meeting recording limit (absent = not confirmed)
+  maxSeats?: number;         // verified member cap, when listed
+}
+
+/** Verified free-plan caps for the Free Tier Checker. A cap that is absent is not a cap we know of; `unconfirmed` lists caps we could not confirm. */
+export interface FreeCaps {
+  planName: string;
+  maxMeetingMinutes?: number | null;  // null = not confirmed
+  monthlyMinutes?: number;
+  meetingsPerMonth?: number;
+  storageMinutes?: number;            // total storage (Fireflies: per team)
+  aiNotesMeetings?: number;           // AI notes limited to this many meetings (period not stated)
+  aiCredits?: number;                 // credits; per-summary use not confirmed
+  uploadsTotal?: number;              // uploads / lifetime imports
+  conversationsKept?: number;
+  retentionMonths?: number;
+  unconfirmed: string[];
 }
 
 export interface Tool {
@@ -60,6 +82,7 @@ export interface Tool {
   compliance: Fig;        // HIPAA / SSO
   trial: Fig;
   bestFor: Fig;
+  freeCaps?: FreeCaps;
   plans: Plan[];
   pricingNotes: string[];
 }
@@ -249,6 +272,39 @@ export const TOOLS: Tool[] = [
     ],
   },
 ];
+
+/** Numeric mirrors keyed by `toolId/planName`. Prices are per seat per month in USD. */
+const NUMERIC: Record<string, Partial<Plan>> = {
+  'fireflies/Free': { maxMeetingMinutes: 120 },
+  'fireflies/Pro': { monthlyUsd: 18, yearlyUsd: 10 },
+  'fireflies/Business': { monthlyUsd: 29, yearlyUsd: 19, maxMeetingMinutes: 180 },
+  'fireflies/Enterprise': { yearlyUsd: 39, annualOnly: true, maxMeetingMinutes: 240 },
+  'otter/Basic': { maxMeetingMinutes: 30 },
+  'otter/Pro': { monthlyUsd: 16.99, yearlyUsd: 8.33, promoAnnual: true, maxMeetingMinutes: 90 },
+  'otter/Business': { monthlyUsd: 24, yearlyUsd: 19.99, promoAnnual: true, maxMeetingMinutes: 240, maxSeats: 25 },
+  'tldv/Free': { maxMeetingMinutes: 180 },
+  'tldv/Pro': { monthlyUsd: 29, yearlyUsd: 18 },
+  'tldv/Business': { monthlyUsd: 39, yearlyUsd: 29 },
+  'fathom/Premium': { monthlyUsd: 20, yearlyUsd: 16 },
+  'fathom/Team': { monthlyUsd: 19, yearlyUsd: 15 },
+  'fathom/Business': { monthlyUsd: 34, yearlyUsd: 25 },
+  'fathom/Enterprise': { yearlyUsd: 35, annualOnly: true },
+  'readai/Free': { maxMeetingMinutes: 60 },
+  'readai/Pro': { monthlyUsd: 19.75, yearlyUsd: 15, maxMeetingMinutes: 240 },
+  'readai/Enterprise': { monthlyUsd: 29.75, yearlyUsd: 22.5 },
+  'readai/Enterprise+': { monthlyUsd: 39.75, yearlyUsd: 29.75, maxMeetingMinutes: 480 },
+};
+for (const t of TOOLS) for (const p of t.plans) Object.assign(p, NUMERIC[`${t.id}/${p.name}`] ?? {});
+
+/** Free-plan caps (all verified 2026-12-05 unless listed in `unconfirmed`). */
+const FREE_CAPS: Record<string, FreeCaps> = {
+  fireflies: { planName: 'Free', maxMeetingMinutes: 120, storageMinutes: 400, aiCredits: 20, unconfirmed: [] },
+  otter: { planName: 'Basic', maxMeetingMinutes: 30, monthlyMinutes: 300, uploadsTotal: 3, conversationsKept: 25, unconfirmed: [] },
+  tldv: { planName: 'Free', maxMeetingMinutes: 180, aiNotesMeetings: 10, uploadsTotal: 5, retentionMonths: 3, unconfirmed: [] },
+  fathom: { planName: 'Free', maxMeetingMinutes: null, unconfirmed: ['meeting length limit', 'AI usage caps'] },
+  readai: { planName: 'Free', maxMeetingMinutes: 60, meetingsPerMonth: 5, unconfirmed: ['AI usage caps', 'storage'] },
+};
+for (const t of TOOLS) t.freeCaps = FREE_CAPS[t.id];
 
 export const toolById = (id: string) => {
   const t = TOOLS.find((x) => x.id === id);

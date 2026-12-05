@@ -18,6 +18,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'vs',
     tools: ['fireflies', 'otter'],
   },
+  {
+    slug: 'tools/meeting-roi-calculator',
+    title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
+    description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',
+    date: '2026-12-05',
+    type: 'tool',
+    tools: [],
+  },
+  {
+    slug: 'tools/free-tier-checker',
+    title: 'AI Note-Taker Free Tier Checker (Free Tool)',
+    description: 'Free checker: enter your meetings per week and length to see which AI note-taker free plans fit and which cap you would hit.',
+    date: '2026-12-05',
+    type: 'tool',
+    tools: [],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>

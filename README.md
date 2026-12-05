@@ -15,7 +15,8 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 - `src/data/articles.ts` — registry of LIVE pages; feeds the homepage, hubs and the automatic Related Comparisons & Reviews block.
 - `src/layouts/ArticleLayout.astro` — article template (top disclosure, breadcrumbs, sticky CTA, JSON-LD Article/BreadcrumbList/ItemList/FAQPage/Review).
 - `src/pages/fireflies-vs-otter.astro` — flagship article; copy it for new pages.
-- `docs/KEYWORD_PLAN.md` — the 20-page plan.
+- `docs/KEYWORD_PLAN.md` — the 20-page plan. `docs/SOCIAL_RECAPS.md` — ~250-word copy-paste recaps of each article.
+- `src/pages/tools/` + `src/lib/calculators.ts` — free calculators (meeting ROI, free-tier checker); `tests/calculators.test.mjs` (`npm test`); `scripts/validate-faq.mjs` (`npm run validate:faq`).
 - `scripts/indexnow.mjs` — IndexNow pinger (`npm run indexnow -- <urls>` or `-- --all`).
 
 ## Before launch (TODO)

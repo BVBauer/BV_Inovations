@@ -1,0 +1,36 @@
+---
+/**
+ * "Quick Verdict" box: Best Overall / Best Free-Starter Value / Best for Teams.
+ * Picks are a per-article prop (see ArticleLayout `quickVerdict`). Reasons must be built from src/data/tools.ts
+ * figures in the page (never typed as free-floating numbers) and must agree with the article's verdict section.
+ * CTAs go through AffiliateLink -> src/config/affiliate.ts. Stacks to one column on mobile.
+ */
+import AffiliateLink from './AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+interface Props { picks: QuickVerdictPicks }
+const { picks } = Astro.props;
+const slots = [
+  { key: 'overall', label: 'Best Overall', pick: picks.overall },
+  { key: 'free', label: 'Best Free / Starter Value', pick: picks.free },
+  { key: 'teams', label: 'Best for Teams', pick: picks.teams },
+] as const;
+---
+<section aria-labelledby="quick-verdict-h" class="my-6 rounded-xl border border-brand-100 bg-brand-50 p-4 sm:p-5" data-quick-verdict>
+  <h2 id="quick-verdict-h" class="!mt-0 mb-3 text-lg font-bold text-slate-900">Quick verdict</h2>
+  <ul class="grid list-none gap-3 !pl-0 md:grid-cols-3">
+    {slots.map(({ key, label, pick }) => (
+      <li class="flex flex-col rounded-lg border border-slate-200 bg-white p-4" data-slot={key}>
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{label}</p>
+        <p class="mt-1 text-lg font-extrabold text-slate-900">{toolById(pick.tool).name}</p>
+        <p class="mt-1 flex-1 text-sm text-slate-600">{pick.reason}</p>
+        <AffiliateLink tool={pick.tool} class="mt-3 w-full">Try {toolById(pick.tool).name}</AffiliateLink>
+      </li>
+    ))}
+  </ul>
+  {picks.note && (
+    <p class="mt-3 text-sm text-slate-700">{picks.note.text} <AffiliateLink tool={picks.note.tool} variant="text">See {toolById(picks.note.tool).name}</AffiliateLink></p>
+  )}
+  <p class="mt-2 text-xs text-slate-500">Picks are based on the verified figures in this article; “verify” items are excluded. Affiliate links.</p>
+</section>
