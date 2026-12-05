@@ -13,7 +13,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'fireflies-vs-otter',
     title: 'Fireflies vs Otter: Pricing, Features & Which Is Better (2026)',
-    description: 'Fireflies.ai and Otter.ai compared side by side, using only figures read from each vendor’s pricing page — with anything unconfirmed flagged.',
+    description: 'Fireflies.ai and Otter.ai compared with plan prices, free-tier limits, meeting-length caps and compliance, using figures read from each vendor’s pricing page.',
     date: '2026-12-05',
     type: 'vs',
     tools: ['fireflies', 'otter'],

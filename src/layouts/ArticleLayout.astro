@@ -50,6 +50,7 @@ const softwareApp = (t: ReturnType<typeof toolById>) => ({
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   description: t.tagline,
+  ...(t.schemaPrice ? { offers: { '@type': 'Offer', price: String(t.schemaPrice), priceCurrency: 'USD', url: t.pricingUrl } } : {}),
 });
 
 const jsonLd: Record<string, unknown>[] = [

@@ -29,7 +29,7 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
   tldv: {
     url: 'https://tldv.io/', // REPLACE once a tl;dv affiliate/referral program is found and joined
     placeholder: true,
-    // TODO: no tl;dv affiliate/partner program page was found — search again (check tldv.io footer, Rewardful/PartnerStack/Impact) before applying.
+    // TODO: no tl;dv affiliate program was seen on the 2026-12-05 check — search again (tldv.io footer, Rewardful/PartnerStack/Impact) before applying.
     program: 'unknown',
     applyUrl: null,
   },
@@ -42,7 +42,7 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
   readai: {
     url: 'https://www.read.ai/', // REPLACE once a Read.ai affiliate/referral program is found and joined
     placeholder: true,
-    // TODO: no Read.ai affiliate/partner program page was found — search again before applying.
+    // TODO: no Read.ai affiliate program was seen on the 2026-12-05 check — search again before applying.
     program: 'unknown',
     applyUrl: null,
   },

@@ -20,7 +20,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 
 ## Before launch (TODO)
 1. Create the Cloudflare Pages project, then replace `https://example.pages.dev` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.
-2. Fill every `verify` figure in `src/data/tools.ts` from the 2026-12-05 browser pricing report (only what was confirmed on the page).
+2. Resolve the remaining `verify` figures in `src/data/tools.ts` (list via `unverifiedFigures()`); figures were browser-verified on 2026-12-05.
 3. Apply to the affiliate programs and paste tracked links into `affiliate.ts`; set `contactEmail` in `site.ts`.
 4. Rename the brand if wanted; regenerate `public/og-default.png`.
 
