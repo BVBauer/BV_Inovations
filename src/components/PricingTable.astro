@@ -1,8 +1,8 @@
 ---
 import type { Tool } from '../data/tools';
-import { CHECKED } from '../data/tools';
+import { checkedOf } from '../data/tools';
 interface Props { tool: Tool; checked?: string }
-const { tool, checked = CHECKED } = Astro.props;
+const { tool, checked = checkedOf(tool) } = Astro.props;
 const flagged = tool.plans.some((p) => p.monthly.status === 'verify' || p.yearly.status === 'verify');
 const cellText = (v: string | null) => v ?? 'Not confirmed';
 import ToolBadge from './ToolBadge.astro';

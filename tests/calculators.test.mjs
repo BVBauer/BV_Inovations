@@ -69,7 +69,7 @@ t('auto tier: cheapest tier whose confirmed limit covers the meeting length', ()
   const long = { ...base, meetingMinutes: 120 };
   assert.equal(C.quoteVendor(toolById('otter').plans, long, C.calcSavings(long)).quote.planName, 'Business'); // Pro caps at 90
   const longer = { ...base, meetingMinutes: 200 };
-  assert.equal(C.quoteVendor(toolById('fireflies').plans, longer, C.calcSavings(longer)).quote.planName, 'Pro'); // Pro cap not confirmed, still eligible
+  assert.equal(C.quoteVendor(toolById('fireflies').plans, longer, C.calcSavings(longer)).quote.planName, 'Enterprise'); // Pro 2h and Business 3h caps (verified 2026-12-06) are too short; Enterprise allows 4h
 });
 t('explicit tier choice is respected; net ROI math', () => {
   const s = C.calcSavings(base);

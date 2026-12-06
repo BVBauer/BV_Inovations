@@ -23,7 +23,7 @@ const otCaps = otter.freeCaps!;
 const otEnt = planOf(otter, 'Enterprise');
 const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
 
-// Quick Verdict picks — must agree with the "Our verdict" section below (Fireflies for most small teams; Otter for long meetings / CRM sync).
+// Quick Verdict picks — must agree with the "Our verdict" section below (Fireflies for most small teams; Otter for long meetings / students).
 const quickVerdict: QuickVerdictPicks = {
   overall: {
     tool: 'fireflies',
@@ -39,18 +39,18 @@ const quickVerdict: QuickVerdictPicks = {
   },
   note: {
     tool: 'otter',
-    text: `Pick Otter instead if your meetings run past ${hours(ffBiz.maxMeetingMinutes)} (Otter Business allows ${hours(otBiz.maxMeetingMinutes)}) or CRM sync across the team is central. Otter Pro is also a little cheaper billed monthly (${otPro.monthly.value} vs ${ffPro.monthly.value}).`,
+    text: `Pick Otter instead if your meetings run past ${hours(ffBiz.maxMeetingMinutes)} (Otter Business allows ${hours(otBiz.maxMeetingMinutes)}) or you want Salesforce/HubSpot sync for up to 5 users on Business. Otter Pro is also a little cheaper billed monthly (${otPro.monthly.value} vs ${ffPro.monthly.value}).`,
   },
 };
 
 const faqs = [
   {
     q: 'Is Fireflies or Otter cheaper?',
-    a: `At the entry paid tier they are close when billed monthly: Otter Pro is ${otPro.monthly.value} versus Fireflies Pro at ${ffPro.monthly.value}. Annually, Fireflies Pro is ${ffPro.yearly.value} per month, while Otter’s ${otPro.yearly.value} is a Cyber Monday promo for first-time subscribers — Otter’s regular annual price was not shown, so we can’t compare it fairly. At the Business tier, Otter shows ${otBiz.monthly.value} monthly versus Fireflies at ${ffBiz.monthly.value}; billed annually, Fireflies Business is ${ffBiz.yearly.value} versus Otter’s promo ${otBiz.yearly.value}. Checked ${CHECKED}.`,
+    a: `At the entry paid tier they are close when billed monthly: Otter Pro is ${otPro.monthly.value} versus Fireflies Pro at ${ffPro.monthly.value}. Annually, Fireflies Pro is ${ffPro.yearly.value} per month, while Otter’s ${otPro.yearly.value?.split(' (')[0]} was shown alongside a Cyber Monday promo for first-time subscribers — Otter’s regular post-promo annual price is not confirmed, so we can’t compare it fairly. At the Business tier, Otter shows ${otBiz.monthly.value} monthly versus Fireflies at ${ffBiz.monthly.value}; billed annually, Fireflies Business is ${ffBiz.yearly.value} versus Otter’s promo-period ${otBiz.yearly.value?.split(' (')[0]}. Checked ${CHECKED}.`,
   },
   {
     q: 'Which has the better free plan?',
-    a: `Fireflies’ free plan is more generous on paper: ${fireflies.freeTier.value}. Otter’s Basic plan is ${otter.freeTier.value}. Fireflies’ “Unlimited*” transcription carries an asterisk on the page whose terms we have not confirmed.`,
+    a: `Fireflies’ free plan is more generous on paper: ${fireflies.freeTier.value}. Otter’s Basic plan is ${otter.freeTier.value}. Fireflies’ “Unlimited*” transcription carries an asterisk, and the FAQ and comparison table describe Free transcription as “Limited”.`,
   },
   {
     q: 'Do Fireflies and Otter charge per seat?',
@@ -58,11 +58,11 @@ const faqs = [
   },
   {
     q: 'Which one supports HIPAA and SSO?',
-    a: `Fireflies Enterprise (${ffEnt.yearly.value}, annual billing only) lists SSO/SCIM and a HIPAA BAA. Otter Enterprise is custom-priced with a 100-user minimum, lists SSO/SCIM, and offers HIPAA as an add-on. A small team that needs HIPAA will find Fireflies’ published Enterprise price easier to plan around.`,
+    a: `Fireflies Enterprise (${ffEnt.yearly.value}, annual billing only) lists SSO + SCIM and is HIPAA-ready with a BAA. Otter Enterprise is custom-priced with a 100-user minimum, lists SSO/SCIM, and offers HIPAA as an add-on. A small team that needs HIPAA will find Fireflies’ published Enterprise price easier to plan around.`,
   },
   {
     q: 'Does either one offer a free trial or a student discount?',
-    a: `Neither tool stated a trial on the pricing pages we read, but we have not confirmed that either way. Otter has a Student plan at ${otStudent.yearly.value}. Fireflies didn’t list a student plan on the page we read. Checked ${CHECKED}.`,
+    a: `Neither pricing page showed trial terms, so we have not confirmed a trial either way. Otter has a student/teacher plan at ${otStudent.yearly.value} (or ${otStudent.monthly.value} monthly). Fireflies didn’t list a student plan on the page we read. Checked ${CHECKED}.`,
   },
 ];
 ---
@@ -73,7 +73,7 @@ const faqs = [
   type="comparison"
   tools={['fireflies', 'otter']}
   datePublished="2026-12-05"
-  dateModified="2026-12-05"
+  dateModified="2026-12-06"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
@@ -88,18 +88,18 @@ const faqs = [
   <PricingTable tool={otter} />
   <h3>Reading Otter’s prices correctly</h3>
   <ul>
-    <li><strong>Annual prices are a promo.</strong> Otter’s annual prices ({otPro.yearly.value?.split(' (')[0]} Pro, {otBiz.yearly.value?.split(' (')[0]} Business) were a Cyber Monday promotion for first-time subscribers. The regular annual price wasn’t shown, so we don’t know it.</li>
-    <li><strong>Business monthly:</strong> $30 was struck through and the page showed $24 with “20% off 3 months+”. We haven’t confirmed how long the discount lasts.</li>
+    <li><strong>Treat the annual prices as promotional.</strong> On {otter.checked} Otter still showed a Cyber Monday banner (“50% off Pro annual or Business annual”, first-time subscribers) next to annual prices of {otPro.yearly.value?.split(' (')[0]} Pro and {otBiz.yearly.value?.split(' (')[0]} Business. It isn’t clear whether those are promo-applied, so the regular post-promo annual price is not confirmed.</li>
+    <li><strong>Business monthly:</strong> $30 was struck through and the page showed $24 per user, “20% off for 3 months”, for first-time subscribers only.</li>
   </ul>
 
   <h2>How the plans compare</h2>
   <h3>Free plans</h3>
   <p>Fireflies Free allows 2-hour recordings, with 400 minutes of storage per team and 20 AI credits. Otter Basic is far tighter: 300 minutes a month, 30 minutes per conversation, only the last 25 conversations kept, and 3 lifetime imports. If you want to try the product on real meetings before paying, Fireflies’ free plan gives you more room.</p>
   <h3>Paid plans</h3>
-  <p>At Pro level the two are within about a dollar of each other monthly. Otter Pro gives 1,200 minutes with a 90-minute meeting cap and CRM sync for 5 users. Fireflies Pro gives 8,000 minutes of storage per seat and 20 AI credits. At Business level, Fireflies adds unlimited storage, 30 AI credits, conversation intelligence and a 3-hour limit. Otter Business adds unlimited transcription, 4 hours per meeting, unlimited CRM sync and up to 25 members.</p>
+  <p>At Pro level the two are within about a dollar of each other monthly. Otter Pro gives 1,200 minutes a month with a 90-minute cap, unlimited storage and Salesforce/HubSpot sync for 1 user. Fireflies Pro gives unlimited transcription, 8,000 minutes of storage per seat, 20 AI credits, a 2-hour recording limit and unlimited integrations (CRM integrations start at Pro). At Business level, Fireflies adds unlimited storage, 30 AI credits and a 3-hour limit. Otter Business adds unlimited meetings, 4 hours per conversation, CRM sync for 5 users and up to 25 members.</p>
   <h3>Enterprise, languages and compliance</h3>
-  <p>Fireflies lists 100+ languages; Otter lists 17. Fireflies Enterprise has a published price ({ffEnt.yearly.value}, annual only) with SSO/SCIM and a HIPAA BAA. Otter Enterprise is custom-priced with a 100-user minimum, SSO/SCIM, and HIPAA as an add-on.</p>
-  <p>Not confirmed: whether Fireflies offers CRM sync, and whether either tool has a free trial.</p>
+  <p>Fireflies lists 100+ languages; Otter lists 17. Fireflies Enterprise has a published price ({ffEnt.yearly.value}, annual only) with SSO + SCIM and is HIPAA-ready with a BAA. Otter Enterprise is custom-priced, with SSO/SCIM and domain capture needing a 100-user minimum license, and HIPAA as an add-on.</p>
+  <p>Not confirmed: whether either tool has a free trial, and Otter’s regular post-promo annual price.</p>
 
   <ProsCons
     title="Fireflies.ai"
@@ -112,21 +112,21 @@ const faqs = [
     cons={[
       'Business caps recordings at 3 hours; Otter Business allows 4 hours per meeting.',
       'Free storage is only 400 minutes per team.',
-      'CRM sync wasn’t confirmed, and no trial was stated.',
+      'Pro, like Free, caps recordings at 2 hours, and no trial terms were shown.',
       'Monthly Business is $29, versus Otter’s discounted $24.',
     ]}
   />
   <ProsCons
     title="Otter.ai"
     pros={[
-      'Business allows 4 hours per meeting, unlimited transcription and unlimited CRM sync.',
-      'Pro includes CRM sync for 5 users.',
+      'Business allows 4 hours per conversation, unlimited meetings and CRM sync for 5 users.',
+      'Pro includes unlimited storage and Salesforce/HubSpot/Zapier (CRM sync for 1 user).',
       'Cheaper at the entry paid tier billed monthly ($16.99 versus $18).',
-      'A Student plan at $6.67 a month, billed $79.99 a year.',
+      'A student/teacher plan at $6.67 a month, billed $79.99 a year.',
     ]}
     cons={[
       'Free plan is tight: 30 minutes per conversation and only the last 25 conversations kept.',
-      'Annual prices shown were a first-time-subscriber promo; the regular annual price wasn’t shown.',
+      'Annual prices were shown during a first-time-subscriber promo; the regular annual price isn’t confirmed.',
       'Only 17 languages listed.',
       'Enterprise has a 100-user minimum, and HIPAA is an add-on.',
     ]}
@@ -134,14 +134,14 @@ const faqs = [
 
   <h2>Our verdict</h2>
   <p><strong>For most small teams, Fireflies is the safer pick.</strong> Its free plan is easier to test properly, it supports 100+ languages, its Business price billed annually ($19 per seat) is a regular price rather than a promotion, and it publishes an Enterprise price that includes SSO/SCIM and a HIPAA BAA. That last point matters for a small team handling regulated conversations, because Otter’s Enterprise tier has a 100-user minimum.</p>
-  <p><strong>Choose Otter if long meetings or CRM sync drive your decision.</strong> Otter Business allows 4 hours per meeting with unlimited transcription and unlimited CRM sync, against Fireflies’ 3-hour limit on Business. Otter is also a bit cheaper on monthly Pro and on discounted monthly Business, and it has a Student plan.</p>
-  <p><strong>Caveats.</strong> Otter’s annual prices are a Cyber Monday promo for first-time subscribers, and its regular annual price isn’t shown, so don’t build a budget on them. Fireflies’ “Unlimited*” transcription carries an asterisk we haven’t unpacked. We also couldn’t confirm Fireflies’ CRM sync or a trial for either tool, so check those on the vendor pages if they matter to you.</p>
+  <p><strong>Choose Otter if long meetings drive your decision.</strong> Otter Business allows 4 hours per conversation with unlimited meetings and CRM sync for 5 users, against Fireflies’ 3-hour limit on Business. Otter is also a bit cheaper on monthly Pro and on discounted monthly Business, and it has a Student plan.</p>
+  <p><strong>Caveats.</strong> Otter’s annual prices were shown during a Cyber Monday promo for first-time subscribers, and its regular annual price isn’t confirmed, so don’t build a budget on them. Fireflies’ free “Unlimited*” transcription carries an asterisk, and its FAQ calls Free transcription “Limited”. Neither page showed trial terms, so check those on the vendor pages if they matter to you.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fireflies.ai if…</h3>
   <p>you want to test a capable free plan first, you work in languages beyond Otter’s 17, you’re a small team that needs a HIPAA BAA or SSO at a published price, or you’d rather rely on a regular annual price than a promo.</p>
   <h3>Pick Otter.ai if…</h3>
-  <p>you run meetings longer than 3 hours, you rely on CRM sync across your team, you’re a student, or the discounted $24 monthly Business price fits your budget.</p>
+  <p>you run meetings longer than 3 hours, you want CRM sync for up to 5 users on Business, you’re a student or teacher, or the discounted $24 monthly Business price fits your budget.</p>
   <p>Check each vendor’s published plans directly:</p>
   <div class="flex flex-wrap gap-2">
     <AffiliateLink tool="fireflies">See Fireflies.ai plans</AffiliateLink>

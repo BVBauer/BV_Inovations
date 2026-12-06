@@ -19,6 +19,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['fireflies', 'otter'],
   },
   {
+    slug: 'fireflies-vs-fathom',
+    title: 'Fireflies vs Fathom: Pricing, Features & Which Is Better (2026)',
+    description: 'Fireflies.ai and Fathom compared with plan prices, free-plan limits, seat minimums, HIPAA and SSO, using figures read from each vendor’s pricing page.',
+    date: '2026-12-06',
+    type: 'vs',
+    tools: ['fireflies', 'fathom'],
+  },
+  {
+    slug: 'otter-vs-fathom',
+    title: 'Otter vs Fathom: Pricing, Features & Which Is Better (2026)',
+    description: 'Otter.ai and Fathom compared with plan prices, free-plan limits, meeting caps, CRM sync and HIPAA, with Otter’s promo prices labelled.',
+    date: '2026-12-06',
+    type: 'vs',
+    tools: ['otter', 'fathom'],
+  },
+  {
     slug: 'tools/meeting-roi-calculator',
     title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
     description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',

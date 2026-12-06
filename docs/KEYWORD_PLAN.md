@@ -7,8 +7,8 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | # | Status | Title |
 |---|--------|-------|
 | 1 | **LIVE** | Fireflies vs Otter: Pricing, Features & Which Is Better (2026) |
-| 2 | planned | Fireflies vs Fathom: Pricing, Features & Which Is Better (2026) |
-| 3 | planned | Otter vs Fathom: Pricing, Features & Which Is Better (2026) |
+| 2 | **LIVE** | Fireflies vs Fathom: Pricing, Features & Which Is Better (2026) |
+| 3 | **LIVE** | Otter vs Fathom: Pricing, Features & Which Is Better (2026) |
 | 4 | planned | Fireflies vs tl;dv: Pricing, Features & Which Is Better (2026) |
 | 5 | planned | Otter vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 6 | planned | Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) |

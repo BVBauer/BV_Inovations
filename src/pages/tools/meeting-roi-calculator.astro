@@ -2,7 +2,8 @@
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import ToolBadge from '../../components/ToolBadge.astro';
-import { TOOLS, CHECKED } from '../../data/tools';
+import { TOOLS, checkDatesText } from '../../data/tools';
+const DATES = checkDatesText(TOOLS.filter((t) => t.id !== 'readai'));
 import { ROI_DEFAULTS as D, AUTO, WEEKS_PER_MONTH, calcSavings, quoteVendor, vendorCells, hasPrice, fmtNum, fmtUsd } from '../../lib/calculators';
 
 const vendorIds = ['fireflies', 'otter', 'tldv', 'fathom'];
@@ -22,7 +23,7 @@ const fields = [
 const faqs = [
   { q: 'How is the time saved calculated?', a: `Hours saved per week = team size × meetings per week × manual-note minutes per meeting × the share of that time you expect the tool to save ÷ 60. A month is treated as ${WEEKS_PER_MONTH} weeks. The dollar value is hours saved × the hourly cost you enter.` },
   { q: 'Is the time saved a promise?', a: 'No. The share of note time saved is an estimate you control, and every starting value is an example assumption, not a benchmark. No vendor figure is used for time saved. Change the numbers to reflect your own meetings.' },
-  { q: 'Where do the seat prices come from?', a: `Per-seat prices come from each vendor’s official pricing page, read in a browser on ${CHECKED} and stored in our pricing data. The calculator multiplies the price by the seats you would be billed for, and raises the seat count to a plan’s minimum when there is one (for example, Fathom Team and Business need at least 2).` },
+  { q: 'Where do the seat prices come from?', a: `Per-seat prices come from each vendor’s official pricing page, read in a browser (${DATES}) and stored in our pricing data. The calculator multiplies the price by the seats you would be billed for, and raises the seat count to a plan’s minimum when there is one (for example, Fathom Team and Business need at least 2).` },
   { q: 'Why is Otter’s annual price labelled a promo?', a: 'Otter’s annual prices on our check date were a Cyber Monday promotion for first-time subscribers, and its regular annual price was not shown. Treat annual Otter results as promotional. Monthly billing shows Otter’s monthly prices.' },
   { q: 'What happens with annual-only plans?', a: 'Some Enterprise plans are sold with annual billing only. If you pick monthly billing, those plans still show their annual-billing price per seat per month and say that it is billed yearly.' },
   { q: 'Which plan tier does the calculator pick?', a: 'By default (Auto) it picks each vendor’s cheapest priced tier whose confirmed per-meeting recording limit covers your average meeting length; if a limit is not confirmed, it still counts the tier and says the limit is not confirmed. You can also choose a tier yourself.' },
@@ -40,7 +41,7 @@ const faqs = [
   featureList={['Weekly and monthly hours saved and their dollar value', 'Exact monthly seat cost for Fireflies.ai, Otter.ai, tl;dv and Fathom from verified plan prices', 'Seat minimums, annual-only plans and promo prices labelled', 'Net ROI per vendor', 'Runs in the browser with no data collection']}
 >
   <p>Estimate what an AI note-taker could be worth to your team, then see what each vendor would cost per month for your headcount. Enter how many people attend meetings, how many meetings they have, and how long they spend writing notes by hand.</p>
-  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Time saved is your estimate, not a vendor claim.</strong> The starting values are example assumptions, not benchmarks. A month is treated as {WEEKS_PER_MONTH} weeks. Prices are per seat, from each vendor’s official pricing page (checked <time datetime={CHECKED}>{CHECKED}</time>).</p>
+  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Time saved is your estimate, not a vendor claim.</strong> The starting values are example assumptions, not benchmarks. A month is treated as {WEEKS_PER_MONTH} weeks. Prices are per seat, from each vendor’s official pricing page (checked {DATES}).</p>
 
   <form id="roi-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
     {fields.map((f) => (

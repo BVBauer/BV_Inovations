@@ -2,7 +2,8 @@
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import ToolBadge from '../../components/ToolBadge.astro';
-import { TOOLS, CHECKED } from '../../data/tools';
+import { TOOLS, checkDatesText } from '../../data/tools';
+const DATES = checkDatesText();
 import { FREE_DEFAULTS as D, WEEKS_PER_MONTH, checkFree, FREE_LABEL, fmtNum } from '../../lib/calculators';
 
 const tools = TOOLS.filter((t) => t.freeCaps);
@@ -17,7 +18,7 @@ const summaryText =
   (summaryFits.length ? `Free plans that fit with every checked cap confirmed: ${summaryFits.join(', ')}.` : 'No free plan clearly fits with every checked cap confirmed.') +
   (summaryUnconf.length ? ` No confirmed cap is exceeded, but something is not confirmed for: ${summaryUnconf.join(', ')}.` : '');
 const faqs = [
-  { q: 'How does the checker decide a free plan “fits”?', a: `It compares your meetings per week and average meeting length with the free-plan caps we confirmed on each vendor’s pricing page (${CHECKED}). If any cap is exceeded it says “Hits a cap” and names the cap. A month is treated as ${WEEKS_PER_MONTH} weeks.` },
+  { q: 'How does the checker decide a free plan “fits”?', a: `It compares your meetings per week and average meeting length with the free-plan caps we confirmed on each vendor’s pricing page (checked ${DATES}). If any cap is exceeded it says “Hits a cap” and names the cap. A month is treated as ${WEEKS_PER_MONTH} weeks.` },
   { q: 'Why does a plan say “Not confirmed” instead of “Fits”?', a: 'When a cap on a free plan could not be confirmed (for example Fathom’s per-meeting length and AI usage caps, or Read.ai’s AI caps and storage), the checker will not claim the plan fits. It shows what is not confirmed so you can check the vendor’s page.' },
   { q: 'What is the difference between storage and a monthly limit?', a: `Fireflies’ ${cap('fireflies').storageMinutes} minutes of storage per team is a total, not a monthly allowance, and the page doesn’t say whether deleting recordings frees space. The checker flags it as a cap if one month of your meetings already exceeds it, and otherwise estimates how many months it would last.` },
   { q: 'Do the AI summary and upload fields matter?', a: `They are optional. If you enter the number of meetings per month that need AI summaries, the checker compares it with tl;dv’s AI-notes limit (${cap('tldv').aiNotesMeetings} meetings) and Fireflies’ ${cap('fireflies').aiCredits} AI credits. Otter’s ${cap('otter').uploadsTotal} lifetime imports and tl;dv’s ${cap('tldv').uploadsTotal} uploads are compared with the uploads you expect to need, treated as a total. Where a vendor doesn’t say whether a limit is monthly or total, the result says so.` },
@@ -34,7 +35,7 @@ const faqs = [
   faqs={faqs}
   featureList={['Checks Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai free plans against verified caps', 'Names the exact cap you would hit', 'Shows "not confirmed" where a cap could not be verified', 'Runs in the browser with no data collection']}
 >
-  <p>Can you stay on a free plan? Enter how many meetings you have and how long they run, and we’ll check each free plan against the caps we confirmed on the vendors’ pricing pages (<time datetime={CHECKED}>{CHECKED}</time>).</p>
+  <p>Can you stay on a free plan? Enter how many meetings you have and how long they run, and we’ll check each free plan against the caps we confirmed on the vendors’ pricing pages (checked {DATES}).</p>
   <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>How to read this.</strong> “Fits” means no confirmed cap is exceeded <em>and</em> every cap we checked is confirmed. Where a cap is not confirmed, we say “Not confirmed” rather than claim a fit. A month is treated as {WEEKS_PER_MONTH} weeks. The starting values are examples.</p>
 
   <form id="free-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
