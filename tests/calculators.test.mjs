@@ -17,7 +17,8 @@ t('numeric mirrors match the price strings in tools.ts', () => {
   assert.ok(checked >= 20);
   assert.equal(planOf(toolById('fathom'), 'Team').minSeats, 2);
   assert.equal(planOf(toolById('fathom'), 'Business').minSeats, 2);
-  assert.equal(planOf(toolById('otter'), 'Pro').promoAnnual, true);
+  assert.equal(planOf(toolById('otter'), 'Pro').firstYearPromoYearlyUsd, 4.17); // stacked first-year promo is mirrored separately, never used as the regular price
+  assert.equal(planOf(toolById('otter'), 'Business').monthlyUsd, 30); // regular monthly (the $24 first-3-months offer is a promo)
   assert.equal(planOf(toolById('fireflies'), 'Enterprise').annualOnly, true);
 });
 
@@ -46,17 +47,17 @@ t('annual-only plans: monthly billing shows the annual price and says so', () =>
   assert.ok(q.notes.some((x) => /Annual billing only/.test(x)));
   assert.equal(C.quotePlan(planOf(toolById('fathom'), 'Enterprise'), { ...base, billing: 'annual' }).monthlyCost, 175);
 });
-t('Otter annual prices are labelled promo; monthly prices are not', () => {
+t('Otter uses regular prices: annual $8.33 / $19.99 are regular, the stacked first-year promo is only a note', () => {
   const pro = planOf(toolById('otter'), 'Pro');
   const a = C.quotePlan(pro, { ...base, billing: 'annual' });
-  assert.ok(a.promo); assert.equal(a.monthlyCost, 41.65); assert.ok(a.notes.some((x) => /Cyber Monday promo/.test(x)));
+  assert.ok(!a.promo); assert.equal(a.monthlyCost, 41.65); assert.ok(a.notes.some((x) => /\$4\.17/.test(x)) && a.notes.some((x) => /first-time subscribers/.test(x)));
   const m = C.quotePlan(pro, base);
   assert.ok(!m.promo); assert.equal(m.monthlyCost, 84.95);
   assert.equal(C.quotePlan(planOf(toolById('otter'), 'Business'), { ...base, billing: 'annual' }).monthlyCost, 99.95);
 });
-t('Otter Business monthly is the discounted $24 and carries the struck-through note', () => {
+t('Otter Business monthly is the regular $30 and the first-3-months $24 offer is only a note', () => {
   const q = C.quotePlan(planOf(toolById('otter'), 'Business'), base);
-  assert.equal(q.monthlyCost, 120); assert.ok(q.notes.some((x) => /struck through/.test(x)));
+  assert.equal(q.monthlyCost, 150); assert.ok(q.notes.some((x) => /20% off for 3 months/.test(x)));
 });
 t('Otter has no price for Enterprise/Student in the calculator; Otter Business flags >25 members', () => {
   const q = C.quotePlan(planOf(toolById('otter'), 'Business'), { ...base, teamSize: 30 });
@@ -110,10 +111,21 @@ t('tl;dv Free: 3-hour limit, AI notes for 10 meetings, 5 uploads, 3-month retent
   assert.ok(free('tldv', { ...std, uploads: 6 }).hits.some((h) => /5 uploads/.test(h)));
   assert.ok(free('tldv', std).notes.some((x) => /3 months/.test(x)));
 });
-t('Fathom Free never claims "fits": meeting length and AI caps are not confirmed', () => {
-  const r = free('fathom', { meetingsPerWeek: 1, meetingMinutes: 10 });
-  assert.equal(r.status, 'unconfirmed'); assert.deepEqual(r.unconfirmed, ['meeting length limit', 'AI usage caps']);
-  assert.equal(r.hits.length, 0);
+t('Fathom Free has no meeting-length cap: it fits, with the template/Ask Fathom caveat as a note', () => {
+  const r = free('fathom', { meetingsPerWeek: 1, meetingMinutes: 600 });
+  assert.equal(r.status, 'fits'); assert.equal(r.hits.length, 0); assert.deepEqual(r.unconfirmed, []);
+  assert.ok(r.notes.some((x) => /first 5 calls a month/.test(x)));
+});
+t('tl;dv Free: 40 web recordings a week cap', () => {
+  assert.ok(free('tldv', { meetingsPerWeek: 45, meetingMinutes: 30 }).hits.some((h) => /40 web recordings a week/.test(h)));
+  assert.ok(!free('tldv', std).hits.some((h) => /web recordings/.test(h)));
+});
+t('Fireflies Free notes the Auto-Join requirement', () => {
+  assert.ok(free('fireflies', { meetingsPerWeek: 2, meetingMinutes: 30 }).notes.some((x) => /Auto-Join/.test(x)));
+});
+t('Fathom paid plans have no meeting-length cap, so the length check passes', () => {
+  const q = C.quotePlan(planOf(toolById('fathom'), 'Team'), { ...base, meetingMinutes: 600 });
+  assert.equal(q.length, 'ok'); assert.ok(!q.notes.some((x) => /not confirmed/.test(x)));
 });
 t('a month is 4.33 weeks', () => { assert.equal(C.WEEKS_PER_MONTH, 4.33); });
 

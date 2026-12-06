@@ -10,15 +10,15 @@ Format per entry: `## <title> — <date>` · recap (~250 words) · link.
 
 Fireflies.ai or Otter.ai for your meeting notes? We read both pricing pages in a browser on December 5, 2026 and flagged anything we couldn't confirm.
 
-**Free plans.** Fireflies Free allows 2-hour recordings, 400 minutes of storage per team and 20 AI credits, with "Unlimited*" transcription (the asterisk is on the page). Otter Basic is tighter: 300 minutes a month, 30 minutes per conversation, 3 lifetime imports, and only your last 25 conversations kept.
+**Free plans.** Fireflies Free allows 2-hour recordings, 400 minutes of storage per team and 20 AI credits, with unlimited transcription when Auto-Join is enabled (manual uploads cap at 3 free transcriptions plus sign-up credits). Otter Basic is tighter: 300 minutes a month, 30 minutes per conversation, 3 lifetime imports, and only your last 25 conversations kept.
 
-**Paid plans (per seat, monthly).** Otter Pro is $16.99 versus Fireflies Pro at $18. At the Business tier Fireflies is $29, while Otter shows a discounted $24 (it was struck through at $30). Billed annually, Fireflies Business is $19 per seat, a regular price. Otter's annual prices ($8.33 Pro, $19.99 Business) were a Cyber Monday promo for first-time subscribers, and its regular annual price wasn't shown, so don't budget on them.
+**Paid plans (per seat, monthly).** Otter Pro is $16.99 versus Fireflies Pro at $18. At the Business tier Fireflies is $29 and Otter is $30. Billed annually, Fireflies Business is $19 per seat and Otter's regular annual prices are $8.33 Pro and $19.99 Business (a Cyber Monday banner stacks an extra first-year promo for first-time subscribers, which we don't count). Otter Business is $30 a month regularly; $24 was a first-3-months offer.
 
 **Limits that matter.** Fireflies Business allows 3-hour recordings; Otter Business allows 4 hours and unlimited CRM sync. Fireflies lists 100+ languages; Otter lists 17.
 
 **Compliance.** Fireflies Enterprise is $39 per seat (annual only) with SSO/SCIM and a HIPAA BAA. Otter Enterprise is custom-priced with a 100-user minimum and HIPAA as an add-on.
 
-**Who should pick which?** Most small teams: Fireflies, for the easier free trial, language coverage and published Enterprise price. Pick Otter if your meetings run past 3 hours or CRM sync is central.
+**Who should pick which?** Most small teams: Fireflies, for the 7-day Business trial, language coverage and published Enterprise price. Pick Otter if your meetings run past 3 hours or CRM sync is central.
 
 Always confirm prices on the vendor's page before buying.
 
@@ -28,13 +28,13 @@ Full comparison, with sources and check dates: https://www.sightplainreviews.com
 
 Fireflies.ai or Fathom for your meeting notes? We read both pricing pages in a browser on December 6, 2026. Neither was running a promotion, and we flagged anything the pages didn't show.
 
-**Free plans.** Fathom Free gives unlimited recordings and transcription, CRM sync for up to 3 users per domain, and unlimited storage. Fireflies Free has a 2-hour recording limit, 400 minutes of storage per team and 20 AI credits. The plan card says "Unlimited transcription*", but its FAQ calls free transcription "Limited".
+**Free plans.** Fathom Free gives unlimited recordings and transcription, CRM sync for up to 3 users per domain, and unlimited storage. Fireflies Free has a 2-hour recording limit, 400 minutes of storage per team and 20 AI credits. Its unlimited free transcription needs Auto-Join enabled.
 
 **Paid plans (per user).** For one person, Fireflies Pro is $18 monthly or $10 billed annually, and Fathom Premium is $20 or $16. For teams, Fathom Team is $19 monthly or $15 annually (2-user minimum), while Fireflies Business is $29 or $19 per seat. Fathom Business is $34 or $25 and adds unlimited CRM-connected users, CRM field sync and Deal View.
 
 **Compliance.** Fathom includes HIPAA with a standard BAA on Team and Business. Fireflies' BAA (HIPAA-ready) sits on Enterprise at $39 per seat, annual only, with SSO + SCIM. Fathom Enterprise is $35 per user, annual only, with SSO & Okta SCIM.
 
-**Gaps.** Fathom's page didn't show meeting-length caps, AI limits or a language count. Fireflies lists 100+ languages (most in beta). Neither showed trial terms. Fathom offers a 90-day guarantee.
+**Limits and trials.** Fathom has no meeting-length cap, but on Free its custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited. Fireflies lists 100+ languages (most in beta); Fathom lists 38 transcript languages. Fireflies has a 7-day Business trial (card required); Fathom has a 30-day Premium trial and a 90-day money-back guarantee.
 
 **Who should pick which?** For most individuals and small teams we'd pick Fathom: an unmetered free plan, unlimited storage and a cheaper BAA. Pick Fireflies if you need many languages or want the cheapest annual solo plan.
 
@@ -44,13 +44,13 @@ Full comparison, with sources and check dates: https://www.sightplainreviews.com
 
 ## Otter vs Fathom: Pricing, Features & Which Is Better (2026) — 2026-12-06
 
-Otter.ai or Fathom? We read both pricing pages in a browser on December 6, 2026. Otter was still running a Cyber Monday promotion, so we label its promo prices.
+Otter.ai or Fathom? We read both pricing pages in a browser on December 6, 2026. Otter was still running a Cyber Monday promotion, so we keep its regular and promo prices separate.
 
 **Free plans.** Fathom Free gives unlimited recordings and transcription, plus CRM sync for up to 3 users per domain. Otter Basic is tight: 300 minutes per user a month, 30 minutes per conversation, 3 lifetime imports, the 25 most recent conversations, and 20 AI Chat queries a month.
 
-**Paid plans (per user, monthly).** Otter Pro is $16.99 and Fathom Premium is $20. Otter Business was $30, struck through to $24 for 3 months for first-time subscribers. Fathom Team is $19 (2-user minimum) and Business is $34. Billed annually, Fathom is $16 Premium, $15 Team and $25 Business, all regular prices. Otter showed $8.33 Pro and $19.99 Business next to a "50% off annual" promo banner, so its regular annual price isn't confirmed. Don't budget on those figures.
+**Paid plans (per user, monthly).** Otter Pro is $16.99 and Fathom Premium is $20. Otter Business is $30 (first-time subscribers saw $24 for 3 months). Fathom Team is $19 (2-user minimum) and Business is $34. Billed annually, Fathom is $16 Premium, $15 Team and $25 Business, and Otter's regular prices are $8.33 Pro and $19.99 Business (a Cyber Monday banner stacks an extra first-year promo, Pro at $4.17, for first-time subscribers).
 
-**Limits and CRM.** Otter Pro has 1,200 minutes a month and a 90-minute cap. Business allows 4 hours per conversation, up to 25 members, and Salesforce/HubSpot sync for 5 users (1 on Pro). Fathom Business allows unlimited CRM-connected users and unlimited storage, but its page didn't show meeting-length caps or a language count. Otter lists 17 languages.
+**Limits and CRM.** Otter Pro has 1,200 minutes a month and a 90-minute cap. Business allows 4 hours per conversation, up to 25 members, and Salesforce/HubSpot sync for 5 users (1 on Pro). Fathom Business allows unlimited CRM-connected users and unlimited storage, with no meeting-length cap on any plan. Fathom lists 38 transcript languages; Otter lists 17.
 
 **Compliance.** Fathom includes a standard BAA from Team. At Otter, HIPAA is an Enterprise add-on, and SSO/SCIM needs a 100-user minimum license.
 
@@ -59,3 +59,41 @@ Otter.ai or Fathom? We read both pricing pages in a browser on December 6, 2026.
 Always confirm prices on the vendor's page before buying.
 
 Full comparison, with sources and check dates: https://www.sightplainreviews.com/otter-vs-fathom/
+
+## Fireflies vs tl;dv: Pricing, Features & Which Is Better (2026) — 2026-12-06
+
+Fireflies.ai or tl;dv? We read both pricing pages in a browser on December 6, 2026 and used Fireflies details the site owner confirmed that day. Neither was running a promotion.
+
+**Paid plans (per seat).** Fireflies is cheaper at every published tier. Pro is $18 monthly or $10 billed annually, versus tl;dv Pro at $29 or $18. Business is $29 or $19, versus tl;dv at $39 or $29. Fireflies Enterprise is $39 (annual only); tl;dv Enterprise is custom-priced.
+
+**Free plans.** tl;dv Free has unlimited recordings, transcription and storage in 100+ languages with a 3-hour limit, but AI notes for only 10 meetings, 5 uploads, 3-month retention and 40 web recordings a week. Fireflies Free has 400 minutes of storage per team, 20 AI credits and a 2-hour recording limit; unlimited transcription needs Auto-Join enabled, and manual uploads cap at 3 free transcriptions plus sign-up credits.
+
+**Limits and compliance.** Fireflies caps recordings at 2 hours on Pro and 3 on Business; tl;dv allows 3 hours on every plan. Fireflies Enterprise lists SSO + SCIM and a HIPAA BAA. tl;dv Enterprise lists custom SSO and SCIM (GDPR, SOC 2 and EU AI Act compliant) but no HIPAA.
+
+**Trials and seats.** Fireflies has a 7-day Business trial (card required) and a 1-seat minimum. tl;dv has a trial of unknown length; any paid member is a seat.
+
+**Who should pick which?** Most buyers: Fireflies, for price, the trial and a published HIPAA tier. Pick tl;dv for the free plan's unlimited storage and long recordings, or CRM mapping and playbooks on Business.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fireflies-vs-tldv/
+
+## Otter vs Read.ai: Pricing, Features & Which Is Better (2026) — 2026-12-06
+
+Otter.ai or Read.ai? We read both pricing pages in a browser on December 6, 2026 and used Otter details the site owner confirmed that day. Otter was running a Cyber Monday promotion, so we keep its regular and promo prices separate.
+
+**Entry prices.** Otter Pro is $16.99 monthly or $8.33 per user billed annually (a Cyber Monday banner stacks an extra first-year promo for first-time subscribers, Pro at $4.17, which we don't count). Read.ai Pro is $19.75 monthly or $15 annually. One tier up, Otter Business is $30 monthly or $19.99 annually; Read.ai Enterprise is $29.75 or $22.50.
+
+**Free plans.** Read.ai Free allows 5 meetings a month of up to 1 hour. Otter Basic allows 300 minutes a month but only 30 minutes per conversation, 3 lifetime imports and your 25 most recent conversations.
+
+**Limits.** Otter Pro caps conversations at 90 minutes and Business at 4 hours. Read.ai Pro allows 4 hours and Enterprise+ 8 hours, with unlimited meeting reports and storage on paid plans.
+
+**Compliance.** Read.ai Enterprise+ is $39.75 monthly or $29.75 annually for 5+ licenses, with HIPAA, SAML and SCIM. Otter Enterprise is custom-priced with a 100-user minimum and HIPAA as an add-on.
+
+**Gaps.** Read.ai's page says both "20+" and "16+" languages, so we can't confirm a count. Neither lists a free trial, and Read.ai doesn't offer refunds. Otter has a student/teacher plan at $6.67 a month billed annually.
+
+**Who should pick which?** Individuals and students: Otter, on price. Pick Read.ai for meetings past 90 minutes, a team that needs HIPAA/SAML from 5 licenses, or a few 1-hour meetings on the free plan.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/otter-vs-readai/

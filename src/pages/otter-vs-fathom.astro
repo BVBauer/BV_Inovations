@@ -46,11 +46,11 @@ const quickVerdict: QuickVerdictPicks = {
 const faqs = [
   {
     q: 'Is Otter or Fathom cheaper?',
-    a: `Billed monthly, Otter Pro is ${otPro.monthly.value} versus Fathom Premium at ${faPrem.monthly.value}. Billed annually, Otter showed ${price(otPro.yearly.value)} for Pro, but alongside a Cyber Monday promo banner for first-time subscribers, so its regular post-promo annual price is not confirmed; Fathom Premium is ${faPrem.yearly.value} with no promo. For teams, Fathom Team is ${faTeam.monthly.value} monthly or ${faTeam.yearly.value} annually (2-user minimum), while Otter Business showed ${price(otBiz.monthly.value)} monthly for 3 months for first-time subscribers ($30 regular) and ${price(otBiz.yearly.value)} annually during the promo. Checked ${CHECKED_ON}.`,
+    a: `Billed monthly, Otter Pro is ${otPro.monthly.value} versus Fathom Premium at ${faPrem.monthly.value}. Billed annually, Otter Pro is ${price(otPro.yearly.value)} (${otPro.yearly.value.match(/\$[\d.,]+ a year/)?.[0] ?? ''}) versus Fathom Premium at ${faPrem.yearly.value}; Otter’s Cyber Monday banner stacks an extra 50% first-year promo for first-time subscribers (Pro annual $${otPro.firstYearPromoYearlyUsd} per user per month), which is a promotion, not the regular price. For teams, Fathom Team is ${faTeam.monthly.value} monthly or ${faTeam.yearly.value} annually (2-user minimum), while Otter Business is ${otBiz.monthly.value} monthly or ${otBiz.yearly.value} annually. Checked ${CHECKED_ON}.`,
   },
   {
     q: 'Which has the better free plan?',
-    a: `Fathom. Fathom Free is ${fathom.freeTier.value}. Otter Basic is ${otter.freeTier.value}. Fathom didn’t show a meeting-length cap or AI usage limits on its pricing page, so those are not confirmed.`,
+    a: `Fathom. Fathom Free is ${fathom.freeTier.value}. Otter Basic is ${otter.freeTier.value}. Fathom has no meeting-length cap, but on Free it limits custom summary templates to the first 5 calls a month and caps monthly Ask Fathom queries; both are unlimited on paid plans.`,
   },
   {
     q: 'Which one supports HIPAA and SSO?',
@@ -62,17 +62,17 @@ const faqs = [
   },
   {
     q: 'Does either offer a free trial or a student discount?',
-    a: `Neither pricing page showed trial terms, so a trial is not confirmed for either. Fathom lists a “90 day guarantee” on every plan. Otter has a student/teacher Pro plan at ${otStudent.yearly.value}, or ${otStudent.monthly.value} monthly. Fathom didn’t list a student plan on the page we read.`,
+    a: `Fathom: ${fathom.trial.value}. Otter: ${otter.trial.value}. Otter has a student/teacher Pro plan at ${otStudent.yearly.value}, or ${otStudent.monthly.value} monthly. Fathom didn’t list a student plan on the page we read.`,
   },
   {
     q: 'How many languages do Otter and Fathom support?',
-    a: `Otter lists ${otter.languages.value}. Fathom did not show a language count on its pricing page.`,
+    a: `Otter lists ${otter.languages.value}. Fathom lists ${fathom.languages.value}. The two counts measure different things: Fathom’s 38 is transcript languages, while its native transcripts and summaries cover 7.`,
   },
 ];
 ---
 <ArticleLayout
   title="Otter vs Fathom: Pricing, Features & Which Is Better (2026)"
-  description="Otter.ai and Fathom compared side by side with plan prices, free-plan limits, meeting caps, CRM sync and HIPAA — using only figures read from each vendor’s pricing page, with Otter’s promo prices labelled."
+  description="Otter.ai and Fathom compared side by side with plan prices, free-plan limits, meeting caps, CRM sync and HIPAA — using only figures read from each vendor’s pages, with Otter’s regular and promo prices kept separate."
   slug="otter-vs-fathom"
   type="comparison"
   tools={['otter', 'fathom']}
@@ -81,7 +81,7 @@ const faqs = [
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Otter.ai and Fathom both record, transcribe and summarize your online meetings. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-06">{CHECKED_ON}</time>. Otter was running a Cyber Monday promotion that day, so we label its promotional prices; where a page didn’t show something, we say so.</p>
+  <p>Otter.ai and Fathom both record, transcribe and summarize your online meetings. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-06">{CHECKED_ON}</time>. Otter was running a Cyber Monday promotion that day, so we keep its regular and promotional prices separate; where a page didn’t show something, we say so.</p>
 
   <h2>Otter vs Fathom at a glance</h2>
   <ComparisonMatrix tools={[otter, fathom]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
@@ -92,21 +92,23 @@ const faqs = [
   <PricingTable tool={fathom} />
   <h3>Reading Otter’s prices correctly</h3>
   <ul>
-    <li><strong>Treat the annual prices as promotional.</strong> Otter’s page showed a Cyber Monday banner (“50% off Pro annual or Business annual”, first-time subscribers, promo codes) next to annual prices of {price(otPro.yearly.value)} Pro and {price(otBiz.yearly.value)} Business. It isn’t clear whether those are promo-applied, so the regular post-promo annual price is not confirmed.</li>
-    <li><strong>Business monthly:</strong> $30 was struck through and the page showed $24 per user, “20% off for 3 months”, for first-time subscribers only.</li>
+    <li><strong>The annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {price(otBiz.yearly.value)} for Business, both billed annually, are Otter’s regular annual prices (confirmed {otter.checked}).</li>
+    <li><strong>The Cyber Monday banner is a separate promo.</strong> “50% off Pro annual or Business annual” for first-time subscribers stacks an extra 50% off the first year: Pro annual would be ${otPro.firstYearPromoYearlyUsd} per user per month. Don’t budget on that beyond year one.</li>
+    <li><strong>Business monthly</strong> is {otBiz.monthly.value}; the page also showed “20% off for 3 months” ($24 per user) for first-time subscribers only.</li>
     <li><strong>Fathom</strong> showed no promotion; its annual billing is labelled “save 25%+”.</li>
   </ul>
 
   <h2>How the plans compare</h2>
   <h3>Free plans</h3>
-  <p>Fathom Free: {show(fathom.freeTier)}. Otter Basic: {show(otter.freeTier)}. Otter’s caps are confirmed and tight; Fathom’s free plan is far roomier on recordings, though its meeting-length and AI limits weren’t shown. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <p>Fathom Free: {show(fathom.freeTier)}. Otter Basic: {show(otter.freeTier)}. Otter’s caps are tight; Fathom’s free plan is far roomier on recordings and has no meeting-length cap, though custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
   <h3>Paid plans and limits</h3>
-  <p>Otter Pro: {otPro.includes.join(', ')}. Otter Business: {otBiz.includes.join(', ')}. Fathom lists {show(fathom.storage).toLowerCase()} and unlimited recordings and transcription; Team adds a standard BAA and unlimited MCP users, and Business adds {faBiz.includes.join(', ')}. Fathom’s meeting-length caps and AI credits weren’t shown.</p>
+  <p>Otter Pro: {otPro.includes.join(', ')}. Otter Business: {otBiz.includes.join(', ')}. Otter Business and Enterprise carry unlimited storage; Enterprise is custom / unlimited on meeting length. Fathom lists {show(fathom.storage).toLowerCase()}, unlimited recordings and transcription and no meeting-length cap on any plan; Team adds a standard BAA and unlimited MCP users, and Business adds {faBiz.includes.join(', ')}. Fathom’s AI usage is unlimited on paid plans.</p>
   <h3>CRM and integrations</h3>
   <p>Otter: {show(otter.integrations)}. Fathom: {show(fathom.integrations)}.</p>
   <h3>Compliance and languages</h3>
-  <p>Otter: {show(otter.compliance)}. Fathom: {show(fathom.compliance)}. Otter lists {otter.languages.value}; Fathom’s language count wasn’t shown.</p>
-  <p>Not confirmed: Otter’s regular post-promo annual price and trial terms; Fathom’s meeting-length caps, AI usage limits, language count and trial length.</p>
+  <p>Otter: {show(otter.compliance)}. Fathom: {show(fathom.compliance)}. Otter lists {otter.languages.value}; Fathom lists {fathom.languages.value}.</p>
+  <h3>Trials</h3>
+  <p>Otter: {show(otter.trial)}. Fathom: {show(fathom.trial)}.</p>
 
   <ProsCons
     title="Otter.ai"
@@ -118,7 +120,7 @@ const faqs = [
     ]}
     cons={[
       `Tight free plan: ${otCaps.monthlyMinutes} minutes a month, ${fmtMinutes(otCaps.maxMeetingMinutes as number)} per conversation, ${otCaps.conversationsKept} most recent conversations.`,
-      'Annual prices were shown during a first-time-subscriber promo; regular annual price not confirmed.',
+      'Free trial: none (Basic is the free-forever way to try it).',
       `CRM sync limited to 1 user on Pro and 5 on Business; Business tops out at ${otBiz.maxSeats} members.`,
       `HIPAA is an Enterprise add-on, and Enterprise SSO/SCIM needs a ${otEnt.minSeats}-user minimum license.`,
     ]}
@@ -129,20 +131,20 @@ const faqs = [
       'Unlimited recordings and transcription even on Free, and unlimited storage.',
       `HIPAA with a standard BAA from the Team plan (${faTeam.yearly.value} billed annually).`,
       `Business (${faBiz.yearly.value} annually) adds unlimited CRM-connected users, CRM field sync and Deal View.`,
-      'Regular published prices (no promo) and a “90 day guarantee” on every plan.',
+      'No promotion running, a 30-day free trial of Premium features, and a 90-day money-back guarantee on paid plans.',
     ]}
     cons={[
       `Team and Business need at least ${faTeam.minSeats} users.`,
       `Premium is ${price(faPrem.monthly.value)} billed monthly, more than Otter Pro.`,
-      'Meeting-length caps, AI usage limits and a language count weren’t shown on the pricing page.',
-      'No student plan listed; trial length not shown.',
+      'On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited.',
+      'No student plan listed.',
     ]}
   />
 
   <h2>Our verdict</h2>
-  <p><strong>For most people and small teams, Fathom is the better pick.</strong> Its free plan doesn’t meter recordings or transcription, storage is unlimited, its prices are regular rather than promotional, and a HIPAA BAA comes with the Team plan at {faTeam.yearly.value} per user billed annually. Otter only offers HIPAA as an Enterprise add-on, with a {otEnt.minSeats}-user minimum license for SSO/SCIM.</p>
+  <p><strong>For most people and small teams, Fathom is the better pick.</strong> Its free plan doesn’t meter recordings or transcription, storage is unlimited, it has no meeting-length cap, and a HIPAA BAA comes with the Team plan at {faTeam.yearly.value} billed annually. Otter only offers HIPAA as an Enterprise add-on, with a {otEnt.minSeats}-user minimum license for SSO/SCIM.</p>
   <p><strong>Choose Otter if you’re a student or teacher, or want confirmed limits.</strong> Otter’s student/teacher plan is {otStudent.yearly.value}, its Pro plan is cheaper billed monthly ({price(otPro.monthly.value)} vs {price(faPrem.monthly.value)}), and its limits — {hours(otBiz.maxMeetingMinutes)} per conversation on Business, {otter.languages.value} — are published.</p>
-  <p><strong>Caveats.</strong> Otter’s annual prices were shown during a Cyber Monday promo for first-time subscribers, so don’t budget on them long term. Fathom’s pricing page didn’t show meeting-length caps, AI usage limits or a language count — check those if you run very long or non-English meetings. Neither showed trial terms.</p>
+  <p><strong>Caveats.</strong> Otter’s Cyber Monday banner stacks a first-year promo (Pro annual ${otPro.firstYearPromoYearlyUsd} per user per month) for first-time subscribers, so budget on the regular annual price instead. Fathom’s Free plan limits custom summary templates and Ask Fathom queries, and its native transcripts and summaries cover 7 languages even though 38 transcript languages are listed.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fathom if…</h3>
@@ -159,6 +161,6 @@ const faqs = [
   <ul>
     <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {otter.checked}.</li>
     <li>Fathom pricing: <a href={fathom.pricingUrl} rel="nofollow noopener">{fathom.pricingUrl}</a> — checked {fathom.checked}.</li>
-    <li>Prices are USD list prices read in a browser; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
+    <li>Prices are USD list prices read in a browser or confirmed by the site owner on 2026-12-06; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
   </ul>
 </ArticleLayout>

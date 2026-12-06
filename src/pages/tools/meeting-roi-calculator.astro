@@ -24,7 +24,7 @@ const faqs = [
   { q: 'How is the time saved calculated?', a: `Hours saved per week = team size × meetings per week × manual-note minutes per meeting × the share of that time you expect the tool to save ÷ 60. A month is treated as ${WEEKS_PER_MONTH} weeks. The dollar value is hours saved × the hourly cost you enter.` },
   { q: 'Is the time saved a promise?', a: 'No. The share of note time saved is an estimate you control, and every starting value is an example assumption, not a benchmark. No vendor figure is used for time saved. Change the numbers to reflect your own meetings.' },
   { q: 'Where do the seat prices come from?', a: `Per-seat prices come from each vendor’s official pricing page, read in a browser (${DATES}) and stored in our pricing data. The calculator multiplies the price by the seats you would be billed for, and raises the seat count to a plan’s minimum when there is one (for example, Fathom Team and Business need at least 2).` },
-  { q: 'Why is Otter’s annual price labelled a promo?', a: 'Otter’s annual prices on our check date were a Cyber Monday promotion for first-time subscribers, and its regular annual price was not shown. Treat annual Otter results as promotional. Monthly billing shows Otter’s monthly prices.' },
+  { q: 'Does the calculator apply Otter’s promotions?', a: 'No. It always uses regular prices: Otter Pro $8.33 annually or $16.99 monthly, Business $19.99 annually or $30 monthly (checked 2026-12-06). Otter’s Cyber Monday banner (first-time subscribers) stacks an extra 50% off the first year of Pro annual ($4.17 per user per month) and a first-time offer of 20% off Business monthly for 3 months; those are promotions, so they are noted but not used in the totals.' },
   { q: 'What happens with annual-only plans?', a: 'Some Enterprise plans are sold with annual billing only. If you pick monthly billing, those plans still show their annual-billing price per seat per month and say that it is billed yearly.' },
   { q: 'Which plan tier does the calculator pick?', a: 'By default (Auto) it picks each vendor’s cheapest priced tier whose confirmed per-meeting recording limit covers your average meeting length; if a limit is not confirmed, it still counts the tier and says the limit is not confirmed. You can also choose a tier yourself.' },
   { q: 'Does this calculator store or send my numbers?', a: 'No. It is plain JavaScript that runs in your browser with no server and no tracking of what you enter.' },
@@ -36,9 +36,9 @@ const faqs = [
   h1="Meeting Notes ROI Calculator"
   slug="tools/meeting-roi-calculator"
   datePublished="2026-12-05"
-  dateModified="2026-12-05"
+  dateModified="2026-12-06"
   faqs={faqs}
-  featureList={['Weekly and monthly hours saved and their dollar value', 'Exact monthly seat cost for Fireflies.ai, Otter.ai, tl;dv and Fathom from verified plan prices', 'Seat minimums, annual-only plans and promo prices labelled', 'Net ROI per vendor', 'Runs in the browser with no data collection']}
+  featureList={['Weekly and monthly hours saved and their dollar value', 'Exact monthly seat cost for Fireflies.ai, Otter.ai, tl;dv and Fathom from verified plan prices', 'Seat minimums and annual-only plans handled; regular prices used and promotions noted', 'Net ROI per vendor', 'Runs in the browser with no data collection']}
 >
   <p>Estimate what an AI note-taker could be worth to your team, then see what each vendor would cost per month for your headcount. Enter how many people attend meetings, how many meetings they have, and how long they spend writing notes by hand.</p>
   <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Time saved is your estimate, not a vendor claim.</strong> The starting values are example assumptions, not benchmarks. A month is treated as {WEEKS_PER_MONTH} weeks. Prices are per seat, from each vendor’s official pricing page (checked {DATES}).</p>
@@ -57,7 +57,7 @@ const faqs = [
         <option value="monthly" selected>Monthly billing</option>
         <option value="annual">Annual billing</option>
       </select>
-      <p id="billing-h" class="mt-1 text-xs text-slate-500">Annual billing shows the per-month price when billed yearly. Otter’s annual prices are a promo.</p>
+      <p id="billing-h" class="mt-1 text-xs text-slate-500">Annual billing shows the per-month price when billed yearly. The calculator uses regular prices; first-time-subscriber promotions are not applied.</p>
     </div>
     <fieldset class="sm:col-span-2 rounded-lg border border-slate-200 bg-white p-4">
       <legend class="px-1 text-sm font-semibold text-slate-900">Plan tier per vendor</legend>

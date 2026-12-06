@@ -1,0 +1,178 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const otter = toolById('otter');
+const readai = toolById('readai');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const otEnt = planOf(otter, 'Enterprise');
+const otStudent = planOf(otter, 'Student');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const otCaps = otter.freeCaps!;
+const rdCaps = readai.freeCaps!;
+const CHECKED_ON = checkDatesText([otter, readai]);
+const price = (s: string | null) => s?.split(' (')[0] ?? 'Not confirmed';
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Otter overall on price and students; Read.ai for the free plan with 1-hour meetings and for teams / long meetings).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'otter',
+    reason: `Cheaper at entry level on both billing periods: Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually, versus Read.ai Pro at ${rdPro.monthly.value} or ${rdPro.yearly.value}. Student/teacher Pro at ${otStudent.yearly.value}.`,
+  },
+  free: {
+    tool: 'readai',
+    reason: `Free meetings can run up to ${rdCaps.maxMeetingMinutes} minutes, versus Otter Basic’s ${otCaps.maxMeetingMinutes}-minute conversation cap, but only ${rdCaps.meetingsPerMonth} meetings a month (Otter: ${otCaps.monthlyMinutes} minutes a month).`,
+  },
+  teams: {
+    tool: 'readai',
+    reason: `Pro (${rdPro.yearly.value} annually) allows ${hourLimit(rdPro.maxMeetingMinutes)} meetings and unlimited storage, and Enterprise+ (${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) adds HIPAA and SAML/SCIM. Otter Enterprise needs ${otEnt.minSeats}+ users.`,
+  },
+  note: {
+    tool: 'readai',
+    text: `Pick Read.ai instead if your meetings run past ${otPro.maxMeetingMinutes} minutes (Read.ai Pro allows ${(rdPro.maxMeetingMinutes ?? 0) / 60} hours). Its language count isn’t confirmed: the page says both 20+ and 16+.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Otter or Read.ai cheaper?',
+    a: `Otter is cheaper at the entry level. Otter Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually, versus Read.ai Pro at ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually. One tier up, Otter Business is ${otBiz.monthly.value} monthly or ${otBiz.yearly.value} annually, versus Read.ai Enterprise at ${rdEnt.monthly.value} or ${rdEnt.yearly.value}. Otter’s Cyber Monday banner stacks an extra first-year promo for first-time subscribers (Pro annual $${otPro.firstYearPromoYearlyUsd} per user per month), which we don’t count. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `It depends on your meetings. Read.ai Free is ${readai.freeTier.value}. Otter Basic is ${otter.freeTier.value}. Read.ai allows longer meetings (1 hour versus 30 minutes) but only ${rdCaps.meetingsPerMonth} a month; Otter allows more, shorter conversations within ${otCaps.monthlyMinutes} minutes a month. Read.ai’s page doesn’t state a Free-plan storage limit or AI usage caps.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Read.ai Enterprise+ (${rdEntPlus.monthly.value} monthly, ${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) lists HIPAA compliance, SAML and SCIM, domain capture and EU/CA hosting. Otter Enterprise is custom-priced; SSO/SCIM and domain capture need a ${otEnt.minSeats}-user minimum license, and HIPAA is an add-on.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `Otter: ${otter.maxMeetingLength.value}. Read.ai: ${readai.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Does either offer a free trial, a refund or a student discount?',
+    a: `Otter: ${otter.trial.value}. Read.ai: ${readai.trial.value}, and its FAQ says it does not offer refunds (you can cancel before renewal). Otter has a student/teacher Pro plan at ${otStudent.yearly.value}, or ${otStudent.monthly.value} monthly. Read.ai links an education pricing page, but we did not record its price.`,
+  },
+  {
+    q: 'How many languages do Otter and Read.ai support?',
+    a: `Otter lists ${otter.languages.value}. Read.ai’s pricing page gives two different figures: “20+ languages supported” on the Free plan card and “16+” in the comparison table, so its count is not confirmed.`,
+  },
+];
+---
+<ArticleLayout
+  title="Otter vs Read.ai: Pricing, Features & Which Is Better (2026)"
+  description="Otter.ai and Read.ai compared side by side with plan prices, free-plan limits, meeting-length caps, integrations and HIPAA — using figures read from each vendor’s pricing page."
+  slug="otter-vs-readai"
+  type="comparison"
+  tools={['otter', 'readai']}
+  datePublished="2026-12-06"
+  dateModified="2026-12-06"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Otter.ai and Read.ai both join your online meetings, transcribe them and write AI summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-06">{CHECKED_ON}</time>, plus Otter details confirmed by the site owner that day. Otter was running a Cyber Monday promotion, so we keep its regular and promotional prices separate; where a page didn’t show something, we say so.</p>
+
+  <h2>Otter vs Read.ai at a glance</h2>
+  <ComparisonMatrix tools={[otter, readai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per user or license. Read.ai licenses are individual: you buy one per person, every license in a workspace must be on the same plan, and Free users can’t join a workspace. Otter Basic and Pro workspaces hold up to 5 members and Business up to {otBiz.maxSeats}. To estimate your own cost, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={otter} />
+  <PricingTable tool={readai} />
+  <h3>Reading Otter’s prices correctly</h3>
+  <ul>
+    <li><strong>The annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, billed annually, are Otter’s regular annual prices.</li>
+    <li><strong>The Cyber Monday banner is a separate promo.</strong> “50% off Pro annual or Business annual” for first-time subscribers stacks an extra 50% off the first year: Pro annual would be ${otPro.firstYearPromoYearlyUsd} per user per month. We don’t use that figure in comparisons.</li>
+    <li><strong>Business monthly</strong> is {otBiz.monthly.value}; the page also showed “20% off for 3 months” ($24 per user) for first-time subscribers only.</li>
+  </ul>
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Otter vs Read.ai paid plans by tier (USD per user or license per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Otter.ai</th><th scope="col" class="px-3 py-2">Read.ai</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {otPro.monthly.value}</td><td class="px-3 py-2">Pro {rdPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {otPro.yearly.value?.split(' (')[0]}</td><td class="px-3 py-2">Pro {rdPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Next tier, monthly</th><td class="px-3 py-2">Business {otBiz.monthly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Next tier, annual</th><td class="px-3 py-2">Business {otBiz.yearly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Compliance tier</th><td class="px-3 py-2">Enterprise: custom pricing, {otEnt.minSeats}-user minimum</td><td class="px-3 py-2">Enterprise+ {rdEntPlus.monthly.value} monthly, {rdEntPlus.yearly.value} annually ({rdEntPlus.minSeats}+ licenses)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Read.ai Free: {show(readai.freeTier)}. Otter Basic: {show(otter.freeTier)}. Read.ai’s free meetings can run twice as long (1 hour versus 30 minutes) but are limited to {rdCaps.meetingsPerMonth} a month; Otter’s cap is {otCaps.monthlyMinutes} minutes a month with only the {otCaps.conversationsKept} most recent conversations kept. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Meeting length, storage and limits</h3>
+  <p>Otter: {show(otter.maxMeetingLength)}. Read.ai: {show(readai.maxMeetingLength)}. Otter transcription: {show(otter.transcriptionLimits)}. Read.ai: {show(readai.transcriptionLimits)}. Storage — Otter: {show(otter.storage)}. Read.ai: {show(readai.storage).toLowerCase()}. Read.ai also includes file-upload minutes on paid plans: 100 a month on Pro, 200 on Enterprise and 300 on Enterprise+.</p>
+  <h3>CRM and integrations</h3>
+  <p>Otter: {show(otter.integrations)}. Read.ai: {show(readai.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>Otter: {show(otter.compliance)}. Read.ai: {show(readai.compliance)}. Languages — Otter lists {otter.languages.value}; Read.ai’s page says both “20+” and “16+”, so we can’t confirm a count. Trials — Otter: {show(otter.trial)}. Read.ai: {show(readai.trial)}.</p>
+  <p>Read.ai’s pricing page also says its premium features are included at no cost with Essential Apps in Zoom One Pro, Business or Business Plus subscriptions, and that it does not offer refunds. Annual discounts start at 100+ licenses (10%).</p>
+  <p>Not confirmed: Read.ai’s language count.</p>
+
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Cheaper entry plan: Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} annually, versus Read.ai Pro at ${rdPro.monthly.value} or ${rdPro.yearly.value}.`,
+      `Student/teacher Pro at ${otStudent.yearly.value}.`,
+      `${otter.languages.value} listed, plus Salesforce, HubSpot and Zapier from Pro.`,
+      'Unlimited storage on Pro and above.',
+    ]}
+    cons={[
+      `Tight free plan: ${otCaps.monthlyMinutes} minutes a month, ${otCaps.maxMeetingMinutes} minutes per conversation, ${otCaps.conversationsKept} most recent conversations.`,
+      `Pro caps conversations at ${otPro.maxMeetingMinutes} minutes and 1,200 minutes a month, versus ${(rdPro.maxMeetingMinutes ?? 0) / 60} hours on Read.ai Pro.`,
+      `CRM sync is limited to 1 user on Pro and 5 on Business; Business tops out at ${otBiz.maxSeats} members.`,
+      `HIPAA is an Enterprise add-on, and Enterprise needs a ${otEnt.minSeats}-user minimum license.`,
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Longer meetings: ${(rdPro.maxMeetingMinutes ?? 0) / 60} hours on Pro, and up to 8 hours on Enterprise+, with unlimited meeting reports and storage on paid plans.`,
+      'Premium integrations (Notion, Salesforce, HubSpot, Jira, Confluence, Zapier, webhooks) from Pro.',
+      `A published compliance tier: Enterprise+ (${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) with HIPAA, SAML and SCIM.`,
+      'Free meetings can run 1 hour.',
+    ]}
+    cons={[
+      `More expensive at entry: Pro is ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually.`,
+      `Free is limited to ${rdCaps.meetingsPerMonth} meetings a month.`,
+      'No trial is listed and refunds are not offered; every license in a workspace must be on the same plan.',
+      'Language count is unclear: the page says both 20+ and 16+.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most individuals, Otter is the better value.</strong> It is cheaper at entry level on both billing periods — Pro is {otPro.monthly.value} monthly or {price(otPro.yearly.value)} annually versus Read.ai Pro at {rdPro.monthly.value} or {rdPro.yearly.value} — it has a student/teacher plan at {otStudent.yearly.value}, and it lists {otter.languages.value}.</p>
+  <p><strong>Choose Read.ai for long meetings, bigger teams or a free plan with 1-hour meetings.</strong> Read.ai Pro allows {hourLimit(rdPro.maxMeetingMinutes)} meetings against Otter Pro’s {otPro.maxMeetingMinutes}-minute conversations, with unlimited meeting reports and storage, and its Enterprise+ tier publishes a price ({rdEntPlus.yearly.value} annually, {rdEntPlus.minSeats}+ licenses) with HIPAA, SAML and SCIM, where Otter’s Enterprise is custom-priced with a {otEnt.minSeats}-user minimum. On the free plan, Read.ai allows 1-hour meetings but only {rdCaps.meetingsPerMonth} a month; Otter allows more, shorter conversations.</p>
+  <p><strong>Caveats.</strong> Otter’s Cyber Monday banner stacks a first-year promo (Pro annual ${otPro.firstYearPromoYearlyUsd} per user per month) for first-time subscribers, so budget on the regular price. Read.ai lists no trial and doesn’t offer refunds, and its language count is not confirmed.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Otter if…</h3>
+  <p>you’re a student or teacher, you’re a solo user paying annually, you want a published language list, or you hold many short meetings on a free plan.</p>
+  <h3>Pick Read.ai if…</h3>
+  <p>your meetings run longer than 90 minutes, you want unlimited meeting reports and storage on a paid plan, you need HIPAA or SAML/SCIM for a team of {rdEntPlus.minSeats}+, or you hold a few 1-hour meetings on a free plan.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="otter">See Otter.ai plans</AffiliateLink>
+    <AffiliateLink tool="readai">See Read.ai plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {otter.checked}.</li>
+    <li>Read.ai pricing: <a href={readai.pricingUrl} rel="nofollow noopener">{readai.pricingUrl}</a> — checked {readai.checked}.</li>
+    <li>Prices are USD list prices read in a browser or confirmed by the site owner on 2026-12-06; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

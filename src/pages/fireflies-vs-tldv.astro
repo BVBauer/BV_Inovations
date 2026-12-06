@@ -1,0 +1,171 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const ffEnt = planOf(fireflies, 'Enterprise');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const ffCaps = fireflies.freeCaps!;
+const tlCaps = tldv.freeCaps!;
+const CHECKED_ON = checkDatesText([fireflies, tldv]);
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Fireflies on price, teams and compliance; tl;dv on the free plan).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: `Cheaper at every paid tier: Pro is ${ffPro.yearly.value} vs ${tlPro.yearly.value} per seat billed annually, Business ${ffBiz.yearly.value} vs ${tlBiz.yearly.value} per seat, with a 7-day Business trial.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `Free has unlimited recordings, transcription and storage with a ${hourLimit(tlCaps.maxMeetingMinutes)} recording limit; Fireflies Free caps storage at ${ffCaps.storageMinutes} minutes per team and recordings at ${hours(ffCaps.maxMeetingMinutes)}.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `Business is ${ffBiz.yearly.value} billed annually, and Enterprise (${ffEnt.yearly.value}, annual only) publishes SSO + SCIM and a HIPAA BAA. tl;dv Enterprise is custom-priced and lists no HIPAA.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv instead if you want a free plan with unlimited storage and ${hourLimit(tlCaps.maxMeetingMinutes)} recordings on every plan, or CRM mapping and playbooks on Business (${tlBiz.yearly.value} billed annually).`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Fireflies or tl;dv cheaper?',
+    a: `Fireflies is cheaper at every published paid tier. Pro is ${ffPro.monthly.value} monthly or ${ffPro.yearly.value} annually, versus tl;dv Pro at ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually (per seat). Business is ${ffBiz.monthly.value} monthly or ${ffBiz.yearly.value} annually, versus tl;dv Business at ${tlBiz.monthly.value} monthly or ${tlBiz.yearly.value} annually. Fireflies Enterprise is ${ffEnt.yearly.value} (annual only); tl;dv Enterprise is custom-priced. Neither showed a promotion. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `tl;dv for most people. Its free plan is ${tldv.freeTier.value}. Fireflies Free is ${fireflies.freeTier.value}. Fireflies’ unlimited transcription needs Auto-Join enabled (shared bot, Chrome extension or mobile app); manual uploads cap at 3 free transcriptions plus sign-up credits. tl;dv Free keeps recordings for up to 3 months and limits AI notes to ${tlCaps.aiNotesMeetings} meetings.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Fireflies Enterprise (${ffEnt.yearly.value}, annual only) lists SSO + SCIM and is HIPAA-ready with a BAA. tl;dv Enterprise lists custom SSO (SAML, OIDC) and SCIM, and tl;dv says it is GDPR, SOC 2 and EU AI Act compliant and EU-hosted, but HIPAA is not listed on its pricing page.`,
+  },
+  {
+    q: 'Do Fireflies and tl;dv have seat minimums?',
+    a: `Fireflies has a 1-seat minimum on Pro and Business and asks teams of more than 50 members to contact sales. tl;dv lists no seat minimum: any workspace member on a paid plan counts as a seat, and Free and paid members can share a workspace. Both price paid plans per seat.`,
+  },
+  {
+    q: 'Does either offer a free trial?',
+    a: `Fireflies: ${fireflies.trial.value}. tl;dv: ${tldv.trial.value}.`,
+  },
+  {
+    q: 'How many languages do Fireflies and tl;dv support?',
+    a: `Both list 100+ languages. Fireflies: ${fireflies.languages.value}. tl;dv: ${tldv.languages.value} for transcription, with unlimited transcription on every plan.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fireflies vs tl;dv: Pricing, Features & Which Is Better (2026)"
+  description="Fireflies.ai and tl;dv compared side by side with plan prices, free-plan limits, recording caps, seat rules and HIPAA/SSO — using figures read from each vendor’s pricing page."
+  slug="fireflies-vs-tldv"
+  type="comparison"
+  tools={['fireflies', 'tldv']}
+  datePublished="2026-12-06"
+  dateModified="2026-12-06"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fireflies.ai and tl;dv both join your online meetings, record and transcribe them in 100+ languages, and write AI notes. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-06">{CHECKED_ON}</time>, plus Fireflies details confirmed by the site owner that day. Where a page didn’t show something, we say so.</p>
+
+  <h2>Fireflies vs tl;dv at a glance</h2>
+  <ComparisonMatrix tools={[fireflies, tldv]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per seat. A team’s real cost is the per-seat price times the number of seats: Fireflies has a 1-seat minimum on Pro and Business, and tl;dv charges only for members on a paid plan. To estimate your own cost, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fireflies} />
+  <PricingTable tool={tldv} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fireflies vs tl;dv paid plans by tier (USD per seat per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Fireflies.ai</th><th scope="col" class="px-3 py-2">tl;dv</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {ffPro.monthly.value}</td><td class="px-3 py-2">Pro {tlPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {ffPro.yearly.value}</td><td class="px-3 py-2">Pro {tlPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, monthly</th><td class="px-3 py-2">Business {ffBiz.monthly.value}</td><td class="px-3 py-2">Business {tlBiz.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, annual</th><td class="px-3 py-2">Business {ffBiz.yearly.value}</td><td class="px-3 py-2">Business {tlBiz.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">{ffEnt.yearly.value} (annual only)</td><td class="px-3 py-2">Custom pricing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>tl;dv Free: {show(tldv.freeTier)}. Fireflies Free: {show(fireflies.freeTier)}. Fireflies’ unlimited free transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app); manual uploads or no Auto-Join cap at 3 free transcriptions plus sign-up credits. tl;dv’s free plan also limits AI notes to {tlCaps.aiNotesMeetings} meetings and keeps recordings up to {tlCaps.retentionMonths} months. Not sure a free plan covers your meeting load? Run it through the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Recording limits, storage and AI credits</h3>
+  <p>Fireflies recording limits: {show(fireflies.maxMeetingLength)}. Fireflies storage: {show(fireflies.storage)}. tl;dv: {show(tldv.maxMeetingLength)}; {show(tldv.storage).toLowerCase()}. tl;dv also caps weekly web recording capacity by plan: 40 on Free, 80 on Pro, 120 on Business and 500 on Enterprise. Fireflies AI credits: 20 on Free and Pro, 30 on Business, 50 on Enterprise.</p>
+  <h3>Integrations and CRM</h3>
+  <p>Fireflies: {show(fireflies.integrations)}. tl;dv: {show(tldv.integrations)}.</p>
+  <h3>Compliance and languages</h3>
+  <p>Fireflies: {show(fireflies.compliance)}. tl;dv: {show(tldv.compliance)}. Both list 100+ languages.</p>
+  <h3>Trials</h3>
+  <p>Fireflies: {show(fireflies.trial)}. tl;dv: {show(tldv.trial)}.</p>
+  <p>Not confirmed: tl;dv’s trial length.</p>
+
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      `Cheaper at every paid tier: Pro ${ffPro.yearly.value} and Business ${ffBiz.yearly.value} billed annually.`,
+      'A 7-day free trial of Business (credit card required).',
+      `Enterprise has a published price (${ffEnt.yearly.value}, annual only) with SSO + SCIM and a HIPAA BAA.`,
+      'Clear 1-seat minimum and published recording limits and AI credits on every plan.',
+    ]}
+    cons={[
+      `Free storage is ${ffCaps.storageMinutes} minutes per team, and unlimited free transcription needs Auto-Join enabled.`,
+      `Recordings cap at ${hours(ffPro.maxMeetingMinutes)} on Pro and ${hours(ffBiz.maxMeetingMinutes)} on Business, versus tl;dv’s ${hours(tlCaps.maxMeetingMinutes)} on every plan.`,
+      'Storage is metered on Free and Pro (400 minutes per team, 8,000 per seat).',
+      'The trial needs a credit card.',
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      'Unlimited recordings, transcription and storage even on Free, with a 3-hour limit on every plan.',
+      'Business adds CRM field mapping, playbooks and team-wide automations with no usage-based AI fees.',
+      'Any member on a paid plan is a seat, and Free and paid members can share a workspace.',
+      'GDPR, SOC 2 and EU AI Act compliant, with EU hosting.',
+    ]}
+    cons={[
+      `Higher prices: Pro ${tlPro.yearly.value} and Business ${tlBiz.yearly.value} billed annually.`,
+      `Free limits AI notes to ${tlCaps.aiNotesMeetings} meetings, recordings are kept up to ${tlCaps.retentionMonths} months, and web recording capacity is 40 a week.`,
+      'Enterprise is custom-priced and HIPAA is not listed.',
+      'A trial exists, but its length is not stated.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most buyers, Fireflies is the better value.</strong> It is cheaper at every published paid tier — Pro is {ffPro.yearly.value} versus {tlPro.yearly.value} per seat billed annually, Business {ffBiz.yearly.value} versus {tlBiz.yearly.value} per seat — it offers a 7-day Business trial, and its Enterprise tier publishes a price ({ffEnt.yearly.value}, annual only) with SSO + SCIM and a HIPAA BAA, where tl;dv’s Enterprise is custom-priced and lists no HIPAA.</p>
+  <p><strong>Choose tl;dv if the free plan matters most.</strong> It gives unlimited recordings, transcription and storage with a {hourLimit(tlCaps.maxMeetingMinutes)} recording limit on every plan, where Fireflies Free stores {ffCaps.storageMinutes} minutes per team and caps recordings at {hours(ffCaps.maxMeetingMinutes)}. Its Business plan ({tlBiz.yearly.value} billed annually) adds CRM mapping and playbooks.</p>
+  <p><strong>Caveats.</strong> Fireflies’ unlimited free transcription needs Auto-Join enabled, and its Pro plan is capped at {hours(ffPro.maxMeetingMinutes)} per recording. tl;dv’s free AI notes cover {tlCaps.aiNotesMeetings} meetings, its recordings are kept up to {tlCaps.retentionMonths} months on Free, and its trial length isn’t stated.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fireflies if…</h3>
+  <p>you want the lowest paid price, you’re a team that needs SSO/SCIM or a HIPAA BAA at a published price, or you want a short trial before paying.</p>
+  <h3>Pick tl;dv if…</h3>
+  <p>you want to stay on a free plan with unlimited storage and long recordings, you need recordings capped at 3 hours on every tier, or you want CRM mapping and playbooks for a sales team.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fireflies">See Fireflies.ai plans</AffiliateLink>
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fireflies.ai pricing: <a href={fireflies.pricingUrl} rel="nofollow noopener">{fireflies.pricingUrl}</a> — checked {fireflies.checked}.</li>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    <li>Prices are USD list prices read in a browser or confirmed by the site owner on 2026-12-06; vendors can change them at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

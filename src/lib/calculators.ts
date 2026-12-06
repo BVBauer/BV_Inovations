@@ -64,16 +64,15 @@ export function quotePlan(plan: Plan, i: Pick<RoiInput, 'teamSize' | 'billing' |
   if (perSeat === undefined) return null;
   const minSeats = plan.minSeats ?? 0;
   const seats = Math.max(i.teamSize, minSeats);
-  const promo = billingUsed === 'annual' && !!plan.promoAnnual;
+  const promo = false; // quotes always use regular prices; vendor promotions are described in notes only
   const notes: string[] = [];
   if (annualOnlyForced) notes.push('Annual billing only — this is the annual-billing price per seat per month, billed yearly.');
   if (seats > i.teamSize) notes.push(`Minimum ${minSeats} seats required, so you are billed for ${minSeats}.`);
   const figNote = billingUsed === 'monthly' ? plan.monthly.note : plan.yearly.note;
   if (figNote) notes.push(figNote);
-  if (promo && !figNote) notes.push('Promotional annual price; the regular annual price is not shown.');
   const exceedsMaxSeats = plan.maxSeats !== undefined && i.teamSize > plan.maxSeats;
   if (exceedsMaxSeats) notes.push(`This plan lists up to ${plan.maxSeats} members; your team is larger.`);
-  const length: LengthStatus = plan.maxMeetingMinutes === undefined ? 'unconfirmed' : i.meetingMinutes <= plan.maxMeetingMinutes ? 'ok' : 'too-short';
+  const length: LengthStatus = plan.unlimitedMeetingLength ? 'ok' : plan.maxMeetingMinutes === undefined ? 'unconfirmed' : i.meetingMinutes <= plan.maxMeetingMinutes ? 'ok' : 'too-short';
   if (length === 'too-short') notes.push(`Its ${fmtMinutes(plan.maxMeetingMinutes as number)} per-meeting limit is shorter than your average meeting.`);
   if (length === 'unconfirmed') notes.push('Per-meeting length limit not confirmed for this plan.');
   return {
@@ -145,7 +144,10 @@ export function checkFree(c: FreeCaps, i: FreeInput): FreeCheck {
     if (i.uploads !== null && i.uploads > c.uploadsTotal) hits.push(`${c.uploadsTotal} uploads/imports: you need ${fmtNum(i.uploads, 0)}.`);
     else notes.push(`${c.uploadsTotal} uploads/imports allowed (treated as a total).`);
   }
+  if (c.weeklyRecordings !== undefined && i.meetingsPerWeek > c.weeklyRecordings)
+    hits.push(`${c.weeklyRecordings} web recordings a week: you would hold about ${n1(i.meetingsPerWeek)}.`);
   if (c.retentionMonths !== undefined) notes.push(`Recordings are kept up to ${c.retentionMonths} months.`);
+  if (c.extraNotes) notes.push(...c.extraNotes);
   const status: FreeStatus = hits.length ? 'hits' : unconfirmed.length ? 'unconfirmed' : 'fits';
   return { status, hits, unconfirmed, notes };
 }
