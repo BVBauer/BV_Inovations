@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: 'Which has the better free plan?',
-    a: `Fathom. Its free plan is ${fathom.freeTier.value}. Fireflies Free is ${fireflies.freeTier.value}; its unlimited transcription needs Auto-Join enabled, and manual uploads cap at 3 free transcriptions plus sign-up credits. Fathom has no meeting-length cap, but on Free it limits custom summary templates to the first 5 calls a month and caps monthly Ask Fathom queries; both are unlimited on paid plans.`,
+    a: `Fathom. Its free plan is ${fathom.freeTier.value}. Fireflies Free is ${fireflies.freeTier.value}; its unlimited transcription needs Auto-Join enabled, and manual uploads cap at 3 free transcriptions plus sign-up credits. Fathom has no meeting-length cap, but on Free it limits custom summary templates to the first 5 calls a month and caps Ask Fathom at 10 queries a month; both are unlimited on paid plans.`,
   },
   {
     q: 'Which one supports HIPAA and SSO?',
@@ -105,7 +105,7 @@ const faqs = [
 
   <h2>How the plans compare</h2>
   <h3>Free plans</h3>
-  <p>Fathom Free: {show(fathom.freeTier)}. Fireflies Free: {show(fireflies.freeTier)}. Fireflies’ unlimited free transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app); manual uploads or no Auto-Join cap at 3 free transcriptions plus sign-up credits. Fathom has no meeting-length cap, though on Free its custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited each month. Not sure a free plan covers your meeting load? Run it through the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <p>Fathom Free: {show(fathom.freeTier)}. Fireflies Free: {show(fireflies.freeTier)}. Fireflies’ unlimited free transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app); manual uploads or no Auto-Join cap at 3 free transcriptions plus sign-up credits. Fathom has no meeting-length cap, though on Free its custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month. Not sure a free plan covers your meeting load? Run it through the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
   <h3>Storage, recording limits and AI credits</h3>
   <p>Fireflies storage: {show(fireflies.storage)}. Fireflies recording limits: {show(fireflies.maxMeetingLength)}. Fireflies AI credits: 20 on Free and Pro, 30 on Business, 50 on Enterprise. Fathom lists {show(fathom.storage).toLowerCase()}, unlimited recordings and transcription, and no meeting-length cap on any plan; its AI usage is unlimited on paid plans.</p>
   <h3>CRM, integrations and MCP</h3>
@@ -141,7 +141,7 @@ const faqs = [
     cons={[
       `Team and Business need at least ${faTeam.minSeats} users.`,
       `Premium for one person (${faPrem.monthly.value} monthly, ${faPrem.yearly.value} annually) costs more than Fireflies Pro.`,
-      'On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited.',
+      'On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month.',
       'Native transcripts and summaries cover 7 languages, far fewer than Fireflies’ 100+ (many in beta).',
     ]}
   />
@@ -149,7 +149,7 @@ const faqs = [
   <h2>Our verdict</h2>
   <p><strong>For most individuals and small teams, Fathom is the better value.</strong> Its free plan doesn’t meter recordings or transcription, storage is unlimited, and a HIPAA BAA is available from the Team plan at {faTeam.yearly.value} billed annually, far below Fireflies’ {ffEnt.yearly.value} Enterprise tier. For sales teams, Fathom Business adds unlimited CRM-connected users and CRM field sync.</p>
   <p><strong>Choose Fireflies if languages or the lowest annual solo price matter most.</strong> Fireflies lists {fireflies.languages.value}, and its Pro plan is {ffPro.yearly.value} billed annually versus Fathom Premium at {faPrem.yearly.value}. Its limits are also spelled out plan by plan, which some buyers prefer to unknowns.</p>
-  <p><strong>Caveats.</strong> Fathom’s Free plan limits custom summary templates and Ask Fathom queries, and its native transcripts and summaries cover 7 languages (38 transcript languages are listed), so check your language needs. Fireflies’ free unlimited transcription needs Auto-Join enabled. Fireflies has a 7-day Business trial with a credit card; Fathom has a 30-day Premium trial.</p>
+  <p><strong>Caveats.</strong> Fathom’s Free plan limits custom summary templates to the first 5 calls a month and Ask Fathom to 10 queries a month, and its native transcripts and summaries cover 7 languages (38 transcript languages are listed), so check your language needs. Fireflies’ free unlimited transcription needs Auto-Join enabled. Fireflies has a 7-day Business trial with a credit card; Fathom has a 30-day Premium trial.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fathom if…</h3>

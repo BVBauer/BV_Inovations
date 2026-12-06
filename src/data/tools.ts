@@ -7,9 +7,10 @@
  *    (CHECKED_BY_TOOL): all five tools were checked on 2026-12-06.
  *  - status 'verify'   = NOT confirmed. `value` is null (rendered "Not confirmed") or worded cautiously.
  *  - Prices are USD. Annual prices are the effective per-month price billed annually, unless a note says otherwise.
- *  - 2026-12-06: Bryan-verified updates for Fireflies, Otter and Fathom were merged (see VERIFIED_UPDATES_DEC6 below);
- *    tl;dv and Read.ai were re-read on their official pricing pages the same day.
- *  - Still 'verify': tl;dv trial length; Read.ai language count (the page says both "20+" and "16+").
+ *  - 2026-12-06: Bryan-verified updates were merged in two batches (VERIFIED_UPDATES_DEC6 and VERIFIED_UPDATES_DEC6_BATCH2).
+ *    tl;dv and Read.ai were also re-read on their official pricing pages the same day.
+ *  - No matrix or plan-price figures remain on status 'verify'. Residual caveats that are not inventable figures
+ *    (Read.ai Free storage and AI usage caps; Fireflies credit-use-per-summary) stay as free-plan checker notes.
  */
 /** Most recent pricing check across all tools (used for "last pricing check" lines). Per-tool dates: CHECKED_BY_TOOL. */
 export const CHECKED = '2026-12-06';
@@ -157,9 +158,27 @@ export const VERIFIED_UPDATES_DEC6 = {
   },
 } as const;
 
+
+/** Second batch of vendor details Bryan verified on 2026-12-06 (appended to the audit trail; merged into TOOLS below). */
+export const VERIFIED_UPDATES_DEC6_BATCH2 = {
+  tldv: {
+    freeTrial: '14-day free trial of Pro/Business features (no credit card required; auto-downgrades to Free Forever)',
+    affiliateNote: "Remove 'No affiliate program was seen' note; application pending",
+    verifyFlagsCleared: ['trialLength'],
+  },
+  fathom: {
+    askFathomFreeLimit: '10 Ask Fathom AI queries per month on Free (plus 5 calls/month cap on custom summary templates); unlimited on paid plans',
+    verifyFlagsCleared: ['askFathomAiLimit'],
+  },
+  readAi: {
+    languages: '20+ languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Russian, Japanese, Korean, Mandarin, Cantonese, Arabic, Hindi, Turkish, Polish, Swedish, Danish, Norwegian, and Finnish)',
+    verifyFlagsCleared: ['languageCount'],
+  },
+} as const;
+
 const OTTER_PROMO_NOTE = 'Regular annual price, confirmed 2026-12-06. Otter’s Cyber Monday banner (“50% off Pro annual or Business annual”, first-time subscribers) stacks an extra 50% first-year promo on top: Pro annual would be $4.17 per user per month for first-time subscribers, which is a promotion, not the regular price.';
 const FF_FREE_NOTE = 'Unlimited transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app). Manual uploads, or no Auto-Join, are capped at 3 free transcriptions plus sign-up credits.';
-const FA_FREE_AI = 'Free caps custom meeting summary templates (15+ templates) at the first 5 calls a month, then reverts to the basic General template, and limits monthly Ask Fathom AI queries (the number was not recorded); both are unlimited on paid plans.';
+const FA_FREE_AI = 'Free caps custom meeting summary templates (15+ templates) at the first 5 calls a month, then reverts to the basic General template, and limits monthly Ask Fathom AI queries to 10; both are unlimited on paid plans.';
 
 export const TOOLS: Tool[] = [
   {
@@ -247,7 +266,7 @@ export const TOOLS: Tool[] = [
     languages: v(TL, '100+ languages'),
     integrations: v(TL, 'Free: email and calendar integrations. Pro: 5,000+ integrations via Zapier, MCP server, API and webhooks. Business: CRM field mapping, team-wide integrations and automations'),
     compliance: v(TL, 'Enterprise: custom SSO (SAML, OIDC) and SCIM. GDPR, SOC 2 and EU AI Act compliant, EU-hosted', 'HIPAA is not listed on the pricing page.'),
-    trial: u(TL, 'A trial of paid features exists (FAQ: “Yes”; Business shows “Try for Free”); its length is not stated', 'Trial length is not confirmed.'),
+    trial: v(TL, '14-day free trial of Pro/Business features (no credit card required; auto-downgrades to Free Forever)'),
     bestFor: v(TL, 'Teams that want a generous free plan (unlimited recordings and transcription) and CRM mapping or playbooks on Business', 'Editorial summary of the verified figures above.'),
     plans: [
       { name: 'Free', monthly: v(TL, '$0'), yearly: v(TL, '$0'), includes: ['Unlimited recordings and transcription in 100+ languages', 'Retention up to 3 months', 'AI notes for 10 meetings', '5 uploads', '3-hour limit', '40 web recordings a week'] },
@@ -256,7 +275,7 @@ export const TOOLS: Tool[] = [
       { name: 'Enterprise', monthly: v(TL, 'Custom pricing'), yearly: v(TL, 'Custom pricing'), includes: ['Custom SSO and SCIM', '500 web recordings a week'] },
     ],
     pricingNotes: [
-      'A trial of paid features exists but its length is not stated. A seat is any workspace member on a paid plan; no seat minimum is listed. Weekly web-recording capacity is capped per plan (40 Free, 80 Pro, 120 Business). No affiliate program was seen.',
+      'A 14-day free trial of Pro/Business features is available with no credit card; it auto-downgrades to Free Forever. A seat is any workspace member on a paid plan; no seat minimum is listed. Weekly web-recording capacity is capped per plan (40 Free, 80 Pro, 120 Business).',
     ],
   },
   {
@@ -270,7 +289,7 @@ export const TOOLS: Tool[] = [
     entryMonthly: v(FA, '$20 per user (Premium)', 'Team is listed at $19 per user but requires at least 2 users.'),
     entryYearly: v(FA, '$16 per user per month (Premium, billed annually)', 'Team is $15 per user billed annually (2-user minimum). The page says annual billing saves “25%+”.'),
     perSeat: v(FA, 'Per user. Team and Business require a minimum of 2 users'),
-    transcriptionLimits: v(FA, 'Unlimited recordings and transcription (including Free). Free limits custom summary templates to the first 5 calls a month and caps monthly Ask Fathom queries; paid plans are unlimited', FA_FREE_AI),
+    transcriptionLimits: v(FA, 'Unlimited recordings and transcription (including Free). Free limits custom summary templates to the first 5 calls a month and caps Ask Fathom AI queries at 10 a month; paid plans are unlimited', FA_FREE_AI),
     maxMeetingLength: v(FA, 'Unlimited: no meeting-length cap on Free or paid plans'),
     storage: v(FA, 'Unlimited storage'),
     languages: v(FA, '38 transcript languages (English included; Fathom help center). Transcripts and summaries run natively in 7 languages, with Ask Fathom translating into 29 more', 'Checked against Fathom’s own help center and fathom.ai/features on 2026-12-06. The help-center table lists 38 languages including English, not 38 plus English.'),
@@ -287,7 +306,7 @@ export const TOOLS: Tool[] = [
     ],
     pricingNotes: [
       'Team and Business require a minimum of 2 users. The page says annual billing saves “25%+”. Paid plans carry a 90-day money-back guarantee. Storage is unlimited and there is no meeting-length cap.',
-      'New sign-ups get a 30-day free trial of Premium features, then drop to Free Forever. On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited each month; paid plans are unlimited.',
+      'New sign-ups get a 30-day free trial of Premium features, then drop to Free Forever. On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month; paid plans are unlimited.',
       '38 transcript languages (English included); native transcripts and summaries in 7, plus Ask Fathom translation into 29 more.',
     ],
   },
@@ -305,7 +324,7 @@ export const TOOLS: Tool[] = [
     transcriptionLimits: v(RD, '5 meeting transcripts and reports a month (Free); unlimited on Pro and above', 'No AI usage caps are listed on the pricing page.'),
     maxMeetingLength: v(RD, '1 hour (Free); 4 hours (Pro and Enterprise); 8 hours (Enterprise+)'),
     storage: v(RD, 'Unlimited storage on paid plans', 'The pricing page does not state a Free-plan storage limit.'),
-    languages: u(RD, '16+ to 20+ languages (the pricing page gives both figures)', 'The Free plan card says “20+ languages supported” while the comparison table says “Support for 16+ Languages”, so the count is not confirmed.'),
+    languages: v(RD, '20+ languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Russian, Japanese, Korean, Mandarin, Cantonese, Arabic, Hindi, Turkish, Polish, Swedish, Danish, Norwegian and Finnish)'),
     integrations: v(RD, 'Free: basic integrations. Pro and above: premium integrations (Notion, Salesforce, HubSpot, Jira, Confluence, Zapier, webhooks)'),
     compliance: v(RD, 'Enterprise+: HIPAA compliance, SAML and SCIM, domain capture, custom data retention, EU and CA hosting'),
     trial: v(RD, 'No trial listed on the pricing page; the Free plan is always free with no credit card'),
@@ -317,8 +336,8 @@ export const TOOLS: Tool[] = [
       { name: 'Enterprise+', monthly: v(RD, '$39.75'), yearly: v(RD, '$29.75'), minSeats: 5, includes: ['HIPAA compliance', 'SAML and SCIM, domain capture', 'Custom data retention policy', '8 hours per meeting', '300 minutes of file uploads a month', 'EU and CA hosting'] },
     ],
     pricingNotes: [
-      'Enterprise+ requires 5 or more licenses. No trial is listed. Read does not offer refunds (cancel before renewal), and discounts start at 100+ annual licenses (10%). No affiliate program was seen.',
-      'The language count is not confirmed: the Free plan card says 20+ and the comparison table says 16+. No AI usage caps are listed.',
+      'Enterprise+ requires 5 or more licenses. No trial is listed. Read does not offer refunds (cancel before renewal), and discounts start at 100+ annual licenses (10%).',
+      '20+ languages are listed (English plus 19 named languages). No AI usage caps are listed on the pricing page, and a Free-plan storage limit is not stated.',
     ],
   },
 ];
@@ -352,7 +371,7 @@ const FREE_CAPS: Record<string, FreeCaps> = {
   fireflies: { planName: 'Free', maxMeetingMinutes: 120, storageMinutes: 400, aiCredits: 20, extraNotes: ['Unlimited transcription needs Auto-Join enabled (shared bot, Chrome extension or mobile app); manual uploads or no Auto-Join cap at 3 free transcriptions plus sign-up credits.'], unconfirmed: [] },
   otter: { planName: 'Basic', maxMeetingMinutes: 30, monthlyMinutes: 300, uploadsTotal: 3, conversationsKept: 25, unconfirmed: [] },
   tldv: { planName: 'Free', maxMeetingMinutes: 180, aiNotesMeetings: 10, uploadsTotal: 5, retentionMonths: 3, weeklyRecordings: 40, unconfirmed: [] },
-  fathom: { planName: 'Free', extraNotes: ['No meeting-length cap. Custom summary templates cover only the first 5 calls a month, and Ask Fathom queries are limited each month.'], unconfirmed: [] },
+  fathom: { planName: 'Free', extraNotes: ['No meeting-length cap. Custom summary templates cover only the first 5 calls a month, and Ask Fathom is limited to 10 queries a month.'], unconfirmed: [] },
   readai: { planName: 'Free', maxMeetingMinutes: 60, meetingsPerMonth: 5, unconfirmed: ['AI usage caps', 'storage'] },
 };
 for (const t of TOOLS) { t.freeCaps = FREE_CAPS[t.id]; t.checked = CHECKED_BY_TOOL[t.id] ?? CHECKED; }

@@ -21,7 +21,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 
 ## Before launch (TODO)
 1. (Done) Canonical is `https://www.sightplainreviews.com` in `astro.config.mjs`, `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`, `scripts/indexnow.mjs`.
-2. Resolve the remaining `verify` figures in `src/data/tools.ts` (list via `unverifiedFigures()`); figures were browser-verified on 2026-12-06 for all five tools (Fireflies/Otter/Fathom details were merged from the owner-verified `VERIFIED_UPDATES_DEC6` record). Still `verify`: tl;dv trial length and Read.ai language count.
+2. Resolve the remaining `verify` figures in `src/data/tools.ts` (list via `unverifiedFigures()`); figures were browser-verified on 2026-12-06 for all five tools (owner-verified batches in `VERIFIED_UPDATES_DEC6` and `VERIFIED_UPDATES_DEC6_BATCH2`). No matrix or plan-price figures remain on status `verify`. Residual caveats: Read.ai Free storage and AI usage caps, and Fireflies credit-use-per-summary, which are not inventable figures.
 3. Apply to the affiliate programs and paste tracked links into `affiliate.ts`; set `contactEmail` in `site.ts`.
 4. Rename the brand if wanted; regenerate `public/og-default.png`.
 

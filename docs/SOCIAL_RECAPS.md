@@ -34,7 +34,7 @@ Fireflies.ai or Fathom for your meeting notes? We read both pricing pages in a b
 
 **Compliance.** Fathom includes HIPAA with a standard BAA on Team and Business. Fireflies' BAA (HIPAA-ready) sits on Enterprise at $39 per seat, annual only, with SSO + SCIM. Fathom Enterprise is $35 per user, annual only, with SSO & Okta SCIM.
 
-**Limits and trials.** Fathom has no meeting-length cap, but on Free its custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited. Fireflies lists 100+ languages (most in beta); Fathom lists 38 transcript languages. Fireflies has a 7-day Business trial (card required); Fathom has a 30-day Premium trial and a 90-day money-back guarantee.
+**Limits and trials.** Fathom has no meeting-length cap, but on Free its custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month. Fireflies lists 100+ languages (most in beta); Fathom lists 38 transcript languages. Fireflies has a 7-day Business trial (card required); Fathom has a 30-day Premium trial and a 90-day money-back guarantee.
 
 **Who should pick which?** For most individuals and small teams we'd pick Fathom: an unmetered free plan, unlimited storage and a cheaper BAA. Pick Fireflies if you need many languages or want the cheapest annual solo plan.
 
@@ -70,7 +70,7 @@ Fireflies.ai or tl;dv? We read both pricing pages in a browser on December 6, 20
 
 **Limits and compliance.** Fireflies caps recordings at 2 hours on Pro and 3 on Business; tl;dv allows 3 hours on every plan. Fireflies Enterprise lists SSO + SCIM and a HIPAA BAA. tl;dv Enterprise lists custom SSO and SCIM (GDPR, SOC 2 and EU AI Act compliant) but no HIPAA.
 
-**Trials and seats.** Fireflies has a 7-day Business trial (card required) and a 1-seat minimum. tl;dv has a trial of unknown length; any paid member is a seat.
+**Trials and seats.** Fireflies has a 7-day Business trial (card required) and a 1-seat minimum. tl;dv has a 14-day Pro/Business trial with no credit card, then Free Forever; any paid member is a seat.
 
 **Who should pick which?** Most buyers: Fireflies, for price, the trial and a published HIPAA tier. Pick tl;dv for the free plan's unlimited storage and long recordings, or CRM mapping and playbooks on Business.
 
@@ -90,7 +90,7 @@ Otter.ai or Read.ai? We read both pricing pages in a browser on December 6, 2026
 
 **Compliance.** Read.ai Enterprise+ is $39.75 monthly or $29.75 annually for 5+ licenses, with HIPAA, SAML and SCIM. Otter Enterprise is custom-priced with a 100-user minimum and HIPAA as an add-on.
 
-**Gaps.** Read.ai's page says both "20+" and "16+" languages, so we can't confirm a count. Neither lists a free trial, and Read.ai doesn't offer refunds. Otter has a student/teacher plan at $6.67 a month billed annually.
+**Languages and trials.** Read.ai lists 20+ languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Russian, Japanese, Korean, Mandarin, Cantonese, Arabic, Hindi, Turkish, Polish, Swedish, Danish, Norwegian and Finnish). Neither lists a free trial, and Read.ai doesn't offer refunds. Otter has a student/teacher plan at $6.67 a month billed annually.
 
 **Who should pick which?** Individuals and students: Otter, on price. Pick Read.ai for meetings past 90 minutes, a team that needs HIPAA/SAML from 5 licenses, or a few 1-hour meetings on the free plan.
 

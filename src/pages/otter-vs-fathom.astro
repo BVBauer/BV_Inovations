@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'Which has the better free plan?',
-    a: `Fathom. Fathom Free is ${fathom.freeTier.value}. Otter Basic is ${otter.freeTier.value}. Fathom has no meeting-length cap, but on Free it limits custom summary templates to the first 5 calls a month and caps monthly Ask Fathom queries; both are unlimited on paid plans.`,
+    a: `Fathom. Fathom Free is ${fathom.freeTier.value}. Otter Basic is ${otter.freeTier.value}. Fathom has no meeting-length cap, but on Free it limits custom summary templates to the first 5 calls a month and caps Ask Fathom at 10 queries a month; both are unlimited on paid plans.`,
   },
   {
     q: 'Which one supports HIPAA and SSO?',
@@ -100,7 +100,7 @@ const faqs = [
 
   <h2>How the plans compare</h2>
   <h3>Free plans</h3>
-  <p>Fathom Free: {show(fathom.freeTier)}. Otter Basic: {show(otter.freeTier)}. Otter’s caps are tight; Fathom’s free plan is far roomier on recordings and has no meeting-length cap, though custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <p>Fathom Free: {show(fathom.freeTier)}. Otter Basic: {show(otter.freeTier)}. Otter’s caps are tight; Fathom’s free plan is far roomier on recordings and has no meeting-length cap, though custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
   <h3>Paid plans and limits</h3>
   <p>Otter Pro: {otPro.includes.join(', ')}. Otter Business: {otBiz.includes.join(', ')}. Otter Business and Enterprise carry unlimited storage; Enterprise is custom / unlimited on meeting length. Fathom lists {show(fathom.storage).toLowerCase()}, unlimited recordings and transcription and no meeting-length cap on any plan; Team adds a standard BAA and unlimited MCP users, and Business adds {faBiz.includes.join(', ')}. Fathom’s AI usage is unlimited on paid plans.</p>
   <h3>CRM and integrations</h3>
@@ -136,7 +136,7 @@ const faqs = [
     cons={[
       `Team and Business need at least ${faTeam.minSeats} users.`,
       `Premium is ${price(faPrem.monthly.value)} billed monthly, more than Otter Pro.`,
-      'On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom queries are limited.',
+      'On Free, custom summary templates cover only the first 5 calls a month and Ask Fathom is limited to 10 queries a month.',
       'No student plan listed.',
     ]}
   />
@@ -144,7 +144,7 @@ const faqs = [
   <h2>Our verdict</h2>
   <p><strong>For most people and small teams, Fathom is the better pick.</strong> Its free plan doesn’t meter recordings or transcription, storage is unlimited, it has no meeting-length cap, and a HIPAA BAA comes with the Team plan at {faTeam.yearly.value} billed annually. Otter only offers HIPAA as an Enterprise add-on, with a {otEnt.minSeats}-user minimum license for SSO/SCIM.</p>
   <p><strong>Choose Otter if you’re a student or teacher, or want confirmed limits.</strong> Otter’s student/teacher plan is {otStudent.yearly.value}, its Pro plan is cheaper billed monthly ({price(otPro.monthly.value)} vs {price(faPrem.monthly.value)}), and its limits — {hours(otBiz.maxMeetingMinutes)} per conversation on Business, {otter.languages.value} — are published.</p>
-  <p><strong>Caveats.</strong> Otter’s Cyber Monday banner stacks a first-year promo (Pro annual ${otPro.firstYearPromoYearlyUsd} per user per month) for first-time subscribers, so budget on the regular annual price instead. Fathom’s Free plan limits custom summary templates and Ask Fathom queries, and its native transcripts and summaries cover 7 languages even though 38 transcript languages are listed.</p>
+  <p><strong>Caveats.</strong> Otter’s Cyber Monday banner stacks a first-year promo (Pro annual ${otPro.firstYearPromoYearlyUsd} per user per month) for first-time subscribers, so budget on the regular annual price instead. Fathom’s Free plan limits custom summary templates to the first 5 calls a month and Ask Fathom to 10 queries a month, and its native transcripts and summaries cover 7 languages even though 38 transcript languages are listed.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fathom if…</h3>

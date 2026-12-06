@@ -29,7 +29,7 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
   tldv: {
     url: 'https://tldv.io/', // REPLACE once a tl;dv affiliate/referral program is found and joined
     placeholder: true,
-    // TODO: no tl;dv affiliate program was seen on the 2026-12-05 check — search again (tldv.io footer, Rewardful/PartnerStack/Impact) before applying.
+    // Application pending; leave the homepage URL and placeholder: true until a tracked link is available.
     program: 'unknown',
     applyUrl: null,
   },

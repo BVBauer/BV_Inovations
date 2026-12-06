@@ -113,7 +113,6 @@ const faqs = [
   <p>Fireflies: {show(fireflies.compliance)}. tl;dv: {show(tldv.compliance)}. Both list 100+ languages.</p>
   <h3>Trials</h3>
   <p>Fireflies: {show(fireflies.trial)}. tl;dv: {show(tldv.trial)}.</p>
-  <p>Not confirmed: tl;dv’s trial length.</p>
 
   <ProsCons
     title="Fireflies.ai"
@@ -142,20 +141,20 @@ const faqs = [
       `Higher prices: Pro ${tlPro.yearly.value} and Business ${tlBiz.yearly.value} billed annually.`,
       `Free limits AI notes to ${tlCaps.aiNotesMeetings} meetings, recordings are kept up to ${tlCaps.retentionMonths} months, and web recording capacity is 40 a week.`,
       'Enterprise is custom-priced and HIPAA is not listed.',
-      'A trial exists, but its length is not stated.',
+      'A 14-day Pro/Business trial with no credit card, then Free Forever.',
     ]}
   />
 
   <h2>Our verdict</h2>
   <p><strong>For most buyers, Fireflies is the better value.</strong> It is cheaper at every published paid tier — Pro is {ffPro.yearly.value} versus {tlPro.yearly.value} per seat billed annually, Business {ffBiz.yearly.value} versus {tlBiz.yearly.value} per seat — it offers a 7-day Business trial, and its Enterprise tier publishes a price ({ffEnt.yearly.value}, annual only) with SSO + SCIM and a HIPAA BAA, where tl;dv’s Enterprise is custom-priced and lists no HIPAA.</p>
   <p><strong>Choose tl;dv if the free plan matters most.</strong> It gives unlimited recordings, transcription and storage with a {hourLimit(tlCaps.maxMeetingMinutes)} recording limit on every plan, where Fireflies Free stores {ffCaps.storageMinutes} minutes per team and caps recordings at {hours(ffCaps.maxMeetingMinutes)}. Its Business plan ({tlBiz.yearly.value} billed annually) adds CRM mapping and playbooks.</p>
-  <p><strong>Caveats.</strong> Fireflies’ unlimited free transcription needs Auto-Join enabled, and its Pro plan is capped at {hours(ffPro.maxMeetingMinutes)} per recording. tl;dv’s free AI notes cover {tlCaps.aiNotesMeetings} meetings, its recordings are kept up to {tlCaps.retentionMonths} months on Free, and its trial length isn’t stated.</p>
+  <p><strong>Caveats.</strong> Fireflies’ unlimited free transcription needs Auto-Join enabled, and its Pro plan is capped at {hours(ffPro.maxMeetingMinutes)} per recording. tl;dv’s free AI notes cover {tlCaps.aiNotesMeetings} meetings and its recordings are kept up to {tlCaps.retentionMonths} months on Free. Its 14-day Pro/Business trial needs no credit card.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fireflies if…</h3>
-  <p>you want the lowest paid price, you’re a team that needs SSO/SCIM or a HIPAA BAA at a published price, or you want a short trial before paying.</p>
+  <p>you want the lowest paid price, or you’re a team that needs SSO/SCIM or a HIPAA BAA at a published price.</p>
   <h3>Pick tl;dv if…</h3>
-  <p>you want to stay on a free plan with unlimited storage and long recordings, you need recordings capped at 3 hours on every tier, or you want CRM mapping and playbooks for a sales team.</p>
+  <p>you want to stay on a free plan with unlimited storage and long recordings, you want a 14-day Pro/Business trial with no credit card, or you want CRM mapping and playbooks for a sales team.</p>
   <p>Check each vendor’s published plans directly:</p>
   <div class="flex flex-wrap gap-2">
     <AffiliateLink tool="fireflies">See Fireflies.ai plans</AffiliateLink>
