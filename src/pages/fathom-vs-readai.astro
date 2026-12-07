@@ -1,0 +1,169 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const readai = toolById('readai');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const rdCaps = readai.freeCaps!;
+const CHECKED_ON = checkDatesText([fathom, readai]);
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Fathom overall, free and for small teams needing a HIPAA BAA; Read.ai for SAML/SCIM at a published price and the lowest solo annual price).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Near-identical paid prices (Premium ${faPrem.yearly.value} vs Read.ai Pro ${rdPro.yearly.value} billed annually) but no meeting-length cap, unlimited free recordings and a HIPAA BAA from the Team plan.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Free has unlimited recordings, transcription and storage with no meeting-length cap. Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Team is ${faTeam.yearly.value} billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA. Read.ai’s HIPAA tier is Enterprise+ at ${rdEntPlus.yearly.value} annually with ${rdEntPlus.minSeats}+ licenses.`,
+  },
+  note: {
+    tool: 'readai',
+    text: `Pick Read.ai instead if you need SAML/SCIM at a published price (Enterprise+ ${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses, versus Fathom Enterprise at ${faEnt.yearly.value}), EU or CA hosting, or the cheapest solo annual plan (Pro ${rdPro.yearly.value}).`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Fathom or Read.ai cheaper?',
+    a: `They are close. For one person, Read.ai Pro is ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} billed annually, versus Fathom Premium at ${faPrem.monthly.value} or ${faPrem.yearly.value}. For two or more users, Fathom Team is ${faTeam.monthly.value} or ${faTeam.yearly.value} (${faTeam.minSeats}-user minimum). One tier up, Fathom Business is ${faBiz.monthly.value} or ${faBiz.yearly.value} versus Read.ai Enterprise at ${rdEnt.monthly.value} or ${rdEnt.yearly.value}. Neither showed a time-limited promotion. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `Fathom. Fathom Free: ${fathom.freeTier.value}, with no meeting-length cap. Read.ai Free: ${readai.freeTier.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Fathom: ${fathom.compliance.value}. Read.ai: ${readai.compliance.value} — Enterprise+ is ${rdEntPlus.monthly.value} monthly or ${rdEntPlus.yearly.value} annually and needs ${rdEntPlus.minSeats}+ licenses.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `Fathom: ${fathom.maxMeetingLength.value}. Read.ai: ${readai.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Does either offer a free trial or a refund?',
+    a: `Fathom: ${fathom.trial.value}. Read.ai: ${readai.trial.value}; its pricing page said on 2026-12-06 that it does not offer refunds (cancel before renewal).`,
+  },
+  {
+    q: 'How many languages do Fathom and Read.ai support?',
+    a: `Fathom: ${fathom.languages.value}. Read.ai lists ${readai.languages.value}; its plan table says “16+ Languages”.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fathom vs Read.ai: Pricing, Features & Which Is Better (2026)"
+  description="Fathom and Read.ai compared side by side with plan prices, free-plan limits, meeting-length caps, CRM sync and HIPAA/SSO — using figures read from each vendor’s pricing page."
+  slug="fathom-vs-readai"
+  type="comparison"
+  tools={['fathom', 'readai']}
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fathom and Read.ai both join your online meetings, transcribe them and write AI summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-07">{CHECKED_ON}</time>, plus a few details the site owner confirmed on 2026-12-06 (marked in the tables). Neither vendor showed a time-limited promotion; where a page didn’t show something, we say so.</p>
+
+  <h2>Fathom vs Read.ai at a glance</h2>
+  <ComparisonMatrix tools={[fathom, readai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per user or license per month. Fathom Team and Business need at least {faTeam.minSeats} users. Read.ai licenses are individual, every license in a workspace must be on the same plan, and Enterprise+ needs {rdEntPlus.minSeats} or more. To estimate your own savings, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={readai} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fathom vs Read.ai paid plans by tier (USD per user or license per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Fathom</th><th scope="col" class="px-3 py-2">Read.ai</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, monthly</th><td class="px-3 py-2">Premium {faPrem.monthly.value}</td><td class="px-3 py-2">Pro {rdPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, annual</th><td class="px-3 py-2">Premium {faPrem.yearly.value}</td><td class="px-3 py-2">Pro {rdPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, monthly</th><td class="px-3 py-2">Team {faTeam.monthly.value} ({faTeam.minSeats}-user min) · Business {faBiz.monthly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, annual</th><td class="px-3 py-2">Team {faTeam.yearly.value} · Business {faBiz.yearly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">SSO / compliance tier</th><td class="px-3 py-2">Enterprise {faEnt.yearly.value} (annual only)</td><td class="px-3 py-2">Enterprise+ {rdEntPlus.monthly.value} monthly, {rdEntPlus.yearly.value} annually ({rdEntPlus.minSeats}+ licenses)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom says annual billing saves “25%+”; Read.ai’s annual toggle is labelled “-25%”. Read.ai adds volume discounts from 100+ licenses, and Fathom lists program offers for startups, nonprofits and teams switching from Gong.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Fathom Free: {show(fathom.freeTier)}. Read.ai Free: {show(readai.freeTier)}. Fathom’s free plan is far roomier: no meeting count and no length cap, versus Read.ai’s {rdCaps.meetingsPerMonth} meetings a month of up to {rdCaps.maxMeetingMinutes} minutes. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Meeting length, storage and AI</h3>
+  <p>Fathom: {show(fathom.maxMeetingLength)}; {show(fathom.storage).toLowerCase()}. Read.ai: {show(readai.maxMeetingLength)}; {show(readai.storage).toLowerCase()}. AI — Fathom: {show(fathom.transcriptionLimits)}. Read.ai: {show(readai.transcriptionLimits)}.</p>
+  <h3>CRM and integrations</h3>
+  <p>Fathom: {show(fathom.integrations)}. Read.ai: {show(readai.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>Fathom: {show(fathom.compliance)}. Read.ai: {show(readai.compliance)}. Languages — Fathom: {show(fathom.languages)}. Read.ai: {show(readai.languages)}. Trials — Fathom: {show(fathom.trial)}. Read.ai: {show(readai.trial)}.</p>
+
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'Free plan with unlimited recordings, transcription and storage and no meeting-length cap.',
+      'No meeting-length cap on any plan.',
+      `HIPAA with a standard BAA from the Team plan (${faTeam.yearly.value} annually, ${faTeam.minSeats}-user minimum).`,
+      'A 90-day money-back guarantee on paid plans.',
+    ]}
+    cons={[
+      `Premium (${faPrem.yearly.value} annually) costs a little more than Read.ai Pro (${rdPro.yearly.value}).`,
+      `Team and Business need at least ${faTeam.minSeats} users; CRM sync is capped at 3 users per domain below Business.`,
+      `SSO and Okta SCIM are Enterprise only (${faEnt.yearly.value}, annual only).`,
+      'On Free, custom summary templates and Ask Fathom are limited.',
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Slightly cheaper solo plan: Pro is ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually.`,
+      `Published SSO tier: Enterprise+ (${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) with HIPAA, SAML and SCIM, domain capture and EU/CA hosting.`,
+      'Premium integrations (Notion, Salesforce, HubSpot, Jira, Confluence, Zapier, webhooks) from Pro.',
+      'Unlimited storage and meeting reports on paid plans, plus file uploads.',
+    ]}
+    cons={[
+      `Free is limited to ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes, with no uploads.`,
+      `Meetings cap at ${hours(rdPro.maxMeetingMinutes)} on Pro and Enterprise and ${hours(rdEntPlus.maxMeetingMinutes)} on Enterprise+.`,
+      `HIPAA needs Enterprise+ with ${rdEntPlus.minSeats}+ licenses.`,
+      'No trial is listed, and the pricing page gives conflicting language counts (20+ vs 16+).',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most people, Fathom is the better pick.</strong> Paid prices are close — Fathom Premium is {faPrem.yearly.value} billed annually versus Read.ai Pro at {rdPro.yearly.value} — but Fathom’s free plan has unlimited recordings, transcription and storage, no plan caps meeting length, and its Team plan ({faTeam.yearly.value} annually, {faTeam.minSeats}-user minimum) includes a standard HIPAA BAA.</p>
+  <p><strong>Choose Read.ai for SAML/SCIM at a published price or regional hosting.</strong> Enterprise+ ({rdEntPlus.yearly.value} annually, {rdEntPlus.minSeats}+ licenses) bundles HIPAA, SAML and SCIM, domain capture and EU/CA hosting, below Fathom Enterprise’s {faEnt.yearly.value}. A single user who only wants the lowest annual price also saves a little with Read.ai Pro.</p>
+  <p><strong>Caveats.</strong> Fathom’s 30-day Premium trial, language list and Free-plan Ask Fathom limit come from owner-verified details (2026-12-06), not the pricing page. Read.ai lists no trial, and its Free-plan storage and AI usage caps are not stated.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fathom if…</h3>
+  <p>you want the strongest free plan, you hold long meetings, or a small team needs a HIPAA BAA without a 5-license minimum.</p>
+  <h3>Pick Read.ai if…</h3>
+  <p>you need SAML/SCIM or EU/CA hosting for {rdEntPlus.minSeats}+ people at a published price, you want Notion, Jira or Confluence integrations, or you’re a solo user chasing the lowest annual price.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="readai">See Read.ai plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fathom pricing: <a href={fathom.pricingUrl} rel="nofollow noopener">{fathom.pricingUrl}</a> — checked {fathom.checked}.</li>
+    <li>Read.ai pricing: <a href={readai.pricingUrl} rel="nofollow noopener">{readai.pricingUrl}</a> — checked {readai.checked}.</li>
+    <li>Prices are USD list prices read in a browser on 2026-12-07; some details (Fathom trial, languages and Ask Fathom limit; Read.ai language list) were confirmed by the site owner on 2026-12-06. Vendors can change prices at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

@@ -1,0 +1,168 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const tldv = toolById('tldv');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const tlCaps = tldv.freeCaps!;
+const CHECKED_ON = checkDatesText([fathom, tldv]);
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Fathom on price, free plan and a HIPAA BAA for teams; tl;dv for 100+ languages and SOC 2 / SAML-OIDC SSO).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Cheaper at every published paid tier: Premium is ${faPrem.monthly.value} monthly or ${faPrem.yearly.value} billed annually, versus tl;dv Pro at ${tlPro.monthly.value} or ${tlPro.yearly.value}, with no meeting-length cap.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Free has unlimited recordings, transcription and storage with no meeting-length cap. tl;dv Free also records without limit but caps recordings at ${hourLimit(tlCaps.maxMeetingMinutes)}, AI notes at ${tlCaps.aiNotesMeetings} meetings and retention at ${tlCaps.retentionMonths} months.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Team is ${faTeam.yearly.value} billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA; Business is ${faBiz.yearly.value}. tl;dv Business is ${tlBiz.yearly.value} and lists no HIPAA.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv instead if you need transcription in ${tldv.languages.value}, SAML/OIDC SSO at Enterprise, or CRM field mapping on a single Pro seat.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Fathom or tl;dv cheaper?',
+    a: `Fathom is cheaper at every published tier. For one person, Fathom Premium is ${faPrem.monthly.value} monthly or ${faPrem.yearly.value} billed annually, versus tl;dv Pro at ${tlPro.monthly.value} or ${tlPro.yearly.value}. For teams, Fathom Team is ${faTeam.monthly.value} or ${faTeam.yearly.value} (${faTeam.minSeats}-user minimum) and Business ${faBiz.monthly.value} or ${faBiz.yearly.value}, versus tl;dv Business at ${tlBiz.monthly.value} or ${tlBiz.yearly.value}. Fathom Enterprise is ${faEnt.yearly.value} (annual only); tl;dv Enterprise is custom-priced. Neither showed a time-limited promotion. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `Fathom for most people. Fathom Free: ${fathom.freeTier.value}, with no meeting-length cap and unlimited storage; custom summary templates and Ask Fathom are limited. tl;dv Free: ${tldv.freeTier.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Fathom: ${fathom.compliance.value}. tl;dv: ${tldv.compliance.value}; HIPAA is not listed on its pricing page.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `Fathom: ${fathom.maxMeetingLength.value}. tl;dv: ${tldv.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Does either offer a free trial or a guarantee?',
+    a: `Fathom: ${fathom.trial.value}. tl;dv: ${tldv.trial.value}.`,
+  },
+  {
+    q: 'How many languages do Fathom and tl;dv support?',
+    a: `Fathom: ${fathom.languages.value}. tl;dv lists ${tldv.languages.value}.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fathom vs tl;dv: Pricing, Features & Which Is Better (2026)"
+  description="Fathom and tl;dv compared side by side with plan prices, free-plan limits, recording caps, seat minimums, CRM sync and HIPAA/SSO — using figures read from each vendor’s pricing page."
+  slug="fathom-vs-tldv"
+  type="comparison"
+  tools={['fathom', 'tldv']}
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fathom and tl;dv both join your video calls, record and transcribe them, and write AI notes. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-07">{CHECKED_ON}</time>, plus a few Fathom details the site owner confirmed on 2026-12-06 (marked in the tables). Neither vendor showed a time-limited promotion; where a page didn’t show something, we say so.</p>
+
+  <h2>Fathom vs tl;dv at a glance</h2>
+  <ComparisonMatrix tools={[fathom, tldv]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per user or seat per month. Fathom Team and Business need at least {faTeam.minSeats} users; tl;dv lists no seat minimum, and any workspace member on a paid plan counts as a seat. To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={tldv} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fathom vs tl;dv paid plans by tier (USD per user or seat per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Fathom</th><th scope="col" class="px-3 py-2">tl;dv</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, monthly</th><td class="px-3 py-2">Premium {faPrem.monthly.value}</td><td class="px-3 py-2">Pro {tlPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, annual</th><td class="px-3 py-2">Premium {faPrem.yearly.value}</td><td class="px-3 py-2">Pro {tlPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team, monthly</th><td class="px-3 py-2">Team {faTeam.monthly.value} ({faTeam.minSeats}-user min) · Business {faBiz.monthly.value}</td><td class="px-3 py-2">Business {tlBiz.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team, annual</th><td class="px-3 py-2">Team {faTeam.yearly.value} · Business {faBiz.yearly.value}</td><td class="px-3 py-2">Business {tlBiz.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">{faEnt.yearly.value} (annual only)</td><td class="px-3 py-2">Custom pricing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom says annual billing saves “25%+”; tl;dv labels its annual toggle “up to 40% off”. Fathom also lists program offers (free time for startups in select VC/accelerator portfolios, 10 free seats for nonprofits, Business free for teams switching from Gong); tl;dv offers a nonprofit/NGO discount on request.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Fathom Free: {show(fathom.freeTier)}. tl;dv Free: {show(tldv.freeTier)}. Both record without a meeting count, but Fathom has no length cap and no retention limit, while tl;dv deletes free recordings after up to {tlCaps.retentionMonths} months. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Recording limits, storage and AI</h3>
+  <p>Fathom: {show(fathom.maxMeetingLength)}; {show(fathom.storage).toLowerCase()}. tl;dv: {show(tldv.maxMeetingLength)}; {show(tldv.storage).toLowerCase()}. AI — Fathom: {show(fathom.transcriptionLimits)}. tl;dv: {show(tldv.transcriptionLimits)}.</p>
+  <h3>CRM and integrations</h3>
+  <p>Fathom: {show(fathom.integrations)}. tl;dv: {show(tldv.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>Fathom: {show(fathom.compliance)}. tl;dv: {show(tldv.compliance)}. Languages — Fathom: {show(fathom.languages)}. tl;dv: {show(tldv.languages)}. Trials — Fathom: {show(fathom.trial)}. tl;dv: {show(tldv.trial)}.</p>
+
+  <ProsCons
+    title="Fathom"
+    pros={[
+      `Cheaper at every published tier: Premium ${faPrem.yearly.value}, Team ${faTeam.yearly.value} and Business ${faBiz.yearly.value} billed annually.`,
+      'Free plan with unlimited recordings, transcription and storage and no meeting-length cap.',
+      `HIPAA with a standard BAA from the Team plan (${faTeam.yearly.value} annually, ${faTeam.minSeats}-user minimum).`,
+      'A 90-day money-back guarantee on paid plans.',
+    ]}
+    cons={[
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      'CRM sync is capped at 3 users per domain on Free, Premium and Team; unlimited CRM users start at Business.',
+      'On Free, custom summary templates and Ask Fathom are limited.',
+      'Native transcripts and summaries cover 7 languages; SSO and Okta SCIM are Enterprise only.',
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `${tldv.languages.value} for transcription, including on Free.`,
+      'Unlimited recording storage on every plan.',
+      'CRM field mapping from Pro; Business adds playbooks, team integrations and no usage-based AI fees.',
+      'SOC 2, GDPR and EU AI Act compliant, EU-hosted, with SAML/OIDC SSO and SCIM on Enterprise.',
+    ]}
+    cons={[
+      `More expensive: Pro is ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually, Business ${tlBiz.monthly.value} or ${tlBiz.yearly.value}.`,
+      `Every plan caps recordings at ${hourLimit(tlCaps.maxMeetingMinutes)}, and weekly web-recording capacity is capped per plan.`,
+      `Free keeps recordings up to ${tlCaps.retentionMonths} months and limits AI notes to ${tlCaps.aiNotesMeetings} meetings; Pro still caps multi-meeting Ask AI at 5 queries.`,
+      'HIPAA is not listed, Enterprise is custom-priced, and the trial length was not shown on the latest check.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most individuals and teams, Fathom is the better value.</strong> It is cheaper at every published tier — Premium is {faPrem.monthly.value} monthly or {faPrem.yearly.value} annually versus tl;dv Pro at {tlPro.monthly.value} or {tlPro.yearly.value} — its free plan has unlimited recordings, transcription and storage with no length cap, and its Team plan ({faTeam.yearly.value} annually, {faTeam.minSeats}-user minimum) includes a standard HIPAA BAA.</p>
+  <p><strong>Choose tl;dv if languages or EU compliance matter most.</strong> It lists {tldv.languages.value} for transcription, is SOC 2, GDPR and EU AI Act compliant with EU hosting, offers SAML/OIDC SSO and SCIM on Enterprise, and includes CRM field mapping from a single Pro seat. Expect to pay more, and note the {hourLimit(tlCaps.maxMeetingMinutes)} recording cap on every plan.</p>
+  <p><strong>Caveats.</strong> Fathom’s 30-day Premium trial and Free-plan Ask Fathom limit come from owner-verified details (2026-12-06), not the pricing page. tl;dv’s trial length was not shown on the 2026-12-07 check, so we mark it unconfirmed.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fathom if…</h3>
+  <p>you want the strongest free plan, the lowest per-user price, meetings of any length, or a HIPAA BAA for a small team.</p>
+  <h3>Pick tl;dv if…</h3>
+  <p>you transcribe meetings in many languages, you need EU hosting and SOC 2 paperwork, or you want CRM field mapping without buying a team plan.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fathom pricing: <a href={fathom.pricingUrl} rel="nofollow noopener">{fathom.pricingUrl}</a> — checked {fathom.checked}.</li>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    <li>Prices are USD list prices read in a browser on 2026-12-07; some Fathom details (trial, languages, Ask Fathom limit) were confirmed by the site owner on 2026-12-06. Vendors can change prices at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

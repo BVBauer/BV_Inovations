@@ -29,7 +29,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'otter-vs-fathom',
     title: 'Otter vs Fathom: Pricing, Features & Which Is Better (2026)',
-    description: 'Otter.ai and Fathom compared with plan prices, free-plan limits, meeting caps, CRM sync and HIPAA, with Otter’s regular and promo prices kept separate.',
+    description: 'Otter.ai and Fathom compared with plan prices, free-plan limits, meeting caps, CRM sync and HIPAA, with Otter’s regular and promo prices labelled.',
     date: '2026-12-06',
     type: 'vs',
     tools: ['otter', 'fathom'],
@@ -45,10 +45,26 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'otter-vs-readai',
     title: 'Otter vs Read.ai: Pricing, Features & Which Is Better (2026)',
-    description: 'Otter.ai and Read.ai compared with plan prices, free-plan limits, meeting-length caps, integrations and HIPAA, with Otter’s regular and promo prices kept separate.',
+    description: 'Otter.ai and Read.ai compared with plan prices, free-plan limits, meeting-length caps, integrations and HIPAA, with Otter’s regular and promo prices labelled.',
     date: '2026-12-06',
     type: 'vs',
     tools: ['otter', 'readai'],
+  },
+  {
+    slug: 'fathom-vs-tldv',
+    title: 'Fathom vs tl;dv: Pricing, Features & Which Is Better (2026)',
+    description: 'Fathom and tl;dv compared with plan prices, free-plan limits, recording caps, seat minimums, CRM sync and HIPAA/SSO, using figures read from each vendor’s pricing page.',
+    date: '2026-12-07',
+    type: 'vs',
+    tools: ['fathom', 'tldv'],
+  },
+  {
+    slug: 'fathom-vs-readai',
+    title: 'Fathom vs Read.ai: Pricing, Features & Which Is Better (2026)',
+    description: 'Fathom and Read.ai compared with plan prices, free-plan limits, meeting-length caps, CRM sync and HIPAA/SSO, using figures read from each vendor’s pricing page.',
+    date: '2026-12-07',
+    type: 'vs',
+    tools: ['fathom', 'readai'],
   },
   {
     slug: 'tools/meeting-roi-calculator',

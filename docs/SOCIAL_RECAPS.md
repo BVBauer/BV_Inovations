@@ -97,3 +97,43 @@ Otter.ai or Read.ai? We read both pricing pages in a browser on December 6, 2026
 Always confirm prices on the vendor's page before buying.
 
 Full comparison, with sources and check dates: https://www.sightplainreviews.com/otter-vs-readai/
+
+## Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) — 2026-12-07
+
+Fathom or tl;dv? We read both pricing pages in a browser on December 7, 2026, plus a few Fathom details the site owner confirmed the day before. Neither was running a time-limited promotion.
+
+**Paid plans (per user).** Fathom is cheaper at every published tier. Premium is $20 monthly or $16 billed annually, versus tl;dv Pro at $29 or $18. For teams, Fathom Team is $19 or $15 (2-user minimum) and Business $34 or $25, versus tl;dv Business at $39 or $29. Fathom Enterprise is $35 (annual only); tl;dv Enterprise is custom-priced.
+
+**Free plans.** Fathom Free has unlimited recordings, transcription and storage with no meeting-length cap; custom summary templates and Ask Fathom are limited. tl;dv Free also records without limit and transcribes in 100+ languages, but caps recordings at 3 hours, AI notes at 10 meetings, retention at 3 months and web recordings at 40 a week.
+
+**Compliance.** Fathom includes HIPAA with a standard BAA on Team and Business, with SSO and Okta SCIM on Enterprise. tl;dv is SOC 2, GDPR and EU AI Act compliant with EU hosting and SAML/OIDC SSO and SCIM on Enterprise, but lists no HIPAA.
+
+**CRM.** Fathom caps CRM sync at 3 users per domain below Business. tl;dv includes CRM field mapping from Pro.
+
+**Trials.** Fathom offers a 30-day Premium trial and a 90-day money-back guarantee. tl;dv offers a paid-plan trial, but its length wasn't shown on our latest check.
+
+**Who should pick which?** Most buyers: Fathom, for price, the free plan and a HIPAA BAA. Pick tl;dv for 100+ transcription languages, EU hosting or CRM mapping on a single seat.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fathom-vs-tldv/
+
+## Fathom vs Read.ai: Pricing, Features & Which Is Better (2026) — 2026-12-07
+
+Fathom or Read.ai? We read both pricing pages in a browser on December 7, 2026, plus a few details the site owner confirmed the day before. Neither was running a time-limited promotion.
+
+**Entry prices.** They are close. Read.ai Pro is $19.75 monthly or $15 per user billed annually; Fathom Premium is $20 or $16. For two or more users, Fathom Team is $19 or $15 (2-user minimum). One tier up, Fathom Business is $34 or $25, versus Read.ai Enterprise at $29.75 or $22.50.
+
+**Free plans.** Fathom Free has unlimited recordings, transcription and storage with no meeting-length cap. Read.ai Free allows 5 meetings a month of up to 1 hour, with no file uploads.
+
+**Limits.** Fathom has no meeting-length cap on any plan. Read.ai allows 4 hours on Pro and Enterprise and 8 hours on Enterprise+, with unlimited storage on paid plans.
+
+**Compliance.** Fathom includes HIPAA with a standard BAA from the Team plan; SSO and Okta SCIM are on Enterprise at $35 (annual only). Read.ai bundles HIPAA, SAML and SCIM, domain capture and EU/CA hosting into Enterprise+ at $39.75 monthly or $29.75 annually, with 5+ licenses.
+
+**Trials.** Fathom offers a 30-day Premium trial and a 90-day money-back guarantee. Read.ai lists no trial.
+
+**Who should pick which?** Most people: Fathom, for the free plan, unlimited meeting length and a HIPAA BAA for small teams. Pick Read.ai for SAML/SCIM or EU/CA hosting at a published price for 5+ people, Notion/Jira/Confluence integrations, or the lowest solo annual price.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fathom-vs-readai/

@@ -2,7 +2,7 @@
 
 Tools: Fireflies.ai (`fireflies`), Otter.ai (`otter`), tl;dv (`tldv`), Fathom (`fathom`), Read.ai (`readai`).
 Formats: `X vs Y: Pricing, Features & Which Is Better (2026)` · `Best X Alternatives for [use case] (2026)` · `X Review: Honest Pros, Cons & Real Pricing`.
-Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #6/#7 is #8 tl;dv vs Read.ai and #9 Fireflies vs Read.ai.
+Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #8/#9 is #10 Best Otter Alternatives for Sales Teams and #11 Best Fireflies Alternatives for Small Teams.
 Publishing rule: verify vendor pricing in a browser first; add each live page to `src/data/articles.ts`.
 
 | # | Status | Title |
@@ -12,10 +12,10 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 3 | **LIVE** | Otter vs Fathom: Pricing, Features & Which Is Better (2026) |
 | 4 | **LIVE** | Fireflies vs tl;dv: Pricing, Features & Which Is Better (2026) |
 | 5 | **LIVE** | Otter vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 6 | **NEXT** | Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) |
-| 7 | **NEXT** | Fathom vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 8 | planned | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 9 | planned | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 6 | **LIVE** | Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) |
+| 7 | **LIVE** | Fathom vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 8 | **NEXT** | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 9 | **NEXT** | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 10 | planned | Best Otter Alternatives for Sales Teams (2026) |
 | 11 | planned | Best Fireflies Alternatives for Small Teams (2026) |
 | 12 | planned | Best Fathom Alternatives for Agencies (2026) |

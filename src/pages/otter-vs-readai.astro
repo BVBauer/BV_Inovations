@@ -45,7 +45,7 @@ const quickVerdict: QuickVerdictPicks = {
 const faqs = [
   {
     q: 'Is Otter or Read.ai cheaper?',
-    a: `Otter is cheaper at the entry level. Otter Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually, versus Read.ai Pro at ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually. One tier up, Otter Business is ${otBiz.monthly.value} monthly or ${otBiz.yearly.value} annually, versus Read.ai Enterprise at ${rdEnt.monthly.value} or ${rdEnt.yearly.value}. Otter’s Cyber Monday banner stacks an extra first-year promo for first-time subscribers (Pro annual $${otPro.firstYearPromoYearlyUsd} per user per month), which we don’t count. Checked ${CHECKED_ON}.`,
+    a: `Otter is cheaper at the entry level. Otter Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually, versus Read.ai Pro at ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually. One tier up, Otter Business is ${otBiz.monthly.value} monthly or ${otBiz.yearly.value} annually, versus Read.ai Enterprise at ${rdEnt.monthly.value} or ${rdEnt.yearly.value}. Otter’s first-time offer of 20% off monthly Business for 3 months is a promotion, which we don’t count. Checked ${CHECKED_ON}.`,
   },
   {
     q: 'Which has the better free plan?',
@@ -76,11 +76,11 @@ const faqs = [
   type="comparison"
   tools={['otter', 'readai']}
   datePublished="2026-12-06"
-  dateModified="2026-12-06"
+  dateModified="2026-12-07"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Otter.ai and Read.ai both join your online meetings, transcribe them and write AI summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-06">{CHECKED_ON}</time>, plus Otter details confirmed by the site owner that day. Otter was running a Cyber Monday promotion, so we keep its regular and promotional prices separate; where a page didn’t show something, we say so.</p>
+  <p>Otter.ai and Read.ai both join your online meetings, transcribe them and write AI summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-07">{CHECKED_ON}</time>, plus Otter details confirmed by the site owner on 2026-12-06. Otter’s only current promotion is a first-time offer on monthly Business, which we label separately; where a page didn’t show something, we say so.</p>
 
   <h2>Otter vs Read.ai at a glance</h2>
   <ComparisonMatrix tools={[otter, readai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
@@ -92,8 +92,8 @@ const faqs = [
   <h3>Reading Otter’s prices correctly</h3>
   <ul>
     <li><strong>The annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, billed annually, are Otter’s regular annual prices.</li>
-    <li><strong>The Cyber Monday banner is a separate promo.</strong> “50% off Pro annual or Business annual” for first-time subscribers stacks an extra 50% off the first year: Pro annual would be ${otPro.firstYearPromoYearlyUsd} per user per month. We don’t use that figure in comparisons.</li>
-    <li><strong>Business monthly</strong> is {otBiz.monthly.value}; the page also showed “20% off for 3 months” ($24 per user) for first-time subscribers only.</li>
+    <li><strong>No annual promotion is running.</strong> The Cyber Monday first-year banner seen on 2026-12-06 was gone on 2026-12-07; the annual tab just says “save 51%” (Pro) and “save 33%” (Business).</li>
+    <li><strong>Business monthly</strong> is {otBiz.monthly.value}; promotion: first-time subscribers get “20% off for 3 months” ($24 per user) on monthly billing.</li>
   </ul>
   <h3>Plan-by-plan price match-up</h3>
   <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
@@ -155,7 +155,7 @@ const faqs = [
   <h2>Our verdict</h2>
   <p><strong>For most individuals, Otter is the better value.</strong> It is cheaper at entry level on both billing periods — Pro is {otPro.monthly.value} monthly or {price(otPro.yearly.value)} annually versus Read.ai Pro at {rdPro.monthly.value} or {rdPro.yearly.value} — it has a student/teacher plan at {otStudent.yearly.value}, and it lists {otter.languages.value}.</p>
   <p><strong>Choose Read.ai for long meetings, bigger teams or a free plan with 1-hour meetings.</strong> Read.ai Pro allows {hourLimit(rdPro.maxMeetingMinutes)} meetings against Otter Pro’s {otPro.maxMeetingMinutes}-minute conversations, with unlimited meeting reports and storage, and its Enterprise+ tier publishes a price ({rdEntPlus.yearly.value} annually, {rdEntPlus.minSeats}+ licenses) with HIPAA, SAML and SCIM, where Otter’s Enterprise is custom-priced with a {otEnt.minSeats}-user minimum. On the free plan, Read.ai allows 1-hour meetings but only {rdCaps.meetingsPerMonth} a month; Otter allows more, shorter conversations.</p>
-  <p><strong>Caveats.</strong> Otter’s Cyber Monday banner stacks a first-year promo (Pro annual ${otPro.firstYearPromoYearlyUsd} per user per month) for first-time subscribers, so budget on the regular price. Read.ai lists no trial and doesn’t offer refunds, and its Free-plan storage and AI usage caps are not listed on the pricing page.</p>
+  <p><strong>Caveats.</strong> Otter’s only promotion is 20% off monthly Business for a first-time subscriber’s first 3 months, so budget on the regular price. Read.ai lists no trial and doesn’t offer refunds, and its Free-plan storage and AI usage caps are not listed on the pricing page.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Otter if…</h3>

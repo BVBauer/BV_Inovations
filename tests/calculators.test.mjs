@@ -17,7 +17,7 @@ t('numeric mirrors match the price strings in tools.ts', () => {
   assert.ok(checked >= 20);
   assert.equal(planOf(toolById('fathom'), 'Team').minSeats, 2);
   assert.equal(planOf(toolById('fathom'), 'Business').minSeats, 2);
-  assert.equal(planOf(toolById('otter'), 'Pro').firstYearPromoYearlyUsd, 4.17); // stacked first-year promo is mirrored separately, never used as the regular price
+  assert.equal(planOf(toolById('otter'), 'Pro').firstYearPromoYearlyUsd, undefined); // no first-year annual promo shown on 2026-12-07
   assert.equal(planOf(toolById('otter'), 'Business').monthlyUsd, 30); // regular monthly (the $24 first-3-months offer is a promo)
   assert.equal(planOf(toolById('fireflies'), 'Enterprise').annualOnly, true);
 });
@@ -47,10 +47,10 @@ t('annual-only plans: monthly billing shows the annual price and says so', () =>
   assert.ok(q.notes.some((x) => /Annual billing only/.test(x)));
   assert.equal(C.quotePlan(planOf(toolById('fathom'), 'Enterprise'), { ...base, billing: 'annual' }).monthlyCost, 175);
 });
-t('Otter uses regular prices: annual $8.33 / $19.99 are regular, the stacked first-year promo is only a note', () => {
+t('Otter uses regular prices: annual $8.33 / $19.99 are regular, with no annual promo', () => {
   const pro = planOf(toolById('otter'), 'Pro');
   const a = C.quotePlan(pro, { ...base, billing: 'annual' });
-  assert.ok(!a.promo); assert.equal(a.monthlyCost, 41.65); assert.ok(a.notes.some((x) => /\$4\.17/.test(x)) && a.notes.some((x) => /first-time subscribers/.test(x)));
+  assert.ok(!a.promo); assert.equal(a.monthlyCost, 41.65); assert.ok(!a.notes.some((x) => /\$4\.17|Cyber Monday banner \(/.test(x)) && a.notes.some((x) => /Regular annual price/.test(x)));
   const m = C.quotePlan(pro, base);
   assert.ok(!m.promo); assert.equal(m.monthlyCost, 84.95);
   assert.equal(C.quotePlan(planOf(toolById('otter'), 'Business'), { ...base, billing: 'annual' }).monthlyCost, 99.95);
