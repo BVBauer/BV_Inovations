@@ -37,8 +37,8 @@ const jsonLd = [
       <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
       <p class="mt-3 max-w-3xl text-lg text-slate-600">{intro}</p>
       <p class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-        <span class="rounded-full border border-line bg-white px-3 py-1 text-slate-700">{items.length} {items.length === 1 ? 'page' : 'pages'}</span>
-        <span class="rounded-full border border-terra-200 bg-terra-50 px-3 py-1 text-terra-700">Prices last verified <time datetime={CHECKED}>{CHECKED}</time></span>
+        {items.length > 0 && <span class="rounded-full border border-line bg-white px-3 py-1 text-slate-700">{items.length} {items.length === 1 ? 'page' : 'pages'}</span>}
+        <a href="/pricing-changes/" title="See the price change log" class="rounded-full border border-terra-200 bg-terra-50 px-3 py-1 text-terra-700 hover:border-terra-500">Prices last verified <time datetime={CHECKED}>{CHECKED}</time></a>
         <a href="/#picker" class="rounded-full bg-brand-600 px-3 py-1 text-white hover:bg-brand-700">Find your notetaker in 30 seconds →</a>
       </p>
     </div>
