@@ -1,31 +1,22 @@
 ---
 /**
- * Public price change log. Built ONLY from the dated re-check records in src/data/tools.ts
- * (VERIFIED_UPDATES_DEC6, _DEC6_BATCH2, _DEC7, _DEC8) plus the first recorded check in git history (2026-12-05).
- * When the routine adds a new VERIFIED_UPDATES_<DATE> record, add it to `LOG` below. Never add an entry that is not recorded.
+ * Public price change log. Shows readers only before/after figures (vendor, plan, old price, new price, date).
+ * Entries are hand-listed from the dated re-check records in src/data/tools.ts (VERIFIED_UPDATES_DEC6 and _DEC7);
+ * internal audit wording in those records is deliberately NOT rendered. Never add an entry that is not recorded.
+ * When a re-check finds a changed price, add a row to CHANGES. Re-checks that found no price change need no row:
+ * they are covered by the "last pricing check" date (CHECKED).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ToolBadge from '../components/ToolBadge.astro';
-import { TOOLS, CHECKED, VERIFIED_UPDATES_DEC6, VERIFIED_UPDATES_DEC6_BATCH2, VERIFIED_UPDATES_DEC7, VERIFIED_UPDATES_DEC8 } from '../data/tools';
+import { TOOLS, CHECKED } from '../data/tools';
 
-type Entry = { tool: string | null; text: string };
-const NAME: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.id, t.name]));
-const idOf = (k: string) => (k === 'readAi' ? 'readai' : k);
-// Internal bookkeeping keys that are not price/plan changes.
-const SKIP = new Set(['verifyFlagsCleared', 'affiliateNote', 'languagesCheck']);
-const fromRecheck = (rec: Record<string, string>): Entry[] =>
-  Object.entries(rec).map(([k, text]) => ({ tool: k === 'pricesUnchanged' ? null : idOf(k), text }));
-const fromVerified = (rec: Record<string, Record<string, unknown>>): Entry[] =>
-  Object.entries(rec).flatMap(([k, fields]) => Object.entries(fields).filter(([f, v]) => !SKIP.has(f) && typeof v === 'string').map(([, v]) => ({ tool: idOf(k), text: v as string })));
-const LOG = [
-  { date: '2026-12-08', label: 'Pricing-page re-check', entries: fromRecheck(VERIFIED_UPDATES_DEC8) },
-  { date: '2026-12-07', label: 'Pricing-page re-check', entries: fromRecheck(VERIFIED_UPDATES_DEC7) },
-  { date: '2026-12-06', label: 'Owner-verified vendor details (second batch)', entries: fromVerified(VERIFIED_UPDATES_DEC6_BATCH2 as unknown as Record<string, Record<string, unknown>>) },
-  { date: '2026-12-06', label: 'Owner-verified vendor details', entries: fromVerified(VERIFIED_UPDATES_DEC6 as unknown as Record<string, Record<string, unknown>>) },
-  { date: '2026-12-05', label: 'First recorded check', entries: [{ tool: null, text: 'Browser-verified pricing was first recorded for all five tools (Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai).' }] },
+type Change = { date: string; tool: string; plan: string; oldPrice: string; newPrice: string; note: string };
+const CHANGES: Change[] = [
+  { date: '2026-12-07', tool: 'otter', plan: 'Pro (billed annually)', oldPrice: '$4.17/user/mo (first-year promo, shown 2026-12-06)', newPrice: '$8.33/user/mo (regular annual price)', note: 'The first-year promotion was no longer shown on the pricing page.' },
 ];
+const NAME: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.id, t.name]));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Price change log', href: '/pricing-changes/' }];
 const title = 'AI Note-Taker Price Change Log (2026)';
 const description = 'Every recorded pricing re-check for Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai: what changed, what stayed the same, and when we checked.';
@@ -39,23 +30,25 @@ const jsonLd = [
   <main id="main" class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs items={crumbs} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Price change log</h1>
-    <p class="mt-3 text-lg text-slate-600">Each time we re-read a vendor’s pricing page, we record what we saw. This log lists those records as stored with our pricing data, newest first. Latest check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
-    <ol class="mt-8 space-y-8 border-l-2 border-line pl-6">
-      {LOG.map((g) => (
-        <li class="relative">
-          <span aria-hidden="true" class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-2 border-linen bg-terra-500"></span>
-          <h2 class="text-xl font-bold text-slate-900"><time datetime={g.date}>{g.date}</time> <span class="text-base font-semibold text-slate-500">· {g.label}</span></h2>
-          <ul class="mt-3 space-y-3">
-            {g.entries.map((e) => (
-              <li class="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700 shadow-warm">
-                <p class="mb-1 flex items-center gap-2 font-semibold text-slate-900">{e.tool ? <><ToolBadge tool={e.tool} name={NAME[e.tool] ?? e.tool} />{NAME[e.tool] ?? e.tool}</> : 'All tools'}</p>
-                {e.text}
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
-    <p class="mt-10 text-sm text-slate-600">Current figures live in the <a class="font-semibold text-brand-600 underline underline-offset-2" href="/#matrix">comparison matrix</a>; every head-to-head <a class="font-semibold text-brand-600 underline underline-offset-2" href="/comparisons/">comparison</a> uses the same data.</p>
+    <p class="mt-3 text-lg text-slate-600">When a vendor’s published price changes, we update our figures and list the before and after here. Tracking started 2026-12-05. Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+    <div class="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <caption class="sr-only">Recorded price changes for Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai</caption>
+        <thead class="bg-slate-100 text-slate-700"><tr><th scope="col" class="px-3 py-2">Date</th><th scope="col" class="px-3 py-2">Vendor</th><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Old price</th><th scope="col" class="px-3 py-2">New price</th></tr></thead>
+        <tbody class="divide-y divide-slate-200">
+          {CHANGES.map((c) => (
+            <tr>
+              <td class="px-3 py-2"><time datetime={c.date}>{c.date}</time></td>
+              <td class="px-3 py-2"><span class="flex items-center gap-2 font-semibold text-slate-900"><ToolBadge tool={c.tool} name={NAME[c.tool] ?? c.tool} />{NAME[c.tool] ?? c.tool}</span></td>
+              <td class="px-3 py-2">{c.plan}</td>
+              <td class="px-3 py-2 line-through decoration-terra-500">{c.oldPrice}</td>
+              <td class="px-3 py-2 font-semibold text-slate-900">{c.newPrice}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-slate-600">{CHANGES.map((c) => c.note).join(' ')} At every other check on 2026-12-07 and 2026-12-08, plan prices for all five tools matched the previous check.</p>
+    <p class="mt-8 text-sm text-slate-600">Current figures live in the <a class="font-semibold text-brand-600 underline underline-offset-2" href="/#matrix">comparison matrix</a>; every head-to-head <a class="font-semibold text-brand-600 underline underline-offset-2" href="/comparisons/">comparison</a> uses the same data. Vendors can change prices at any time, so confirm on the vendor’s site before buying.</p>
   </main>
 </BaseLayout>
