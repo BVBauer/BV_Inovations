@@ -129,4 +129,40 @@ t('Fathom paid plans have no meeting-length cap, so the length check passes', ()
 });
 t('a month is 4.33 weeks', () => { assert.equal(C.WEEKS_PER_MONTH, 4.33); });
 
+// --- notetaker picker ---
+const pickData = TOOLS.map((x) => ({ id: x.id, name: x.name, freeCaps: x.freeCaps, plans: x.plans }));
+t('picker ranks every tool by monthly cost, free fits first', () => {
+  const r = C.pickNotetakers(pickData, C.PICK_DEFAULTS);
+  assert.equal(r.length, TOOLS.length);
+  const costs = r.map((x) => x.monthlyCost ?? Infinity);
+  assert.deepEqual(costs, [...costs].sort((a, b) => a - b));
+  for (const x of r) if (x.route === 'free') { assert.equal(x.free.status, 'fits'); assert.equal(x.monthlyCost, 0); }
+});
+t('picker paid route = cheapest priced plan that covers the meeting length', () => {
+  const i = { ...C.PICK_DEFAULTS, pref: 'paid', teamSize: 3, meetingMinutes: 150, billing: 'annual' };
+  for (const x of C.pickNotetakers(pickData, i)) {
+    assert.notEqual(x.route, 'free');
+    const tool = toolById(x.id);
+    const ok = tool.plans.filter(C.hasPrice).map((p) => C.quotePlan(p, i)).filter((q) => q && q.length === 'ok' && !q.exceedsMaxSeats);
+    if (!ok.length) { assert.equal(x.route, 'none'); continue; }
+    assert.equal(x.monthlyCost, Math.min(...ok.map((q) => q.monthlyCost)));
+    assert.ok(x.paid.length === 'ok');
+  }
+});
+t('picker: a free plan whose per-meeting cap is too short is never the free route', () => {
+  const i = { ...C.PICK_DEFAULTS, meetingMinutes: 600 };
+  for (const x of C.pickNotetakers(pickData, i)) {
+    const cap = toolById(x.id).freeCaps?.maxMeetingMinutes;
+    if (typeof cap === 'number' && cap < 600) assert.notEqual(x.route, 'free');
+  }
+});
+t('picker cells: free rows cost $0, paid rows show the plan and per-seat price', () => {
+  const i = { ...C.PICK_DEFAULTS, pref: 'paid' };
+  for (const x of C.pickNotetakers(pickData, i)) {
+    const c = C.pickCells(x, i);
+    if (x.route === 'paid') { assert.ok(c.main.startsWith(x.paid.planName)); assert.ok(c.cost.endsWith('/mo')); }
+  }
+  for (const x of C.pickNotetakers(pickData, C.PICK_DEFAULTS)) if (x.route === 'free') assert.equal(C.pickCells(x, C.PICK_DEFAULTS).cost, '$0');
+});
+
 console.log(`\n${n} tests passed`);

@@ -67,8 +67,15 @@ input, select { accent-color: var(--color-brand-600); background-color: var(--co
 input:focus, select:focus { outline: none; border-color: var(--color-brand-600); box-shadow: 0 0 0 3px rgb(46 90 76 / 0.2); }
 summary { @apply rounded; }
 
-.prose-article h2 { @apply mt-10 mb-3 text-2xl font-bold text-slate-900 scroll-mt-24; }
-.prose-article h3 { @apply mt-6 mb-2 text-lg font-semibold text-slate-900; }
-.prose-article p { @apply my-4 leading-7; }
-.prose-article ul { @apply my-4 list-disc pl-6 space-y-1; }
-.prose-article a:not(.btn) { @apply text-brand-600 underline underline-offset-2 hover:text-brand-700; }
+/* `.no-prose` (ArticleCards, callouts) opts a block out of the article typography below. */
+.prose-article h2:not(.no-prose *) { @apply mt-10 mb-3 text-2xl font-bold text-slate-900 scroll-mt-24; }
+.prose-article h3:not(.no-prose *) { @apply mt-6 mb-2 text-lg font-semibold text-slate-900; }
+.prose-article p:not(.no-prose *) { @apply my-4 leading-7; }
+.prose-article ul:not(.no-prose, .no-prose *) { @apply my-4 list-disc pl-6 space-y-1; }
+.prose-article a:not(.btn):not(.no-prose *) { @apply text-brand-600 underline underline-offset-2 hover:text-brand-700; }
+h2[id], h3[id], section[id] { scroll-margin-top: 5.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

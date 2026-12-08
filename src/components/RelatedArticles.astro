@@ -1,6 +1,7 @@
 ---
-/** "Related Comparisons & Reviews" — chosen automatically from LIVE_ARTICLES (shared tools, then same type). */
+/** "Related Comparisons & Reviews" — chosen automatically from LIVE_ARTICLES (shared tools, then same type). Cards via ArticleCards. */
 import { relatedArticles, type ArticleType } from '../data/articles';
+import ArticleCards from './ArticleCards.astro';
 interface Props { slug: string; type: ArticleType; tools: string[] }
 const { slug, type, tools } = Astro.props;
 const related = relatedArticles(slug, type, tools, 4);
@@ -8,14 +9,7 @@ const related = relatedArticles(slug, type, tools, 4);
 {related.length > 0 ? (
   <section aria-labelledby="related-h" class="my-10 border-t border-slate-200 pt-2">
     <h2 id="related-h">Related Comparisons &amp; Reviews</h2>
-    <ul class="mt-4 grid list-none gap-4 !pl-0 sm:grid-cols-2">
-      {related.map((a) => (
-        <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
-          <p class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="!no-underline hover:text-brand-600">{a.title}</a></p>
-          <p class="mt-1 text-sm text-slate-600">{a.description}</p>
-        </li>
-      ))}
-    </ul>
+    <ArticleCards items={related} as="h3" showDate={false} />
   </section>
 ) : (
   <section aria-labelledby="related-h" class="my-10 border-t border-slate-200 pt-2">

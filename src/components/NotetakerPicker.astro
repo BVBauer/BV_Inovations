@@ -1,0 +1,102 @@
+---
+/**
+ * Homepage "Find your notetaker in 30 seconds" picker. Logic: pickNotetakers/pickCells in src/lib/calculators.ts
+ * (free plan if it fits, else cheapest priced plan whose confirmed per-meeting limit covers the meetings).
+ * Rendered at build time with PICK_DEFAULTS (works without JS) and re-ranked in the browser. CTAs via AffiliateLink.
+ */
+import ToolBadge from './ToolBadge.astro';
+import AffiliateLink from './AffiliateLink.astro';
+import WinnerBadge from './WinnerBadge.astro';
+import { TOOLS, checkDatesText } from '../data/tools';
+import { articlesOfType } from '../data/articles';
+import { PICK_DEFAULTS as D, pickNotetakers, pickCells } from '../lib/calculators';
+const data = TOOLS.map((t) => ({ id: t.id, name: t.name, freeCaps: t.freeCaps, plans: t.plans }));
+const pairs = articlesOfType('vs').map((a) => ({ slug: a.slug, tools: a.tools, title: a.title.split(':')[0] }));
+const results = pickNotetakers(data, D);
+const min = Math.min(...results.map((r) => r.monthlyCost ?? Number.POSITIVE_INFINITY));
+const top2 = results.slice(0, 2).map((r) => r.id);
+const cmp = pairs.find((p) => top2.every((id) => p.tools.includes(id)));
+const field = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900';
+const label = 'block text-sm font-semibold text-slate-900';
+---
+<section id="picker" aria-labelledby="picker-h" class="scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 shadow-warm-lg sm:p-7">
+  <div class="flex flex-wrap items-end justify-between gap-2">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-terra-700">Notetaker picker</p>
+      <h2 id="picker-h" class="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">Find your notetaker in 30 seconds</h2>
+    </div>
+    <p class="text-xs text-slate-500">Verified prices and caps (checked {checkDatesText()}). Runs in your browser.</p>
+  </div>
+  <form id="pick-form" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" novalidate>
+    <div><label for="pk-team" class={label}>Team size</label><input id="pk-team" type="number" inputmode="numeric" min="1" step="1" value={D.teamSize} class={field} /></div>
+    <div><label for="pk-mpw" class={label}>Meetings / week</label><input id="pk-mpw" type="number" inputmode="numeric" min="0" step="1" value={D.meetingsPerWeek} class={field} /></div>
+    <div><label for="pk-len" class={label}>Avg. length (min)</label><input id="pk-len" type="number" inputmode="numeric" min="1" step="5" value={D.meetingMinutes} class={field} /></div>
+    <div><label for="pk-bill" class={label}>Billing</label><select id="pk-bill" class={field}><option value="monthly" selected>Monthly</option><option value="annual">Annual</option></select></div>
+    <div><label for="pk-pref" class={label}>Plan type</label><select id="pk-pref" class={field}><option value="free-ok" selected>Free if it fits</option><option value="paid">Paid plans only</option></select></div>
+  </form>
+  <ol id="pick-list" class="mt-6 space-y-3" aria-live="polite" aria-label="Notetakers ranked by monthly cost for your inputs">
+    {results.map((r, i) => {
+      const c = pickCells(r, D);
+      return (
+        <li data-pick={r.id} class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-linen p-4 transition-colors hover:border-brand-600 sm:flex-row sm:items-center">
+          <div class="flex min-w-0 flex-1 items-start gap-3">
+            <span data-rank class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-900 text-sm font-bold text-white">{i + 1}</span>
+            <div class="min-w-0">
+              <p class="flex flex-wrap items-center gap-2 font-semibold text-slate-900">
+                <ToolBadge tool={r.id} name={r.name} size="md" />{r.name}
+                <span data-win class={r.monthlyCost === min ? '' : 'hidden'}><WinnerBadge>Lowest cost for your inputs</WinnerBadge></span>
+              </p>
+              <p data-main class="mt-1 text-sm font-medium text-slate-800">{c.main}</p>
+              <p data-sub class="mt-0.5 text-xs text-slate-500">{c.sub}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-4 sm:justify-end">
+            <span data-cost class="text-xl font-extrabold tabular-nums text-slate-900">{c.cost}</span>
+            <AffiliateLink tool={r.id} variant="secondary" class="shrink-0">Try {r.name}</AffiliateLink>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  <p id="pick-compare" class="mt-4 text-sm text-slate-700">
+    Close call? Read <a id="pick-compare-link" href={cmp ? `/${cmp.slug}/` : '/comparisons/'} class="font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-700">{cmp ? cmp.title : 'the head-to-head comparisons'}</a> before you decide.
+  </p>
+  <p class="mt-2 text-xs text-slate-500">Lowest cost isn’t the same as best fit: languages, CRM sync and compliance differ, so check the matrix below. Free-plan checks use your meetings per week and length; free plans are per user. Paid figures are regular list prices per seat (promotions excluded). Try buttons are affiliate links.</p>
+  <script type="application/json" id="pick-data" set:html={JSON.stringify({ tools: data, pairs })}></script>
+</section>
+
+<script>
+  import { pickNotetakers, pickCells, type PickInput, type PickTool, type Billing, type PickPref } from '../lib/calculators';
+  type Pair = { slug: string; tools: string[]; title: string };
+  const { tools, pairs } = JSON.parse(document.getElementById('pick-data')!.textContent || '{}') as { tools: PickTool[]; pairs: Pair[] };
+  const list = document.getElementById('pick-list')!;
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value;
+  const num = (id: string, fb: number, min: number) => { const v = Number(val(id)); return Number.isFinite(v) && v >= min ? v : fb; };
+  function update() {
+    const i: PickInput = {
+      teamSize: Math.round(num('pk-team', 1, 1)), meetingsPerWeek: num('pk-mpw', 0, 0), meetingMinutes: num('pk-len', 45, 1),
+      billing: val('pk-bill') as Billing, pref: val('pk-pref') as PickPref,
+    };
+    const res = pickNotetakers(tools, i);
+    const min = Math.min(...res.map((r) => r.monthlyCost ?? Number.POSITIVE_INFINITY));
+    res.forEach((r, idx) => {
+      const li = list.querySelector(`[data-pick="${r.id}"]`) as HTMLElement;
+      const c = pickCells(r, i);
+      li.querySelector('[data-rank]')!.textContent = String(idx + 1);
+      li.querySelector('[data-main]')!.textContent = c.main;
+      li.querySelector('[data-sub]')!.textContent = c.sub;
+      li.querySelector('[data-cost]')!.textContent = c.cost;
+      li.querySelector('[data-win]')!.classList.toggle('hidden', !(Number.isFinite(min) && r.monthlyCost === min));
+      list.appendChild(li); // keep DOM order = rank order (screen readers follow the DOM)
+    });
+    const top2 = res.slice(0, 2).map((r) => r.id);
+    const p = pairs.find((x) => top2.every((id) => x.tools.includes(id)));
+    const a = document.getElementById('pick-compare-link') as HTMLAnchorElement;
+    a.href = p ? `/${p.slug}/` : '/comparisons/';
+    a.textContent = p ? p.title : 'the head-to-head comparisons';
+  }
+  const form = document.getElementById('pick-form')!;
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => { e.preventDefault(); update(); });
+</script>

@@ -1,22 +1,52 @@
 ---
+/**
+ * Card grid for article lists (homepage, hubs, Related block, tool pages, 404). Whole card is clickable
+ * (stretched link), shows the featured tools' initial badges and a type pill. `.no-prose` opts out of
+ * .prose-article styles so it can sit inside article bodies. Empty state can show `fallback` cards.
+ */
 import type { ArticleMeta } from '../data/articles';
-interface Props { items: ArticleMeta[]; emptyTitle: string; emptyText: string }
-const { items, emptyTitle, emptyText } = Astro.props;
+import { TOOLS } from '../data/tools';
+import ToolBadge from './ToolBadge.astro';
+interface Props { items: ArticleMeta[]; emptyTitle?: string; emptyText?: string; fallback?: ArticleMeta[]; fallbackHeading?: string; as?: 'h2' | 'h3' | 'p'; showDate?: boolean; cols?: 2 | 3 }
+const { items, emptyTitle = '', emptyText = '', fallback = [], fallbackHeading = 'Meanwhile, read the head-to-head comparisons', as = 'h2', showDate = true, cols = 2 } = Astro.props;
+const Tag = as;
+const LABEL: Record<string, string> = { vs: 'Comparison', alt: 'Alternatives', review: 'Review', guide: 'Guide', tool: 'Free tool' };
+const nameOf = (id: string) => TOOLS.find((t) => t.id === id)?.name ?? id;
+const grid = cols === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2';
 ---
 {items.length > 0 ? (
-  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+  <ul class:list={['no-prose mt-6 grid list-none gap-4 pl-0', grid]}>
     {items.map((a) => (
-      <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
-        <h2 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h2>
-        <p class="mt-1 text-sm text-slate-600">{a.description}</p>
-        <p class="mt-2 text-xs text-slate-500">Published <time datetime={a.date}>{a.date}</time></p>
+      <li class="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-warm transition duration-200 hover:-translate-y-0.5 hover:border-brand-600 hover:shadow-warm-lg focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/30">
+        <div class="flex items-center justify-between gap-3">
+          {a.tools.length > 0 ? (
+            <span class="flex -space-x-1.5">{a.tools.map((id) => <ToolBadge tool={id} name={nameOf(id)} size="md" />)}</span>
+          ) : (
+            <span aria-hidden="true" class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h2M13 12h2M9 16h2M13 16h2"/></svg></span>
+          )}
+          <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">{LABEL[a.type] ?? a.type}</span>
+        </div>
+        <Tag class="mt-3 text-base font-semibold leading-snug text-slate-900"><a href={`/${a.slug}/`} class="after:absolute after:inset-0 after:rounded-xl group-hover:text-brand-700 focus:outline-none">{a.title}</a></Tag>
+        <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{a.description}</p>
+        <p class="mt-4 flex items-center justify-between gap-3 text-xs text-slate-500">
+          {showDate ? <span>Published <time datetime={a.date}>{a.date}</time></span> : <span />}
+          <span aria-hidden="true" class="font-semibold text-brand-600 transition-transform duration-200 group-hover:translate-x-1">{a.type === 'tool' ? 'Open tool →' : 'Read →'}</span>
+        </p>
       </li>
     ))}
   </ul>
 ) : (
-  <div class="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
-    <p class="text-lg font-semibold text-slate-900">{emptyTitle}</p>
-    <p class="mt-2 text-slate-600">{emptyText}</p>
-    <p class="mt-4"><a class="font-semibold text-brand-600 hover:underline" href="/comparisons/">Browse comparisons in the meantime</a></p>
+  <div class="no-prose mt-6">
+    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+      <p class="text-lg font-semibold text-slate-900">{emptyTitle}</p>
+      <p class="mt-2 text-slate-600">{emptyText}</p>
+      {fallback.length === 0 && <p class="mt-4"><a class="font-semibold text-brand-600 hover:underline" href="/comparisons/">Browse comparisons in the meantime</a></p>}
+    </div>
+    {fallback.length > 0 && (
+      <section class="mt-10" aria-label={fallbackHeading}>
+        <h2 class="text-xl font-bold text-slate-900">{fallbackHeading}</h2>
+        <Astro.self items={fallback} as="h3" />
+      </section>
+    )}
   </div>
 )}

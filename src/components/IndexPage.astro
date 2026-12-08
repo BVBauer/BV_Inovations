@@ -4,10 +4,14 @@ import Disclosure from './Disclosure.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import ArticleCards from './ArticleCards.astro';
 import { articlesOfType, type ArticleType } from '../data/articles';
+import { CHECKED } from '../data/tools';
 import { SITE } from '../config/site';
 interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string }
 const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText } = Astro.props;
 const items = articlesOfType(...types);
+// Empty hubs still give readers (and crawlers) somewhere to go: the live comparisons.
+const fallback = items.length ? [] : articlesOfType('vs');
+const crumbs = [{ name: 'Home', href: '/' }, { name: crumb, href: path }];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -15,17 +19,31 @@ const jsonLd = [
     name: h1,
     description,
     url: new URL(path, Astro.site).href,
-    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+    isPartOf: { '@id': `${SITE.url}/#website` },
     ...(items.length ? { mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/${a.slug}/`, Astro.site).href, name: a.title })) } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href })),
   },
 ];
 ---
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Disclosure slot="top" />
-  <main class="mx-auto max-w-5xl px-4 py-8">
-    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: crumb, href: path }]} />
-    <h1 class="mt-4 text-3xl font-extrabold text-slate-900">{h1}</h1>
-    <p class="mt-2 max-w-3xl text-slate-600">{intro}</p>
-    <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} />
+  <div class="bg-gradient-to-b from-wash to-linen">
+    <div class="mx-auto max-w-5xl px-4 pb-6 pt-8">
+      <Breadcrumbs items={crumbs} />
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{h1}</h1>
+      <p class="mt-3 max-w-3xl text-lg text-slate-600">{intro}</p>
+      <p class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="rounded-full border border-line bg-white px-3 py-1 text-slate-700">{items.length} {items.length === 1 ? 'page' : 'pages'}</span>
+        <span class="rounded-full border border-terra-200 bg-terra-50 px-3 py-1 text-terra-700">Prices last verified <time datetime={CHECKED}>{CHECKED}</time></span>
+        <a href="/#picker" class="rounded-full bg-brand-600 px-3 py-1 text-white hover:bg-brand-700">Find your notetaker in 30 seconds →</a>
+      </p>
+    </div>
+  </div>
+  <main id="main" class="mx-auto max-w-5xl px-4 pb-8">
+    <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} fallback={fallback} />
   </main>
 </BaseLayout>

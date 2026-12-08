@@ -18,4 +18,5 @@
 - [Buyer guides](https://www.sightplainreviews.com/guides/)
 - [Meeting Notes ROI Calculator (free)](https://www.sightplainreviews.com/tools/meeting-roi-calculator/)
 - [AI Note-Taker Free Tier Checker (free)](https://www.sightplainreviews.com/tools/free-tier-checker/)
+- [Price change log](https://www.sightplainreviews.com/pricing-changes/)
 - [Affiliate disclosure](https://www.sightplainreviews.com/affiliate-disclosure/)

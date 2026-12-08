@@ -170,3 +170,53 @@ export function vendorCells(r: VendorResult | null): VendorCells {
     promo: q.promo,
   };
 }
+
+// ---------- Notetaker picker (homepage "Find your notetaker in 30 seconds") ----------
+// Ranks every tool by the cheapest way to cover the visitor's usage: the free plan when it fits (and the visitor
+// accepts a free plan), otherwise the cheapest priced plan whose CONFIRMED per-meeting limit covers their meetings
+// and whose member cap fits the team. Uses only tools.ts figures via checkFree/quotePlan (regular prices, no promos).
+export type PickPref = 'free-ok' | 'paid';
+export interface PickInput { teamSize: number; meetingsPerWeek: number; meetingMinutes: number; billing: Billing; pref: PickPref }
+/** Example assumptions (NOT benchmarks) for the first render. */
+export const PICK_DEFAULTS: PickInput = { teamSize: 1, meetingsPerWeek: 6, meetingMinutes: 45, billing: 'monthly', pref: 'free-ok' };
+export interface PickTool { id: string; name: string; freeCaps?: FreeCaps; plans: Plan[] }
+export interface PickResult { id: string; name: string; freePlanName: string | null; free: FreeCheck | null; paid: Quote | null; route: 'free' | 'paid' | 'none'; monthlyCost: number | null }
+
+export function pickNotetakers(tools: PickTool[], i: PickInput): PickResult[] {
+  const out = tools.map((t): PickResult => {
+    const free = t.freeCaps ? checkFree(t.freeCaps, { meetingsPerWeek: i.meetingsPerWeek, meetingMinutes: i.meetingMinutes, aiMeetings: null, uploads: null }) : null;
+    const paid = t.plans.filter(hasPrice).map((p) => quotePlan(p, i))
+      .filter((q): q is Quote => q !== null && q.length === 'ok' && !q.exceedsMaxSeats)
+      .sort((a, b) => a.monthlyCost - b.monthlyCost)[0] ?? null;
+    const route = i.pref === 'free-ok' && free?.status === 'fits' ? 'free' : paid ? 'paid' : 'none';
+    return { id: t.id, name: t.name, freePlanName: t.freeCaps?.planName ?? null, free, paid, route, monthlyCost: route === 'free' ? 0 : paid ? paid.monthlyCost : null };
+  });
+  const cost = (r: PickResult) => r.monthlyCost ?? Number.POSITIVE_INFINITY;
+  return out.sort((a, b) => cost(a) - cost(b) || a.name.localeCompare(b.name));
+}
+
+export interface PickCells { cost: string; main: string; sub: string }
+/** Display text for one picker row (used by the build render and the browser update so they never disagree). */
+export function pickCells(r: PickResult, i: PickInput): PickCells {
+  const s = (n: number) => (n === 1 ? '' : 's');
+  const freeLine = (): string => {
+    if (!r.free) return '';
+    if (r.free.status === 'hits') return `Free plan: ${r.free.hits[0]}`;
+    if (r.free.status === 'unconfirmed') return `Free plan: not confirmed (${r.free.unconfirmed[0]}).`;
+    return r.route === 'free' ? '' : 'Its free plan would also fit your usage.';
+  };
+  const paidExtras = (q: Quote) => [q.annualOnlyForced ? 'Annual billing only.' : '', q.minSeatsApplied ? `Minimum ${q.seats} seats.` : ''].filter(Boolean).join(' ');
+  if (r.route === 'free') {
+    const up = r.paid ? `Cheapest paid upgrade that covers your meetings: ${r.paid.planName}, ${fmtUsd2(r.paid.monthlyCost)} a month.` : '';
+    return { cost: '$0', main: `${r.freePlanName ?? 'Free'} plan fits your usage`, sub: [up, 'Free plans are per user.'].filter(Boolean).join(' ') };
+  }
+  if (r.route === 'paid' && r.paid) {
+    const q = r.paid;
+    return {
+      cost: `${fmtUsd2(q.monthlyCost)}/mo`,
+      main: `${q.planName}: ${q.seats} seat${s(q.seats)} × ${fmtUsd2(q.perSeat)}, billed ${q.billingUsed === 'annual' ? 'annually' : 'monthly'}`,
+      sub: [paidExtras(q), freeLine()].filter(Boolean).join(' '),
+    };
+  }
+  return { cost: '—', main: `No priced plan with a confirmed limit covers ${i.meetingMinutes}-minute meetings for ${i.teamSize} ${i.teamSize === 1 ? 'person' : 'people'}`, sub: freeLine() };
+}

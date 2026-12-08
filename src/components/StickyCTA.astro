@@ -6,7 +6,7 @@ const { tools, variant } = Astro.props;
 const list = tools.map(toolById);
 ---
 {variant === 'sidebar' ? (
-  <aside aria-label="Try these tools" class="hidden lg:block lg:sticky lg:top-20 self-start rounded-xl border border-brand-100 bg-brand-50 p-4">
+  <aside aria-label="Try these tools" class="hidden lg:block rounded-xl border border-brand-100 bg-brand-50 p-4">
     <p class="mb-3 text-sm font-semibold text-brand-900">Ready to try one?</p>
     <div class="flex flex-col gap-2">
       {list.map((t) => (

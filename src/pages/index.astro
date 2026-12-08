@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
-import { TOOLS, CHECKED } from '../data/tools';
+import NotetakerPicker from '../components/NotetakerPicker.astro';
+import ArticleCards from '../components/ArticleCards.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { TOOLS, CHECKED, show } from '../data/tools';
 import { articlesOfType } from '../data/articles';
-import { SITE } from '../config/site';
 
 const svg = (d: string) => `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const trust = [
@@ -13,12 +16,20 @@ const trust = [
   { text: 'Updated Daily', icon: svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/><path d="M12 8v4l3 2"/>') },
 ];
 const title = 'AI Meeting Assistants & Note-Takers Compared (2026)';
+const description = 'Compare Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai side by side: real prices, free-plan limits and meeting caps, checked on each vendor’s page.';
+const vs = articlesOfType('vs');
+const tools = articlesOfType('tool');
+// Per-tool "compared with" links: every live comparison that features the tool.
+const cards = TOOLS.map((t) => ({
+  t,
+  pages: vs.filter((a) => a.tools.includes(t.id)).map((a) => ({ slug: a.slug, other: TOOLS.find((o) => o.id === a.tools.find((id) => id !== t.id))?.name ?? a.title })),
+}));
+const steps = [
+  { n: '1', h: 'Read the vendor’s own pricing page', p: 'Every price, cap and limit is read in a browser on the vendor’s official page, then stored with its source URL and check date.' },
+  { n: '2', h: 'Flag what we can’t confirm', p: 'If a page doesn’t show a figure, it’s marked “verify” instead of guessed. Promotions are labelled as promotions, never used as the price.' },
+  { n: '3', h: 'Re-check and date it', p: 'Prices are re-checked on a schedule, and every page shows when. Rankings are never for sale.' },
+];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, description: SITE.description },
-  {
-    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name,
-    description: SITE.description, publisher: { '@id': `${SITE.url}/#organization` }, inLanguage: 'en',
-  },
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -30,13 +41,31 @@ const jsonLd = [
     })),
   },
 ];
+const btn = 'inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
 ---
-<BaseLayout title={title} description={SITE.description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Disclosure slot="top" />
-  <div class="bg-gradient-to-b from-wash to-linen">
-    <section class="mx-auto max-w-5xl px-4 pb-10 pt-12">
-      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">AI meeting assistants, compared with real pricing</h1>
-      <p class="mt-4 max-w-3xl text-lg text-slate-600">{SITE.tagline} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+  <div class="relative overflow-hidden bg-gradient-to-b from-wash to-linen">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-100/70 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-terra-200/40 blur-3xl"></div>
+    <section class="relative mx-auto max-w-5xl px-4 pb-12 pt-12 sm:pt-16">
+      <p class="inline-flex items-center gap-2 rounded-full border border-terra-200 bg-terra-50 px-3 py-1 text-xs font-semibold text-terra-700">
+        <span aria-hidden="true" class="h-2 w-2 rounded-full bg-terra-500"></span>
+        Prices last verified <time datetime={CHECKED}>{CHECKED}</time>
+      </p>
+      <h1 class="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.08]">
+        Pick the right AI notetaker, <span class="text-brand-600">without the sales pitch.</span>
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+        Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai, compared on what actually decides the bill: per-seat prices, free-plan caps, meeting-length limits, CRM sync and HIPAA. Every figure comes from the vendor’s own pricing page, with the date we checked it.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#picker" class:list={[btn, 'bg-brand-600 text-white shadow-warm hover:bg-brand-700']}>Find my notetaker in 30 seconds</a>
+        <a href="#matrix" class:list={[btn, 'border border-brand-600 bg-white/70 text-brand-700 hover:bg-brand-50']}>See the full comparison</a>
+      </div>
+      <ul class="mt-7 flex list-none flex-wrap gap-2" aria-label="Tools covered">
+        {TOOLS.map((t) => <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 py-1 pl-1 pr-3 text-sm font-medium text-slate-700"><ToolBadge tool={t.id} name={t.name} />{t.name}</li>)}
+      </ul>
       <ul class="mt-8 grid list-none gap-3 sm:grid-cols-3" aria-label="Our editorial promises">
         {trust.map((t) => (
           <li class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-warm">
@@ -47,36 +76,60 @@ const jsonLd = [
       </ul>
     </section>
   </div>
-  <main class="mx-auto max-w-5xl px-4 pb-10 pt-2">
-    <ComparisonMatrix tools={TOOLS} />
 
-    <section class="mt-12" aria-labelledby="latest-h">
-      <h2 id="latest-h" class="text-2xl font-bold text-slate-900">Latest comparisons</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        {articlesOfType('vs', 'alt', 'review', 'guide').map((a) => (
-          <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
-            <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
-            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+  <main id="main" class="mx-auto max-w-5xl px-4 pb-10 pt-2">
+    <NotetakerPicker />
+
+    <section class="mt-14" aria-labelledby="glance-h">
+      <h2 id="glance-h" class="text-2xl font-bold text-slate-900">The five tools at a glance</h2>
+      <p class="mt-1 text-slate-600">Entry prices and who each one suits, from the verified figures in our matrix.</p>
+      <ul class="mt-5 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map(({ t, pages }) => (
+          <li class="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-warm transition duration-200 hover:-translate-y-0.5 hover:border-brand-600 hover:shadow-warm-lg">
+            <p class="flex items-center gap-2 text-lg font-bold text-slate-900"><ToolBadge tool={t.id} name={t.name} size="md" />{t.name}</p>
+            <p class="mt-1 text-sm text-slate-600">{t.tagline}</p>
+            <dl class="mt-3 space-y-2 text-sm">
+              <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Entry paid price (monthly)</dt><dd class="font-semibold text-slate-900">{show(t.entryMonthly)}</dd></div>
+              <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Best for</dt><dd class="text-slate-700">{show(t.bestFor)}</dd></div>
+            </dl>
+            {pages.length > 0 && (
+              <p class="mt-3 text-sm text-slate-600">Compared with:{' '}
+                {pages.map((p, i) => <><a href={`/${p.slug}/`} class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700">{p.other}</a>{i < pages.length - 1 ? ' · ' : ''}</>)}
+              </p>
+            )}
+            <div class="mt-auto pt-4"><AffiliateLink tool={t.id} variant="secondary" class="w-full">Try {t.name}</AffiliateLink></div>
           </li>
         ))}
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="tools-h">
+    <div class="mt-14"><ComparisonMatrix tools={TOOLS} /></div>
+
+    <section class="mt-14" aria-labelledby="latest-h">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="latest-h" class="text-2xl font-bold text-slate-900">Head-to-head comparisons</h2>
+        <a href="/comparisons/" class="text-sm font-semibold text-brand-600 hover:underline">All comparisons →</a>
+      </div>
+      <ArticleCards items={vs} as="h3" cols={3} />
+    </section>
+
+    <section class="mt-14" aria-labelledby="tools-h">
       <h2 id="tools-h" class="text-2xl font-bold text-slate-900">Free AI note-taker tools</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        {articlesOfType('tool').map((a) => (
-          <li class="rounded-xl border border-slate-200 bg-white shadow-warm p-4 hover:border-brand-600">
-            <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
-            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
-          </li>
-        ))}
-      </ul>
+      <ArticleCards items={tools} as="h3" showDate={false} />
     </section>
 
-    <section class="mt-12" aria-labelledby="how-h">
+    <section class="mt-14" aria-labelledby="how-h">
       <h2 id="how-h" class="text-2xl font-bold text-slate-900">How we check pricing</h2>
-      <p class="mt-2 text-slate-700">Every dollar figure comes from the vendor’s official pricing page, with the source URL and check date recorded next to it. Where a page does not show a figure, or we could not confirm it, we flag it as <strong>verify</strong> instead of guessing. Promotional prices are labelled as promotions.</p>
+      <ol class="mt-5 grid list-none gap-4 sm:grid-cols-3">
+        {steps.map((s) => (
+          <li class="rounded-xl border border-slate-200 bg-white p-5 shadow-warm">
+            <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-terra-50 text-sm font-bold text-terra-700 ring-1 ring-terra-200">{s.n}</span>
+            <h3 class="mt-3 font-semibold text-slate-900">{s.h}</h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-slate-600">Some links are affiliate links; they never change rankings or the price you pay. <a href="/affiliate-disclosure/" class="font-semibold text-brand-600 underline underline-offset-2">Read our disclosure</a>.</p>
     </section>
   </main>
 </BaseLayout>
