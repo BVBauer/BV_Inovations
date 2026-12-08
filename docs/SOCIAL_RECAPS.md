@@ -137,3 +137,43 @@ Fathom or Read.ai? We read both pricing pages in a browser on December 7, 2026, 
 Always confirm prices on the vendor's page before buying.
 
 Full comparison, with sources and check dates: https://www.sightplainreviews.com/fathom-vs-readai/
+
+## tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) — 2026-12-08
+
+tl;dv or Read.ai? We read both pricing pages in a browser on December 8, 2026, plus Read.ai's language list the site owner confirmed on December 6. Neither was running a time-limited promotion.
+
+**Paid plans (per seat).** Read.ai is cheaper at each comparable tier. Read.ai Pro is $19.75 monthly or $15 billed annually, versus tl;dv Pro at $29 or $18. One tier up, Read.ai Enterprise is $29.75 or $22.50, versus tl;dv Business at $39 or $29. Read.ai Enterprise+ is $39.75 or $29.75 with 5+ licenses; tl;dv Enterprise is custom-priced.
+
+**Free plans.** tl;dv wins. Its free plan records and transcribes without limit in 100+ languages, with a 3-hour recording limit, AI notes for 10 meetings and retention up to 3 months. Read.ai Free allows 5 meetings a month of up to 1 hour, with no file uploads.
+
+**Limits.** tl;dv caps recordings at 3 hours on every plan. Read.ai allows 4 hours on Pro and Enterprise and 8 hours on Enterprise+.
+
+**Compliance.** Read.ai bundles HIPAA, SAML and SCIM, domain capture and EU/CA hosting into Enterprise+. tl;dv is SOC 2, GDPR and EU AI Act compliant and EU-hosted, with SAML/OIDC SSO and SCIM on Enterprise, but lists no HIPAA.
+
+**Trials.** tl;dv offers a paid-plan trial, but its length wasn't shown on our check. Read.ai lists no trial and no refunds.
+
+**Who should pick which?** Paying users and teams: Read.ai, for lower prices, longer meetings and a published HIPAA tier. Pick tl;dv for the free plan, 100+ languages or EU hosting.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/tldv-vs-readai/
+
+## Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) — 2026-12-08
+
+Fireflies or Read.ai? We read both pricing pages in a browser on December 8, 2026, plus a few details the site owner confirmed on December 6. Neither was running a time-limited promotion.
+
+**Paid plans (per seat).** Fireflies is cheaper at the Pro and Business tiers. Fireflies Pro is $18 monthly or $10 billed annually, versus Read.ai Pro at $19.75 or $15. Fireflies Business is $29 or $19, versus Read.ai Enterprise at $29.75 or $22.50. At the top tier Read.ai is cheaper: Enterprise+ is $29.75 billed annually with 5+ licenses, versus Fireflies Enterprise at $39 (annual only).
+
+**Free plans.** Fireflies wins. Free transcription is unlimited with Auto-Join enabled, with 400 minutes of storage per team, 20 AI credits and a 2-hour recording limit. Read.ai Free allows 5 meetings a month of up to 1 hour.
+
+**Limits.** Fireflies caps recordings at 2 hours on Free and Pro, 3 hours on Business and 4 hours on Enterprise; Pro storage is 8,000 minutes per seat. Read.ai allows 4 hours on Pro and Enterprise, 8 hours on Enterprise+, with unlimited storage on paid plans.
+
+**Compliance.** Fireflies Enterprise lists SSO + SCIM and a HIPAA BAA. Read.ai Enterprise+ bundles HIPAA, SAML and SCIM and EU/CA hosting.
+
+**Trials.** Fireflies offers a 7-day Business trial (credit card required). Read.ai lists no trial and no refunds.
+
+**Who should pick which?** Most buyers: Fireflies, for price, the free plan and 100+ languages. Pick Read.ai for long meetings, unlimited paid storage, or HIPAA and SAML for 5+ people at a lower top-tier price.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fireflies-vs-readai/

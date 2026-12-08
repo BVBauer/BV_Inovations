@@ -1,0 +1,169 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const readai = toolById('readai');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const ffEnt = planOf(fireflies, 'Enterprise');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const ffCaps = fireflies.freeCaps!;
+const rdCaps = readai.freeCaps!;
+const CHECKED_ON = checkDatesText([fireflies, readai]);
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Fireflies on price, free plan and teams; Read.ai for long meetings and a cheaper HIPAA/SAML tier at 5+ licenses).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: `Cheaper at the Pro and Business tiers (Pro ${ffPro.yearly.value} vs Read.ai Pro ${rdPro.yearly.value} billed annually), ${fireflies.languages.value.split(' (')[0]} and a 7-day Business trial.`,
+  },
+  free: {
+    tool: 'fireflies',
+    reason: `Free has unlimited transcription with Auto-Join enabled, ${ffCaps.storageMinutes} minutes of storage per team and a ${hours(ffCaps.maxMeetingMinutes)} recording limit. Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `Business is ${ffBiz.yearly.value} billed annually (1-seat minimum) with unlimited storage, versus Read.ai Enterprise at ${rdEnt.yearly.value}.`,
+  },
+  note: {
+    tool: 'readai',
+    text: `Pick Read.ai instead if you hold meetings longer than ${hours(ffBiz.maxMeetingMinutes)} (${hours(rdPro.maxMeetingMinutes)} on Pro, ${hours(rdEntPlus.maxMeetingMinutes)} on Enterprise+), want unlimited storage on the entry paid plan, or need HIPAA and SAML/SCIM for ${rdEntPlus.minSeats}+ people (Enterprise+ ${rdEntPlus.yearly.value} annually vs Fireflies Enterprise ${ffEnt.yearly.value}).`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Fireflies or Read.ai cheaper?',
+    a: `Fireflies is cheaper at the Pro and Business tiers. Fireflies Pro is ${ffPro.monthly.value} monthly or ${ffPro.yearly.value} billed annually, versus Read.ai Pro at ${rdPro.monthly.value} or ${rdPro.yearly.value}. Fireflies Business is ${ffBiz.monthly.value} or ${ffBiz.yearly.value}, versus Read.ai Enterprise at ${rdEnt.monthly.value} or ${rdEnt.yearly.value}. At the top tier Read.ai is cheaper: Enterprise+ is ${rdEntPlus.yearly.value} billed annually (${rdEntPlus.minSeats}+ licenses), versus Fireflies Enterprise at ${ffEnt.yearly.value} (annual only). Neither showed a time-limited promotion. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `Fireflies. Fireflies Free: ${fireflies.freeTier.value}. Read.ai Free: ${readai.freeTier.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Fireflies: ${fireflies.compliance.value}. Read.ai: ${readai.compliance.value} — Enterprise+ is ${rdEntPlus.monthly.value} monthly or ${rdEntPlus.yearly.value} annually and needs ${rdEntPlus.minSeats}+ licenses.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `Fireflies: ${fireflies.maxMeetingLength.value}. Read.ai: ${readai.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Does either offer a free trial or a refund?',
+    a: `Fireflies: ${fireflies.trial.value}. Read.ai: ${readai.trial.value}; its pricing FAQ says it does not offer refunds.`,
+  },
+  {
+    q: 'How many languages do Fireflies and Read.ai support?',
+    a: `Fireflies: ${fireflies.languages.value}. Read.ai lists ${readai.languages.value}; its plan table says “16+ Languages”.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026)"
+  description="Fireflies.ai and Read.ai compared side by side with plan prices, free-plan limits, recording caps, storage, integrations and HIPAA/SSO — using figures read from each vendor’s pricing page."
+  slug="fireflies-vs-readai"
+  type="comparison"
+  tools={['fireflies', 'readai']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fireflies.ai and Read.ai both join your online meetings, transcribe them and write AI summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-08">{CHECKED_ON}</time>, plus a few details the site owner confirmed on 2026-12-06 (Fireflies’ trial and Auto-Join rule, Read.ai’s language list). Neither vendor showed a time-limited promotion; where a page didn’t show something, we say so.</p>
+
+  <h2>Fireflies vs Read.ai at a glance</h2>
+  <ComparisonMatrix tools={[fireflies, readai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per seat or license per month. Fireflies has a 1-seat minimum on Pro and Business and asks teams over 50 members to contact sales. Read.ai licenses are individual, every license in a workspace must be on the same plan, and Enterprise+ needs {rdEntPlus.minSeats} or more. To estimate your own savings, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fireflies} />
+  <PricingTable tool={readai} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fireflies vs Read.ai paid plans by tier (USD per seat or license per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Fireflies.ai</th><th scope="col" class="px-3 py-2">Read.ai</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {ffPro.monthly.value}</td><td class="px-3 py-2">Pro {rdPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {ffPro.yearly.value}</td><td class="px-3 py-2">Pro {rdPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, monthly</th><td class="px-3 py-2">Business {ffBiz.monthly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, annual</th><td class="px-3 py-2">Business {ffBiz.yearly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">SSO / HIPAA tier</th><td class="px-3 py-2">Enterprise {ffEnt.yearly.value} (annual only)</td><td class="px-3 py-2">Enterprise+ {rdEntPlus.monthly.value} monthly, {rdEntPlus.yearly.value} annually ({rdEntPlus.minSeats}+ licenses)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Fireflies labels annual billing “Save up to 44%”; Read.ai’s annual toggle is labelled “-25%”. Read.ai adds volume discounts from 100+ licenses, and Fireflies lists volume discounts above 50 members.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Fireflies Free: {show(fireflies.freeTier)}. Read.ai Free: {show(readai.freeTier)}. Fireflies’ free plan covers far more meetings, as long as Auto-Join is on; Read.ai stops at {rdCaps.meetingsPerMonth} meetings a month. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Meeting length, storage and AI</h3>
+  <p>Fireflies: {show(fireflies.maxMeetingLength)}; storage: {show(fireflies.storage)}. Read.ai: {show(readai.maxMeetingLength)}; {show(readai.storage).toLowerCase()}. AI — Fireflies: {show(fireflies.transcriptionLimits)}. Read.ai: {show(readai.transcriptionLimits)}.</p>
+  <h3>CRM and integrations</h3>
+  <p>Fireflies: {show(fireflies.integrations)}. Read.ai: {show(readai.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>Fireflies: {show(fireflies.compliance)}. Read.ai: {show(readai.compliance)}. Languages — Fireflies: {show(fireflies.languages)}. Read.ai: {show(readai.languages)}. Trials — Fireflies: {show(fireflies.trial)}. Read.ai: {show(readai.trial)}.</p>
+
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      `Cheaper Pro and Business plans: ${ffPro.yearly.value} and ${ffBiz.yearly.value} billed annually.`,
+      'Free plan with unlimited transcription when Auto-Join is enabled.',
+      `${fireflies.languages.value.split(' (')[0]} listed for transcription.`,
+      'A 7-day Business trial (credit card required), and SSO + SCIM plus a HIPAA BAA on Enterprise.',
+    ]}
+    cons={[
+      `Recording limit of ${hours(ffPro.maxMeetingMinutes)} on Free and Pro, ${hours(ffBiz.maxMeetingMinutes)} on Business, ${hours(ffEnt.maxMeetingMinutes)} on Enterprise.`,
+      `Free storage is ${ffCaps.storageMinutes} minutes per team; Pro storage is capped per seat.`,
+      `Enterprise (${ffEnt.yearly.value}, annual only) costs more than Read.ai Enterprise+.`,
+      'Manual uploads or no Auto-Join cap Free at 3 transcriptions plus sign-up credits.',
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Longer meetings: ${hours(rdPro.maxMeetingMinutes)} on Pro and Enterprise, ${hours(rdEntPlus.maxMeetingMinutes)} on Enterprise+.`,
+      'Unlimited storage and meeting reports on every paid plan, plus file uploads.',
+      `Enterprise+ (${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) bundles HIPAA, SAML and SCIM, domain capture and EU/CA hosting.`,
+      'Premium integrations (Notion, Salesforce, HubSpot, Jira, Confluence, Zapier, webhooks) from Pro.',
+    ]}
+    cons={[
+      `Free is limited to ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes, with no uploads.`,
+      `Pricier Pro (${rdPro.yearly.value} vs ${ffPro.yearly.value} annually) and mid tier.`,
+      'No trial is listed and the pricing FAQ says there are no refunds.',
+      'Fewer languages listed (20+), and the plan table says 16+.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most people, Fireflies is the better pick.</strong> Fireflies Pro is {ffPro.yearly.value} billed annually versus Read.ai Pro at {rdPro.yearly.value}, Business ({ffBiz.yearly.value}) undercuts Read.ai Enterprise ({rdEnt.yearly.value}), the free plan transcribes without a meeting count when Auto-Join is on, and you can trial Business for 7 days.</p>
+  <p><strong>Choose Read.ai for long meetings or a cheaper compliance tier.</strong> Read.ai allows {hours(rdPro.maxMeetingMinutes)} per meeting from Pro (Fireflies Pro stops at {hours(ffPro.maxMeetingMinutes)}), includes unlimited storage on paid plans, and its Enterprise+ tier ({rdEntPlus.yearly.value} annually, {rdEntPlus.minSeats}+ licenses) bundles HIPAA, SAML/SCIM and EU/CA hosting for less than Fireflies Enterprise ({ffEnt.yearly.value}).</p>
+  <p><strong>Caveats.</strong> Fireflies’ 7-day Business trial and the Auto-Join rule for free transcription come from owner-verified details (2026-12-06); the pricing page did not show trial terms on 2026-12-08. Read.ai lists no trial or refunds, and its Free-plan storage and AI usage caps are not stated.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fireflies if…</h3>
+  <p>you want the lowest Pro or Business price, a free plan for regular meetings, many transcription languages, or a trial before you pay.</p>
+  <h3>Pick Read.ai if…</h3>
+  <p>your meetings run past {hours(ffBiz.maxMeetingMinutes)}, you want unlimited storage on the entry paid plan, or {rdEntPlus.minSeats}+ people need HIPAA, SAML/SCIM or EU/CA hosting at a published price.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fireflies">See Fireflies plans</AffiliateLink>
+    <AffiliateLink tool="readai">See Read.ai plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fireflies.ai pricing: <a href={fireflies.pricingUrl} rel="nofollow noopener">{fireflies.pricingUrl}</a> — checked {fireflies.checked}.</li>
+    <li>Read.ai pricing: <a href={readai.pricingUrl} rel="nofollow noopener">{readai.pricingUrl}</a> — checked {readai.checked}.</li>
+    <li>Prices are USD list prices read in a browser on 2026-12-08; some details (Fireflies trial and Auto-Join rule; Read.ai language list) were confirmed by the site owner on 2026-12-06. Vendors can change prices at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

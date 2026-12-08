@@ -67,6 +67,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['fathom', 'readai'],
   },
   {
+    slug: 'tldv-vs-readai',
+    title: 'tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026)',
+    description: 'tl;dv and Read.ai compared with plan prices, free-plan limits, meeting-length caps, CRM features and HIPAA/SSO, using figures read from each vendor’s pricing page.',
+    date: '2026-12-08',
+    type: 'vs',
+    tools: ['tldv', 'readai'],
+  },
+  {
+    slug: 'fireflies-vs-readai',
+    title: 'Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026)',
+    description: 'Fireflies.ai and Read.ai compared with plan prices, free-plan limits, recording caps, storage and HIPAA/SSO, using figures read from each vendor’s pricing page.',
+    date: '2026-12-08',
+    type: 'vs',
+    tools: ['fireflies', 'readai'],
+  },
+  {
     slug: 'tools/meeting-roi-calculator',
     title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
     description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',

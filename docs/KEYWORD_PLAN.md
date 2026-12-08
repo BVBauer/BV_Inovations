@@ -2,7 +2,7 @@
 
 Tools: Fireflies.ai (`fireflies`), Otter.ai (`otter`), tl;dv (`tldv`), Fathom (`fathom`), Read.ai (`readai`).
 Formats: `X vs Y: Pricing, Features & Which Is Better (2026)` · `Best X Alternatives for [use case] (2026)` · `X Review: Honest Pros, Cons & Real Pricing`.
-Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #8/#9 is #10 Best Otter Alternatives for Sales Teams and #11 Best Fireflies Alternatives for Small Teams.
+Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #10/#11 is #12 Best Fathom Alternatives for Agencies and #13 Best tl;dv Alternatives for Customer Success Calls.
 Publishing rule: verify vendor pricing in a browser first; add each live page to `src/data/articles.ts`.
 
 | # | Status | Title |
@@ -14,10 +14,10 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 5 | **LIVE** | Otter vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 6 | **LIVE** | Fathom vs tl;dv: Pricing, Features & Which Is Better (2026) |
 | 7 | **LIVE** | Fathom vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 8 | **NEXT** | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 9 | **NEXT** | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
-| 10 | planned | Best Otter Alternatives for Sales Teams (2026) |
-| 11 | planned | Best Fireflies Alternatives for Small Teams (2026) |
+| 8 | **LIVE** | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 9 | **LIVE** | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
+| 10 | **NEXT** | Best Otter Alternatives for Sales Teams (2026) |
+| 11 | **NEXT** | Best Fireflies Alternatives for Small Teams (2026) |
 | 12 | planned | Best Fathom Alternatives for Agencies (2026) |
 | 13 | planned | Best tl;dv Alternatives for Customer Success Calls (2026) |
 | 14 | planned | Best Read.ai Alternatives for Remote Teams (2026) |

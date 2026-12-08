@@ -1,0 +1,169 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const tldv = toolById('tldv');
+const readai = toolById('readai');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const tlCaps = tldv.freeCaps!;
+const rdCaps = readai.freeCaps!;
+const CHECKED_ON = checkDatesText([tldv, readai]);
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (Read.ai for paid buyers and teams; tl;dv for the free plan, languages and EU hosting).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'readai',
+    reason: `Cheaper paid plans (Pro ${rdPro.yearly.value} vs tl;dv Pro ${tlPro.yearly.value} billed annually), longer meetings (${hours(rdPro.maxMeetingMinutes)} on Pro vs ${hours(tlPro.maxMeetingMinutes)} on every tl;dv plan) and a published HIPAA/SAML tier.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `Free has unlimited recordings and transcription with a ${hourLimit(tlCaps.maxMeetingMinutes)} limit and AI notes for ${tlCaps.aiNotesMeetings} meetings. Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes.`,
+  },
+  teams: {
+    tool: 'readai',
+    reason: `Enterprise is ${rdEnt.yearly.value} billed annually vs tl;dv Business at ${tlBiz.yearly.value}, and Enterprise+ (${rdEntPlus.yearly.value}, ${rdEntPlus.minSeats}+ licenses) publishes HIPAA, SAML and SCIM. tl;dv Enterprise is custom-priced and lists no HIPAA.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv instead if you want the stronger free plan, transcription in ${tldv.languages.value}, EU hosting with SOC 2, GDPR and EU AI Act compliance, or CRM field mapping and playbooks on Business.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is tl;dv or Read.ai cheaper?',
+    a: `Read.ai is cheaper at each comparable tier. Read.ai Pro is ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} billed annually, versus tl;dv Pro at ${tlPro.monthly.value} or ${tlPro.yearly.value} (per seat). One tier up, Read.ai Enterprise is ${rdEnt.monthly.value} or ${rdEnt.yearly.value}, versus tl;dv Business at ${tlBiz.monthly.value} or ${tlBiz.yearly.value}. tl;dv Enterprise is custom-priced; Read.ai Enterprise+ is ${rdEntPlus.monthly.value} or ${rdEntPlus.yearly.value} with ${rdEntPlus.minSeats}+ licenses. Neither showed a time-limited promotion. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `tl;dv. tl;dv Free: ${tldv.freeTier.value}. Read.ai Free: ${readai.freeTier.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Read.ai: ${readai.compliance.value} — Enterprise+ is ${rdEntPlus.monthly.value} monthly or ${rdEntPlus.yearly.value} annually and needs ${rdEntPlus.minSeats}+ licenses. tl;dv: ${tldv.compliance.value}. HIPAA is not listed on tl;dv’s pricing page.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `tl;dv: ${tldv.maxMeetingLength.value}. Read.ai: ${readai.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Does either offer a free trial or a refund?',
+    a: `tl;dv: ${show(tldv.trial)}. Read.ai: ${readai.trial.value}; its pricing FAQ says it does not offer refunds.`,
+  },
+  {
+    q: 'How many languages do tl;dv and Read.ai support?',
+    a: `tl;dv lists ${tldv.languages.value} on every plan. Read.ai lists ${readai.languages.value}; its plan table says “16+ Languages”.`,
+  },
+];
+---
+<ArticleLayout
+  title="tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026)"
+  description="tl;dv and Read.ai compared side by side with plan prices, free-plan limits, meeting-length caps, CRM features and HIPAA/SSO — using figures read from each vendor’s pricing page."
+  slug="tldv-vs-readai"
+  type="comparison"
+  tools={['tldv', 'readai']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>tl;dv and Read.ai both join your online meetings, record and transcribe them, and write AI notes. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-08">{CHECKED_ON}</time>, plus Read.ai’s language list confirmed by the site owner on 2026-12-06. Neither vendor showed a time-limited promotion; where a page didn’t show something, we say so.</p>
+
+  <h2>tl;dv vs Read.ai at a glance</h2>
+  <ComparisonMatrix tools={[tldv, readai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per seat or license per month. tl;dv counts any workspace member on a paid plan as a seat and lists no seat minimum. Read.ai licenses are individual, every license in a workspace must be on the same plan, and Enterprise+ needs {rdEntPlus.minSeats} or more. To estimate your own savings, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={tldv} />
+  <PricingTable tool={readai} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">tl;dv vs Read.ai paid plans by tier (USD per seat or license per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">tl;dv</th><th scope="col" class="px-3 py-2">Read.ai</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {tlPro.monthly.value}</td><td class="px-3 py-2">Pro {rdPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {tlPro.yearly.value}</td><td class="px-3 py-2">Pro {rdPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, monthly</th><td class="px-3 py-2">Business {tlBiz.monthly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / mid tier, annual</th><td class="px-3 py-2">Business {tlBiz.yearly.value}</td><td class="px-3 py-2">Enterprise {rdEnt.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">SSO / compliance tier</th><td class="px-3 py-2">Enterprise: custom pricing</td><td class="px-3 py-2">Enterprise+ {rdEntPlus.monthly.value} monthly, {rdEntPlus.yearly.value} annually ({rdEntPlus.minSeats}+ licenses)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>tl;dv labels annual billing “up to 40% off”; Read.ai’s annual toggle is labelled “-25%”. Read.ai adds volume discounts from 100+ licenses, and tl;dv offers a nonprofit/NGO discount on request.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>tl;dv Free: {show(tldv.freeTier)}. Read.ai Free: {show(readai.freeTier)}. tl;dv’s free plan is far roomier for regular meetings, though its AI notes stop after {tlCaps.aiNotesMeetings} meetings and recordings are kept up to {tlCaps.retentionMonths} months. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Meeting length, storage and AI</h3>
+  <p>tl;dv: {show(tldv.maxMeetingLength)}; {show(tldv.storage).toLowerCase()}. Read.ai: {show(readai.maxMeetingLength)}; {show(readai.storage).toLowerCase()}. AI — tl;dv: {show(tldv.transcriptionLimits)}. Read.ai: {show(readai.transcriptionLimits)}.</p>
+  <h3>CRM and integrations</h3>
+  <p>tl;dv: {show(tldv.integrations)}. Read.ai: {show(readai.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>tl;dv: {show(tldv.compliance)}. Read.ai: {show(readai.compliance)}. Languages — tl;dv: {show(tldv.languages)}. Read.ai: {show(readai.languages)}. Trials — tl;dv: {show(tldv.trial)}. Read.ai: {show(readai.trial)}.</p>
+
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `Free plan with unlimited recordings and transcription, unlimited storage and a ${hourLimit(tlCaps.maxMeetingMinutes)} recording limit.`,
+      `Transcription in ${tldv.languages.value} on every plan.`,
+      'SOC 2, GDPR and EU AI Act compliant and EU-hosted; custom SSO (SAML, OIDC) and SCIM on Enterprise.',
+      'Pro includes 5,000+ integrations via Zapier, an MCP server, API and webhooks; Business adds CRM field mapping and playbooks.',
+    ]}
+    cons={[
+      `Pricier: Pro is ${tlPro.yearly.value} and Business ${tlBiz.yearly.value} billed annually, versus Read.ai Pro ${rdPro.yearly.value} and Enterprise ${rdEnt.yearly.value}.`,
+      `Recordings cap at ${hours(tlPro.maxMeetingMinutes)} on every plan, including Enterprise.`,
+      'HIPAA is not listed, and Enterprise pricing is custom.',
+      'A paid-plan trial exists, but its length was not shown on the pricing page.',
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Cheaper paid plans: Pro is ${rdPro.monthly.value} monthly or ${rdPro.yearly.value} annually.`,
+      `Longer meetings: ${hours(rdPro.maxMeetingMinutes)} on Pro and Enterprise, ${hours(rdEntPlus.maxMeetingMinutes)} on Enterprise+.`,
+      `Published compliance tier: Enterprise+ (${rdEntPlus.yearly.value} annually, ${rdEntPlus.minSeats}+ licenses) with HIPAA, SAML and SCIM, domain capture and EU/CA hosting.`,
+      'Premium integrations (Notion, Salesforce, HubSpot, Jira, Confluence, Zapier, webhooks) from Pro.',
+    ]}
+    cons={[
+      `Free is limited to ${rdCaps.meetingsPerMonth} meetings a month of up to ${rdCaps.maxMeetingMinutes} minutes, with no uploads.`,
+      `HIPAA needs Enterprise+ with ${rdEntPlus.minSeats}+ licenses.`,
+      'No trial is listed and the pricing FAQ says there are no refunds.',
+      'The pricing page gives conflicting language counts (20+ vs 16+).',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For paying users and teams, Read.ai is the better pick.</strong> Read.ai Pro is {rdPro.yearly.value} billed annually versus tl;dv Pro at {tlPro.yearly.value}, Read.ai Enterprise ({rdEnt.yearly.value}) undercuts tl;dv Business ({tlBiz.yearly.value}), meetings run up to {hours(rdPro.maxMeetingMinutes)} on Pro instead of {hours(tlPro.maxMeetingMinutes)}, and HIPAA plus SAML/SCIM come at a published price on Enterprise+ ({rdEntPlus.minSeats}+ licenses).</p>
+  <p><strong>Choose tl;dv if you want to stay free or need many languages.</strong> Its free plan records and transcribes without a meeting count, it lists {tldv.languages.value}, and it is EU-hosted with SOC 2, GDPR and EU AI Act compliance. Expect to pay more once you upgrade.</p>
+  <p><strong>Caveats.</strong> tl;dv’s trial length was not shown on the 2026-12-08 check, so we mark it unconfirmed. Read.ai lists no trial or refunds, and its Free-plan storage and AI usage caps are not stated. Read.ai’s language list comes from an owner check (2026-12-06).</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick tl;dv if…</h3>
+  <p>you want a free plan for regular meetings, you transcribe in many languages, or you need EU hosting and SOC 2 paperwork.</p>
+  <h3>Pick Read.ai if…</h3>
+  <p>you’re paying anyway and want the lower price, you hold meetings longer than {hours(tlPro.maxMeetingMinutes)}, or {rdEntPlus.minSeats}+ people need HIPAA, SAML/SCIM or EU/CA hosting at a published price.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="readai">See Read.ai plans</AffiliateLink>
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    <li>Read.ai pricing: <a href={readai.pricingUrl} rel="nofollow noopener">{readai.pricingUrl}</a> — checked {readai.checked}.</li>
+    <li>Prices are USD list prices read in a browser on 2026-12-08; Read.ai’s language list was confirmed by the site owner on 2026-12-06. Vendors can change prices at any time. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>
