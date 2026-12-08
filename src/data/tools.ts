@@ -165,7 +165,7 @@ export const VERIFIED_UPDATES_DEC6 = {
 export const VERIFIED_UPDATES_DEC6_BATCH2 = {
   tldv: {
     freeTrial: '14-day free trial of Pro/Business features (no credit card required; auto-downgrades to Free Forever)',
-    affiliateNote: "Remove 'No affiliate program was seen' note; application pending",
+    affiliateNote: "Remove 'No affiliate program was seen' note; tl;dv Affiliate Program at https://tldv.io/partner-programs/, not yet applied",
     verifyFlagsCleared: ['trialLength'],
   },
   fathom: {

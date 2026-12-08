@@ -18,7 +18,7 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     url: 'https://fireflies.ai/', // REPLACE with your tracked Fireflies partner link
     placeholder: true,
     program: 'Fireflies.ai Partnership program',
-    applyUrl: 'https://fireflies.ai/partnership',
+    applyUrl: 'https://fireflies.ai/affiliate',
   },
   otter: {
     url: 'https://otter.ai/', // REPLACE with your tracked Otter partner link
@@ -27,11 +27,11 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     applyUrl: 'https://otter.ai/partner-program',
   },
   tldv: {
-    url: 'https://tldv.io/', // REPLACE once a tl;dv affiliate/referral program is found and joined
+    url: 'https://tldv.io/', // REPLACE once a tracked tl;dv affiliate link is available
     placeholder: true,
-    // Application pending; leave the homepage URL and placeholder: true until a tracked link is available.
-    program: 'unknown',
-    applyUrl: null,
+    // Not yet applied (checked 2026-12-08); leave the homepage URL and placeholder: true until a tracked link is available.
+    program: 'tl;dv Affiliate Program',
+    applyUrl: 'https://tldv.io/partner-programs/',
   },
   fathom: {
     url: 'https://www.fathom.ai/', // REPLACE with your tracked Fathom partner link

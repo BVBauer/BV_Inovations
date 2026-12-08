@@ -10,7 +10,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing AI meeting assistants and note-t
 
 ## Where things live
 - `src/config/site.ts` — brand name (change `SITE.name` once), canonical URL (placeholder), FTC disclosure sentence.
-- `src/config/affiliate.ts` — ALL affiliate links (plain vendor homepages, `placeholder: true`) plus each program's apply URL. tl;dv and Read.ai program = `unknown` (TODO: find one).
+- `src/config/affiliate.ts` — ALL affiliate links (plain vendor homepages, `placeholder: true`) plus each program's apply URL. tl;dv = `tl;dv Affiliate Program` (apply at https://tldv.io/partner-programs/, not yet applied); Read.ai program = `unknown` (TODO: find one).
 - `src/data/tools.ts` — every figure as a `Fig` (`value`, `status`, `source`, `checked`). `value: null` + `'verify'` = not confirmed.
 - `src/data/articles.ts` — registry of LIVE pages; feeds the homepage, hubs and the automatic Related Comparisons & Reviews block.
 - `src/layouts/ArticleLayout.astro` — article template (top disclosure, breadcrumbs, sticky CTA, JSON-LD Article/BreadcrumbList/ItemList/FAQPage/Review).
