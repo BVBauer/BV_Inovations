@@ -177,3 +177,43 @@ Fireflies or Read.ai? We read both pricing pages in a browser on December 8, 202
 Always confirm prices on the vendor's page before buying.
 
 Full comparison, with sources and check dates: https://www.sightplainreviews.com/fireflies-vs-readai/
+
+## Best Otter Alternatives for Sales Teams (2026) — 2026-12-09
+
+Leaving Otter because your sales team outgrew it? We read all five pricing pages in a browser on December 9, 2026, and looked only at what matters to sales: CRM sync, seat rules and cost per rep.
+
+**The Otter limit.** Otter syncs notes to Salesforce or HubSpot for 1 user on Pro and 5 users on Business, and Business holds up to 25 members. Beyond 5 synced reps you're into custom-priced Enterprise.
+
+**Fathom (our pick).** Business is $25 per user billed annually or $34 monthly (2-user minimum) and includes unlimited CRM-connected users, CRM field sync and Deal View. Fathom Free includes CRM sync for up to 3 users per domain, and teams switching from Gong can get Business free through their existing contract.
+
+**Read.ai (budget).** Pro is $15 billed annually or $19.75 monthly and names Salesforce and HubSpot among its premium integrations. Its pricing page doesn't state a per-user sync limit, and it lists no trial and no refunds.
+
+**Fireflies.ai and tl;dv.** Fireflies Pro is the cheapest seat at $10 annually, with CRM integrations from Pro per its FAQ, but the page doesn't name which CRMs. tl;dv Business ($29 annually) adds CRM field mapping and playbooks.
+
+**A 10-rep team, billed annually:** Fireflies Pro $100 a month, Read.ai Pro $150, Otter Business $199.90 (CRM sync for 5 of the 10), Fathom Business $250, tl;dv Business $290.
+
+**Coaching?** We didn't find scorecards or a coaching tier on any pricing page, so ask for a demo.
+
+Always confirm prices on the vendor's page before buying.
+
+Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-otter-alternatives-for-sales-teams/
+
+## Best Fireflies Alternatives for Small Teams (2026) — 2026-12-09
+
+Fireflies is cheap, but small teams keep hitting its caps. We read all five pricing pages in a browser on December 9, 2026, and compared cost per seat, seat minimums, free plans and storage.
+
+**The Fireflies caps.** The free plan stores 400 minutes for the whole team in total (about 8 45-minute meetings). Pro is $10 per seat billed annually or $18 monthly, with 8,000 minutes of storage per seat and a 2-hour recording limit. Unlimited storage starts at Business ($19 annually).
+
+**Fathom (our pick).** Unlimited recordings, transcription and storage on every plan, including Free, with no meeting-length cap. Team is $15 per user billed annually or $19 monthly, with a 2-user minimum and a HIPAA BAA. For 3 people billed annually that's $45 a month, versus $57 for Fireflies Business.
+
+**tl;dv.** Free and paid members can share a workspace, so you pay only for teammates who need paid features. Free records and transcribes without limit but keeps data up to 3 months; Pro is $18 annually.
+
+**Otter.ai.** The cheapest paid seat: Pro is $8.33 per user billed annually, but Pro workspaces hold up to 5 members and conversations stop at 90 minutes.
+
+**Read.ai.** Pro is $15 annually with 4-hour meetings and unlimited paid storage, but the free plan allows only 5 meetings a month and all licenses must be on the same plan.
+
+**Who should pick which?** Most small teams: Fathom. Tightest budget and 5 people or fewer: Otter. Only some people need paid features: tl;dv.
+
+Always confirm prices on the vendor's page before buying.
+
+Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-fireflies-alternatives-for-small-teams/

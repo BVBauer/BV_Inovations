@@ -4,7 +4,7 @@
  * RULES
  *  - Never invent a figure. Every figure is a `Fig` carrying a status, a source URL and a check date.
  *  - status 'verified' = read on the vendor's official page in a browser on `checked`. Check dates are per tool
- *    (CHECKED_BY_TOOL): all five tools were re-checked on their official pricing pages on 2026-12-08 (see VERIFIED_UPDATES_DEC8; previous check VERIFIED_UPDATES_DEC7).
+ *    (CHECKED_BY_TOOL): all five tools were re-checked on their official pricing pages on 2026-12-09 (see VERIFIED_UPDATES_DEC9; previous checks VERIFIED_UPDATES_DEC8 and _DEC7).
  *    Owner-verified details from 2026-12-06 that the pricing pages do not show (trial lengths, Fathom languages and Ask Fathom limit,
  *    Read.ai language list) keep 'verified' with a note saying so; anything contradicted or unclear on 2026-12-07 is 'verify'.
  *  - status 'verify'   = NOT confirmed. `value` is null (rendered "Not confirmed") or worded cautiously.
@@ -15,14 +15,14 @@
  *    (Read.ai Free storage and AI usage caps; Fireflies credit-use-per-summary) stay as free-plan checker notes.
  */
 /** Most recent pricing check across all tools (used for "last pricing check" lines). Per-tool dates: CHECKED_BY_TOOL. */
-export const CHECKED = '2026-12-08';
+export const CHECKED = '2026-12-09';
 /** Per-tool browser check dates. */
 export const CHECKED_BY_TOOL: Record<string, string> = {
-  fireflies: '2026-12-08',
-  otter: '2026-12-08',
-  fathom: '2026-12-08',
-  tldv: '2026-12-08',
-  readai: '2026-12-08',
+  fireflies: '2026-12-09',
+  otter: '2026-12-09',
+  fathom: '2026-12-09',
+  tldv: '2026-12-09',
+  readai: '2026-12-09',
 };
 export type Status = 'verified' | 'verify';
 
@@ -198,7 +198,17 @@ export const VERIFIED_UPDATES_DEC8 = {
   readai: 'No changes. FAQ confirms no refunds. Banner is a product announcement (Claude Connector / ChatGPT App / MCP Server), not a promo.',
 } as const;
 
-const OTTER_PROMO_NOTE = 'Regular annual price (annual tab: “save 51%”), checked 2026-12-08. No Cyber Monday or first-time annual promotion was shown on 2026-12-07 or 2026-12-08.';
+/** Pricing-page re-check on 2026-12-09 (real browser, read-only). Changes merged into TOOLS below. */
+export const VERIFIED_UPDATES_DEC9 = {
+  pricesUnchanged: 'All plan prices for Fireflies, Otter, tl;dv, Fathom and Read.ai matched the 2026-12-08 figures. No price was changed.',
+  otter: 'Annual tab: Pro $8.33 “save 51%”, Business $19.99 “save 33%”; no Cyber Monday or first-time annual promo. Comparison table on the monthly tab: Pro $16.99, Business $24. The plan-card text did not refresh when switching to Monthly, so the $30 struck-through list price and the “20% off for 3 months” tag recorded on 2026-12-08 could be neither re-confirmed nor ruled out; the $30 regular monthly price keeps its 2026-12-08 check date. The footnote “+ Offer valid for first-time subscribers only” is still shown without a specific price. New detail: concurrent meetings 1 (Basic), 2 (Pro), 3 (Business and Enterprise); Enterprise lists custom integrations (CRM, dialers), API and webhooks.',
+  tldv: 'No price changes. CRM integrations and field mapping still listed under Business (Enterprise adds organization scope). Trial length still not shown; HIPAA not shown. The page carried a hidden meta tag addressed to AI agents; it was not followed and nothing from it is used.',
+  fireflies: 'No changes. Free lists 20 AI credits and a 2-hour recording limit; trial terms not shown; no price promo (top banner is a product announcement).',
+  fathom: 'No changes. Team and Business still require 2 users; trial length and languages still not on the pricing page (owner-verified 2026-12-06).',
+  readai: 'No changes. Enterprise+ still requires 5+ licenses; volume discounts 100+ 10%, 500+ 15%, 1,000+ 20%.',
+} as const;
+
+const OTTER_PROMO_NOTE = 'Regular annual price (annual tab: “save 51%”), checked 2026-12-09. No Cyber Monday or first-time annual promotion was shown on 2026-12-07, 2026-12-08 or 2026-12-09.';
 const FF_FREE_NOTE = 'Unlimited transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app). Manual uploads, or no Auto-Join, are capped at 3 free transcriptions plus sign-up credits.';
 const FA_FREE_AI = 'Free caps custom meeting summary templates (15+ templates) at the first 5 calls a month, then reverts to the basic General template, and limits monthly Ask Fathom AI queries to 10; both are unlimited on paid plans.';
 
@@ -210,7 +220,7 @@ export const TOOLS: Tool[] = [
     pricingUrl: FF,
     tagline: 'AI meeting assistant that records, transcribes and summarizes online meetings. Priced per seat.',
     schemaPrice: 18,
-    freeTier: v(FF, '$0: unlimited transcription with Auto-Join enabled (3 free transcriptions plus sign-up credits for manual uploads), 400 minutes of storage per team, 20 AI credits, limited AI summaries, 2-hour recording limit', FF_FREE_NOTE + ' The Free plan listed 20 AI credits on 2026-12-06 and again on 2026-12-08 (not shown on 2026-12-07).'),
+    freeTier: v(FF, '$0: unlimited transcription with Auto-Join enabled (3 free transcriptions plus sign-up credits for manual uploads), 400 minutes of storage per team, 20 AI credits, limited AI summaries, 2-hour recording limit', FF_FREE_NOTE + ' The Free plan listed 20 AI credits on 2026-12-06, 2026-12-08 and 2026-12-09 (not shown on 2026-12-07).'),
     entryMonthly: v(FF, '$18 per seat (Pro)'),
     entryYearly: v(FF, '$10 per seat (Pro, billed annually)'),
     perSeat: v(FF, 'Priced per seat; 1-seat minimum on Pro and Business; teams over 50 members contact sales'),
@@ -220,7 +230,7 @@ export const TOOLS: Tool[] = [
     languages: v(FF, '100+ languages (English primary; Spanish, French, Portuguese, Italian and 100+ others in beta)'),
     integrations: v(FF, 'Unlimited integrations on Pro; CRM integrations on premium tiers starting with Pro (per the pricing FAQ)'),
     compliance: v(FF, 'SOC 2 Type II and GDPR on all plans. Enterprise: SSO + SCIM, HIPAA with BAA, private storage and custom retention ($39 per seat, annual only)'),
-    trial: v(FF, '7-day free trial of Business (credit card required)', 'Owner-verified 2026-12-06; the pricing page did not show trial terms on 2026-12-07 or 2026-12-08.'),
+    trial: v(FF, '7-day free trial of Business (credit card required)', 'Owner-verified 2026-12-06; the pricing page did not show trial terms on 2026-12-07, 2026-12-08 or 2026-12-09.'),
     bestFor: v(FF, 'Small teams that want 100+ languages, a low annual Pro price, and SSO/SCIM plus a HIPAA BAA at a published Enterprise price', 'Editorial summary of the verified figures above.'),
     plans: [
       { name: 'Free', monthly: v(FF, '$0'), yearly: v(FF, '$0'), includes: ['Unlimited transcription with Auto-Join enabled (3 free transcriptions plus sign-up credits for manual uploads)', '400 minutes of storage per team', '20 AI credits', 'Limited AI summaries', '2-hour recording limit'] },
@@ -250,7 +260,7 @@ export const TOOLS: Tool[] = [
     maxMeetingLength: v(OT, '30 minutes per conversation (Basic); 90 minutes (Pro); 4 hours (Business and Enterprise)', 'The 2026-12-08 pricing-page table lists 4 hours for Enterprise; the 2026-12-06 owner check had recorded Enterprise as custom / unlimited.'),
     storage: v(OT, 'Basic keeps the 25 most recent conversations; unlimited storage on Pro and Business; custom / unlimited on Enterprise'),
     languages: v(OT, '17 languages'),
-    integrations: v(OT, 'Salesforce, HubSpot and Zapier from Pro. Salesforce/HubSpot sync: 1 user on Pro, 5 users on Business'),
+    integrations: v(OT, 'Salesforce, HubSpot and Zapier from Pro. Salesforce/HubSpot sync: 1 user on Pro, 5 users on Business. Enterprise: custom integrations (CRM, dialers), API and webhooks'),
     compliance: v(OT, 'Enterprise (custom pricing): SSO/SCIM and domain capture with a 100-user minimum license; HIPAA as an add-on'),
     trial: v(OT, 'No timed free trial (the free-forever Basic plan is the way to try it)'),
     bestFor: v(OT, 'Teams that need long meetings (4 hours on Business) and CRM sync for up to 5 users, or students and teachers (a $6.67/month plan billed annually)', 'Editorial summary of the verified figures above.'),
@@ -259,16 +269,17 @@ export const TOOLS: Tool[] = [
       { name: 'Pro', monthly: v(OT, '$16.99 per user'), yearly: v(OT, '$8.33 per user ($99.96 a year)', OTTER_PROMO_NOTE), includes: ['1,200 minutes per user a month', '90 minutes per conversation', '10 imports a month', 'Unlimited storage', '50 AI Chat queries a month', 'Salesforce/HubSpot/Zapier (Salesforce/HubSpot sync: 1 user)', 'Up to 5 workspace members'] },
       {
         name: 'Business',
-        monthly: v(OT, '$30 per user', 'Regular monthly (list) price, shown struck through. Promotion: “20% off for 3 months” on monthly billing ($24 per user per month); no end date shown. A footnote says “Offer valid for first-time subscribers only” but the page does not tie it to a specific price (2026-12-08).'),
-        yearly: v(OT, '$19.99 per user', 'Regular annual price (annual tab: “save 33%”), checked 2026-12-08. No annual promotion was shown.'),
+        monthly: { ...v(OT, '$30 per user', 'Regular monthly (list) price, last confirmed 2026-12-08, when it was shown struck through next to a “20% off for 3 months” promotion ($24 per user per month, no end date). On 2026-12-09 the comparison table showed $24 per user on monthly billing; whether the $30 list price and the 3-month tag are still shown could not be re-confirmed. A footnote says “Offer valid for first-time subscribers only” without tying it to a specific price.'), checked: '2026-12-08' },
+        yearly: v(OT, '$19.99 per user', 'Regular annual price (annual tab: “save 33%”), checked 2026-12-09. No annual promotion was shown.'),
         includes: ['Unlimited meetings', '6,000 minutes of imported files per user a month', '4 hours per conversation', '200 AI Chat queries a month', 'CRM sync for 5 users', 'Up to 25 workspace members'],
       },
       { name: 'Enterprise', monthly: v(OT, 'Custom pricing'), yearly: v(OT, 'Custom pricing'), minSeats: 100, includes: ['4 hours per conversation (pricing-page table, 2026-12-08)', 'Unlimited workspace members', 'SSO/SCIM and domain capture (100-user minimum license)', 'HIPAA as an add-on'] },
       { name: 'Student', monthly: v(OT, '$13.59'), yearly: v(OT, '$6.67 per month, billed $79.99 a year'), includes: ['Pro for students and teachers'] },
     ],
     pricingNotes: [
-      'Annual prices are regular prices: $8.33 per user per month for Pro ($99.96 a year, “save 51%”) and $19.99 for Business (“save 33%”). No Cyber Monday or first-time annual promotion was shown on 2026-12-07 or 2026-12-08.',
-      'Promotion: Business billed monthly is $30 per user list; the page shows “20% off for 3 months” ($24 per user per month), no end date. A footnote says “Offer valid for first-time subscribers only” without tying it to a specific price.',
+      'Annual prices are regular prices: $8.33 per user per month for Pro ($99.96 a year, “save 51%”) and $19.99 for Business (“save 33%”). No Cyber Monday or first-time annual promotion was shown on 2026-12-07, 2026-12-08 or 2026-12-09.',
+      'Promotion: Business billed monthly is $30 per user list (last confirmed 2026-12-08); the page showed “20% off for 3 months” ($24 per user per month), no end date. On 2026-12-09 the plan table showed $24 on monthly billing. A footnote says “Offer valid for first-time subscribers only” without tying it to a specific price, so budget on $30.',
+      'Concurrent meetings: 1 on Basic, 2 on Pro, 3 on Business and Enterprise (pricing-page table, 2026-12-09).',
       'Student/teacher Pro: $6.67 a month billed $79.99 a year, or $13.59 monthly. No timed free trial: Otter uses its free-forever Basic plan instead.',
     ],
   },
@@ -287,9 +298,9 @@ export const TOOLS: Tool[] = [
     maxMeetingLength: v(TL, '3-hour recording limit on every plan (Free, Pro, Business, Enterprise)'),
     storage: v(TL, 'Unlimited recording storage on every plan; data retention up to 3 months on Free, custom on paid plans'),
     languages: v(TL, '100+ languages'),
-    integrations: v(TL, 'Free: email and calendar integrations. Pro: personal integrations, 5,000+ integrations via Zapier, MCP server, API and webhooks. Business: CRM field mapping and CRM integrations, team-wide integrations and automations. Enterprise: organization-wide integrations', 'The pricing page does not name Salesforce or HubSpot. On 2026-12-08 CRM field mapping was listed under Business; the 2026-12-07 read had placed it at Pro.'),
-    compliance: v(TL, 'Enterprise: custom SSO (SAML, OIDC) and SCIM. GDPR, SOC 2 and EU AI Act compliant, EU-hosted', 'HIPAA is not listed on the pricing page (2026-12-08).'),
-    trial: u(TL, 'A trial of paid plans is offered (tl;dv FAQ); length not confirmed', 'On 2026-12-06 the site owner saw a 14-day Pro/Business trial with no credit card. On 2026-12-07 the pricing page gave no duration and a page link referenced a 7-day trial; on 2026-12-08 the duration was still not shown, so the length is unconfirmed.'),
+    integrations: v(TL, 'Free: email and calendar integrations. Pro: personal integrations, 5,000+ integrations via Zapier, MCP server, API and webhooks. Business: CRM field mapping and CRM integrations, team-wide integrations and automations. Enterprise: organization-wide integrations', 'The pricing page does not name Salesforce or HubSpot. On 2026-12-08 and 2026-12-09 CRM field mapping was listed under Business; the 2026-12-07 read had placed it at Pro.'),
+    compliance: v(TL, 'Enterprise: custom SSO (SAML, OIDC) and SCIM. GDPR, SOC 2 and EU AI Act compliant, EU-hosted', 'HIPAA is not listed on the pricing page (2026-12-09).'),
+    trial: u(TL, 'A trial of paid plans is offered (tl;dv FAQ); length not confirmed', 'On 2026-12-06 the site owner saw a 14-day Pro/Business trial with no credit card. On 2026-12-07 the pricing page gave no duration and a page link referenced a 7-day trial; on 2026-12-08 and 2026-12-09 the duration was still not shown, so the length is unconfirmed.'),
     bestFor: v(TL, 'Teams that want a generous free plan (unlimited recordings and transcription) and 100+ languages, or CRM field mapping and playbooks on Business', 'Editorial summary of the verified figures above.'),
     plans: [
       { name: 'Free', monthly: v(TL, '$0'), yearly: v(TL, '$0'), includes: ['Unlimited recordings and transcription in 100+ languages', 'Retention up to 3 months', 'AI notes for 10 meetings', '5 uploads', '3-hour limit', '40 web recordings a week'] },
@@ -298,7 +309,7 @@ export const TOOLS: Tool[] = [
       { name: 'Enterprise', monthly: v(TL, 'Custom pricing'), yearly: v(TL, 'Custom pricing'), includes: ['Custom SSO and SCIM', '500 web recordings a week'] },
     ],
     pricingNotes: [
-      'A trial of paid plans is offered, but its length was not shown on 2026-12-07 or 2026-12-08 (the owner saw 14 days with no credit card on 2026-12-06; a page link references 7 days). A seat is any workspace member on a paid plan; no seat minimum is listed. Weekly web-recording capacity is capped per plan (40 Free, 80 Pro, 120 Business, 500 Enterprise), and simultaneous meetings are capped at 2 on Free and 3 on Pro.',
+      'A trial of paid plans is offered, but its length was not shown on 2026-12-07, 2026-12-08 or 2026-12-09 (the owner saw 14 days with no credit card on 2026-12-06; a page link references 7 days). A seat is any workspace member on a paid plan; no seat minimum is listed. Weekly web-recording capacity is capped per plan (40 Free, 80 Pro, 120 Business, 500 Enterprise), and simultaneous meetings are capped at 2 on Free and 3 on Pro.',
       'Annual billing is labelled “up to 40% off”. A nonprofit/NGO discount is available on request.',
     ],
   },
@@ -319,7 +330,7 @@ export const TOOLS: Tool[] = [
     languages: v(FA, '38 transcript languages (English included; Fathom help center). Transcripts and summaries run natively in 7 languages, with Ask Fathom translating into 29 more', 'Checked against Fathom’s own help center and fathom.ai/features on 2026-12-06. The help-center table lists 38 languages including English, not 38 plus English.'),
     integrations: v(FA, 'Free, Premium and Team: CRM sync for up to 3 users per domain. Business and Enterprise: unlimited CRM-connected users, CRM field sync and Deal View. MCP: Free up to 5 users per work domain, Team unlimited'),
     compliance: v(FA, 'Team and Business: HIPAA with a standard BAA. Enterprise: SSO & Okta SCIM, eligible for a custom BAA'),
-    trial: v(FA, '30-day free trial of Premium features on sign-up (auto-downgrades to Free Forever); 90-day money-back guarantee on paid plans', 'The 90-day guarantee is on the pricing page (2026-12-08); the 30-day trial is owner-verified (2026-12-06) and the pricing page does not state a trial length.'),
+    trial: v(FA, '30-day free trial of Premium features on sign-up (auto-downgrades to Free Forever); 90-day money-back guarantee on paid plans', 'The 90-day guarantee is on the pricing page (2026-12-09); the 30-day trial is owner-verified (2026-12-06) and the pricing page does not state a trial length.'),
     bestFor: v(FA, 'Individuals and small teams that want unlimited free recordings and storage, and a HIPAA BAA from the Team plan', 'Editorial summary of the verified figures above.'),
     plans: [
       { name: 'Free', monthly: v(FA, '$0'), yearly: v(FA, '$0'), includes: ['Unlimited recordings, transcription and meeting length', 'Custom summary templates for the first 5 calls a month, then the basic General template', 'CRM sync for up to 3 users per domain', 'MCP for work domains (up to 5 users per domain)'] },

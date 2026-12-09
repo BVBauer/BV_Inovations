@@ -1,0 +1,264 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { toolById, planOf, show, checkDatesText, type Tool, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const fathom = toolById('fathom');
+const tldv = toolById('tldv');
+const otter = toolById('otter');
+const readai = toolById('readai');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const tlPro = planOf(tldv, 'Pro');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const rdPro = planOf(readai, 'Pro');
+const ALL = [fathom, tldv, otter, readai, fireflies];
+const CHECKED_ON = checkDatesText(ALL);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const hours = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const ffCaps = fireflies.freeCaps!;
+const otCaps = otter.freeCaps!;
+const tlCaps = tldv.freeCaps!;
+const rdCaps = readai.freeCaps!;
+const MEETING = 45; // minutes, for the storage illustration
+const ffFreeMeetings = Math.floor((ffCaps.storageMinutes ?? 0) / MEETING);
+const ffProStorageMin = 8000; // mirrors the verified Pro string "8,000 minutes of storage per seat"
+const ffProMeetings = Math.floor(ffProStorageMin / MEETING);
+if (!ffPro.includes.some((i) => i.startsWith('8,000 minutes of storage per seat'))) throw new Error('Fireflies Pro storage changed in tools.ts; update ffProStorageMin.');
+
+// Small-team cost table: the cheapest team-usable paid plan on each tool, regular prices, via the tested calculator math.
+const TEAM_SIZES = [3, 6] as const;
+const plans: { tool: Tool; plan: Plan; note: string }[] = [
+  { tool: otter, plan: otPro, note: `Up to ${otPro.maxSeats} members; ${hours(otPro.maxMeetingMinutes)} per conversation; 1,200 minutes per user a month.` },
+  { tool: fireflies, plan: ffPro, note: `Recording limit of ${hours(ffPro.maxMeetingMinutes)}; 8,000 minutes of storage per seat.` },
+  { tool: fathom, plan: faTeam, note: `Minimum ${faTeam.minSeats} users; unlimited storage; no meeting-length cap; HIPAA BAA.` },
+  { tool: readai, plan: rdPro, note: `${hours(rdPro.maxMeetingMinutes)} per meeting; every license must be on the same plan.` },
+  { tool: tldv, plan: tlPro, note: `Limit of ${hours(tlPro.maxMeetingMinutes)} per recording; you pay only for members on a paid plan.` },
+  { tool: fireflies, plan: ffBiz, note: `Unlimited storage; recording limit of ${hours(ffBiz.maxMeetingMinutes)}.` },
+];
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const q = quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+  if (!q) return 'Not confirmed';
+  return `${fmtUsd2(q.monthlyCost)}/mo${q.exceedsMaxSeats ? ' (over member cap)' : ''}`;
+};
+const q = (p: Plan, n: number, billing: 'annual' | 'monthly' = 'annual') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING })!;
+
+// Quick Verdict — must agree with "Our verdict" below (Fathom for most small teams; Otter Pro for the cheapest seats; tl;dv for mixed free/paid teams).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Team is ${faTeam.yearly.value} per month billed annually (${faTeam.minSeats}-user minimum) with unlimited storage, no meeting-length cap and a HIPAA BAA — none of Fireflies’ storage or recording caps.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free has unlimited recordings, transcription and storage with no length cap; Fireflies Free stores ${ffCaps.storageMinutes} minutes per team in total (about ${ffFreeMeetings} ${MEETING}-minute meetings).`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `For a ${TEAM_SIZES[0]}-person team on annual billing, Fathom Team is ${fmtUsd2(q(faTeam, TEAM_SIZES[0]).monthlyCost)} a month versus ${fmtUsd2(q(ffBiz, TEAM_SIZES[0]).monthlyCost)} for Fireflies Business, the Fireflies tier with unlimited storage.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Watching every dollar? Otter Pro is ${price(otPro.yearly.value)} per user billed annually — the cheapest paid seat here — if your team is ${otPro.maxSeats} people or fewer and meetings stay under ${hours(otPro.maxMeetingMinutes)}.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'What is the best Fireflies alternative for a small team?',
+    a: `Fathom, for most teams of 2 to 10. Fathom Team is ${faTeam.yearly.value} per month billed annually or ${faTeam.monthly.value} monthly, with a ${faTeam.minSeats}-user minimum, unlimited storage, no meeting-length cap and a HIPAA BAA. Fireflies Pro is cheaper per seat (${price(ffPro.yearly.value)} annually) but caps storage at 8,000 minutes per seat and recordings at ${hours(ffPro.maxMeetingMinutes)}. Prices checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which Fireflies alternative is cheapest per seat?',
+    a: `Otter Pro at ${price(otPro.yearly.value)} per user per month billed annually (${price(otPro.monthly.value)} monthly). The catch: Otter Pro workspaces hold up to ${otPro.maxSeats} members and conversations stop at ${hours(otPro.maxMeetingMinutes)}. Next cheapest are Fireflies Pro at ${price(ffPro.yearly.value)}, then Fathom Team and Read.ai Pro at ${price(faTeam.yearly.value)}, and tl;dv Pro at ${price(tlPro.yearly.value)}, all billed annually.`,
+  },
+  {
+    q: 'Do any of these require a minimum number of seats?',
+    a: `Fathom Team and Business require at least ${faTeam.minSeats} users. Fireflies has a 1-seat minimum on Pro and Business. Read.ai Enterprise+ requires 5 or more licenses, and all Read.ai licenses in a workspace must be on the same plan. tl;dv lists no seat minimum and charges only for members on a paid plan. Otter lists no minimum below Enterprise, where SSO/SCIM needs a 100-user license.`,
+  },
+  {
+    q: 'Which free plan is best for a small team?',
+    a: `Fathom Free: ${fathom.freeTier.value}, with unlimited storage and no meeting-length cap. tl;dv Free also records and transcribes without limit, but keeps data up to ${tlCaps.retentionMonths} months and writes AI notes for ${tlCaps.aiNotesMeetings} meetings. Fireflies Free stores ${ffCaps.storageMinutes} minutes per team in total. Otter Basic allows ${otCaps.monthlyMinutes} minutes per user a month, and Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month.`,
+  },
+  {
+    q: 'How fast does the Fireflies free storage fill up?',
+    a: `Fireflies Free includes ${ffCaps.storageMinutes} minutes of storage per team, which is a total rather than a monthly allowance. At ${MEETING} minutes a meeting that is about ${ffFreeMeetings} meetings for the whole team. Pro raises it to 8,000 minutes per seat (about ${ffProMeetings} such meetings per person), and Business is unlimited.`,
+  },
+  {
+    q: 'Can some teammates stay on a free plan?',
+    a: 'On tl;dv, yes: any workspace member on a paid plan counts as a seat, and Free and paid members can share a workspace, according to its FAQ. On Read.ai, no: every license in a workspace must be on the same plan and Free users cannot join a workspace. The other pricing pages do not spell out mixed free and paid workspaces in the details we record.',
+  },
+];
+---
+<ArticleLayout
+  title="Best Fireflies Alternatives for Small Teams (2026)"
+  description={`Fireflies’ free plan stores ${ffCaps.storageMinutes} minutes per team and Pro caps recordings at ${hours(ffPro.maxMeetingMinutes)}. We compare Fathom, tl;dv, Otter.ai and Read.ai for small teams on cost per seat, seat minimums, free plans and storage, from each vendor’s pricing page.`}
+  slug="best-fireflies-alternatives-for-small-teams"
+  type="alternatives"
+  tools={['fathom', 'tldv', 'otter', 'readai', 'fireflies']}
+  datePublished="2026-12-09"
+  dateModified="2026-12-09"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fireflies.ai is a strong, low-cost note-taker, but small teams tend to run into the same walls: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. This roundup compares four alternatives on what matters to a team of 2 to 10: what each seat costs, seat minimums, how far the free plan goes, and storage caps. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-09">{CHECKED_ON}</time>.</p>
+
+  <h2>The short list</h2>
+  <ul>
+    <li><strong>Fathom</strong> — best overall for small teams: unlimited storage and no length cap on every plan; Team is {price(faTeam.yearly.value)} per user billed annually ({faTeam.minSeats}-user minimum).</li>
+    <li><strong>tl;dv</strong> — best when only some teammates need paid features: Free and paid members share a workspace, and storage is unlimited on every plan.</li>
+    <li><strong>Otter.ai</strong> — cheapest paid seat: Pro is {price(otPro.yearly.value)} per user billed annually, for teams of up to {otPro.maxSeats}.</li>
+    <li><strong>Read.ai</strong> — longer meetings ({hours(rdPro.maxMeetingMinutes)} on Pro) and unlimited paid storage at {price(rdPro.yearly.value)} per seat billed annually, but a thin free plan.</li>
+  </ul>
+
+  <h2>What a small team pays per month</h2>
+  <p>Seats multiplied by the published per-seat price for each tool’s entry team plan, at regular prices (no promotions). Seat minimums and member caps are applied. Try your own numbers in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[50rem] text-left text-sm">
+      <caption class="sr-only">Monthly cost for {TEAM_SIZES[0]}- and {TEAM_SIZES[1]}-person teams by plan</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Per seat (annual / monthly)</th><th scope="col" class="px-3 py-2">{TEAM_SIZES[0]} people, annual</th><th scope="col" class="px-3 py-2">{TEAM_SIZES[0]} people, monthly</th><th scope="col" class="px-3 py-2">{TEAM_SIZES[1]} people, annual</th><th scope="col" class="px-3 py-2">Limits that matter</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {plans.map((r) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={r.tool.id} name={r.tool.name} />{r.tool.name} {r.plan.name}</span></th>
+            <td class="px-3 py-3">{price(r.plan.yearly.value)} / {price(r.plan.monthly.value)}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, TEAM_SIZES[0], 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, TEAM_SIZES[0], 'monthly')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, TEAM_SIZES[1], 'annual')}</td>
+            <td class="px-3 py-3 text-slate-600">{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">“Over member cap” means the plan lists fewer members than the team size: Otter Pro holds up to {otPro.maxSeats}, so a {TEAM_SIZES[1]}-person team would need Otter Business ({price(otBiz.yearly.value)} per user billed annually, {fmtUsd2(q(otBiz, TEAM_SIZES[1]).monthlyCost)} a month for {TEAM_SIZES[1]}). Fathom Premium ({price(faPrem.yearly.value)} annually) is sold on the Individuals tab.</p>
+
+  <h2>Free plans compared</h2>
+  <p>For a small team, the free plan is often the whole budget. Here is what each one includes, per the pricing pages. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Free plans of Fireflies.ai and its alternatives</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Free plan</th><th scope="col" class="px-3 py-2">Storage</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {ALL.map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.freeTier)}</td>
+            <td class="px-3 py-3">{show(t.storage)}{t.storage.note && <p class="mt-1 text-xs text-slate-500">{t.storage.note}</p>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom Free is the only one with unlimited recordings, transcription and storage and no meeting-length cap; its limits are on AI extras (custom summary templates for the first 5 calls a month, 10 Ask Fathom queries a month). tl;dv Free is close behind but keeps data up to {tlCaps.retentionMonths} months and writes AI notes for {tlCaps.aiNotesMeetings} meetings.</p>
+
+  <h2>Storage caps: the Fireflies pain point</h2>
+  <p>Fireflies Free stores {ffCaps.storageMinutes} minutes for the whole team — a total, not a monthly allowance. At {MEETING} minutes per meeting that is about {ffFreeMeetings} meetings before you must delete or upgrade. Pro raises it to 8,000 minutes per seat (about {ffProMeetings} such meetings per person), and only Business ({price(ffBiz.yearly.value)} per seat annually) is unlimited.</p>
+  <ul>
+    <li><strong>Fathom:</strong> {show(fathom.storage)} on every plan, including Free.</li>
+    <li><strong>tl;dv:</strong> {show(tldv.storage)}.</li>
+    <li><strong>Otter.ai:</strong> {show(otter.storage)}.</li>
+    <li><strong>Read.ai:</strong> {show(readai.storage)}. {readai.storage.note}</li>
+  </ul>
+
+  <h2>Seat minimums and workspace rules</h2>
+  <ul>
+    <li><strong>Fathom:</strong> {show(fathom.perSeat)}. A solo user can use Premium instead.</li>
+    <li><strong>tl;dv:</strong> {show(tldv.perSeat)}.</li>
+    <li><strong>Otter.ai:</strong> {show(otter.perSeat)}.</li>
+    <li><strong>Read.ai:</strong> {show(readai.perSeat)}.</li>
+    <li><strong>Fireflies.ai (for reference):</strong> {show(fireflies.perSeat)}.</li>
+  </ul>
+
+  <h2>All five side by side</h2>
+  <ComparisonMatrix tools={ALL} id="side-by-side" heading="Fireflies alternatives comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best for small teams' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan tables for each alternative, then Fireflies.ai for reference. Prices are USD per seat; check dates are shown under each table.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={tldv} />
+  <PricingTable tool={otter} />
+  <PricingTable tool={readai} />
+  <PricingTable tool={fireflies} />
+
+  <h2>Pros and cons for small teams</h2>
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'Unlimited recordings, transcription and storage on every plan, with no meeting-length cap.',
+      `Team at ${price(faTeam.yearly.value)} per user billed annually includes a HIPAA BAA.`,
+      '90-day money-back guarantee on paid plans; 10 free seats for nonprofits.',
+    ]}
+    cons={[
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      `Team costs more per seat than Fireflies Pro (${price(ffPro.yearly.value)}) or Otter Pro (${price(otPro.yearly.value)}) billed annually.`,
+      'Free limits custom summary templates to 5 calls a month and Ask Fathom to 10 queries a month.',
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      'Free and paid members can share a workspace; you pay only for paid seats.',
+      'Unlimited recordings, transcription and storage on Free, in 100+ languages.',
+      'No seat minimum listed.',
+    ]}
+    cons={[
+      `Highest entry price here: Pro is ${price(tlPro.yearly.value)} billed annually (${price(tlPro.monthly.value)} monthly).`,
+      `Free keeps data up to ${tlCaps.retentionMonths} months and writes AI notes for ${tlCaps.aiNotesMeetings} meetings.`,
+      `Recording limit of ${hours(tlPro.maxMeetingMinutes)} on every plan; trial length not confirmed.`,
+    ]}
+  />
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Cheapest paid seat: Pro ${price(otPro.yearly.value)} billed annually (${price(otPro.monthly.value)} monthly), with unlimited storage.`,
+      'Salesforce, HubSpot and Zapier from Pro.',
+      'Student/teacher pricing available.',
+    ]}
+    cons={[
+      `Pro workspaces hold up to ${otPro.maxSeats} members; Business up to ${otBiz.maxSeats}.`,
+      `Pro stops at ${hours(otPro.maxMeetingMinutes)} per conversation and 1,200 minutes per user a month.`,
+      `Tight free plan: ${otCaps.monthlyMinutes} minutes per user a month, ${hours(otCaps.maxMeetingMinutes as number)} per conversation, ${otCaps.conversationsKept} most recent conversations.`,
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `${hours(rdPro.maxMeetingMinutes)} per meeting and unlimited storage on Pro.`,
+      'Salesforce, HubSpot, Notion, Jira and Zapier among Pro’s premium integrations.',
+    ]}
+    cons={[
+      `Thin free plan: ${rdCaps.meetingsPerMonth} meetings a month, ${hours(rdCaps.maxMeetingMinutes as number)} maximum, no uploads.`,
+      'All licenses must be on the same plan and Free users can’t join a workspace.',
+      'No trial listed, and the pricing FAQ says no refunds.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>Fathom is the best Fireflies alternative for most small teams.</strong> It removes the two caps that push Fireflies users to upgrade — storage and recording length — on every plan, and Team ({price(faTeam.yearly.value)} per user billed annually) costs less than Fireflies Business, the tier where Fireflies storage becomes unlimited. The trade-off is the {faTeam.minSeats}-user minimum and a higher price than Fireflies Pro.</p>
+  <p><strong>Pick Otter.ai for the lowest seat price</strong> if you are {otPro.maxSeats} people or fewer and your meetings fit in {hours(otPro.maxMeetingMinutes)}. <strong>Pick tl;dv</strong> if only a few teammates need paid features and the rest can stay on its generous Free plan. <strong>Pick Read.ai</strong> if you run long meetings and want unlimited paid storage, knowing its free plan is the thinnest here.</p>
+  <p><strong>Stay on Fireflies</strong> if Pro’s {hours(ffPro.maxMeetingMinutes)} recording limit and 8,000 minutes per seat are enough: at {price(ffPro.yearly.value)} per seat billed annually it remains one of the cheapest options, with 100+ languages.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="tldv" variant="secondary">See tl;dv plans</AffiliateLink>
+    <AffiliateLink tool="otter" variant="secondary">See Otter.ai plans</AffiliateLink>
+    <AffiliateLink tool="readai" variant="secondary">See Read.ai plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools directly? See <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a>, <a href="/fireflies-vs-otter/">Fireflies vs Otter</a> and <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ALL.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser (some details were confirmed by the site owner on 2026-12-06 and are noted as such). Team costs are seats × published per-seat price with seat minimums applied, computed with the same tested math as our calculators. Promotions are never used as the regular price. “Not confirmed” means the vendor page didn’t show it.</li>
+  </ul>
+</ArticleLayout>

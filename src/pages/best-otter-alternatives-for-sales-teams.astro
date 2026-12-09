@@ -1,0 +1,257 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { toolById, planOf, show, checkDatesText, type Tool, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const otter = toolById('otter');
+const fathom = toolById('fathom');
+const readai = toolById('readai');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const otEnt = planOf(otter, 'Enterprise');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const rdPro = planOf(readai, 'Pro');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlBiz = planOf(tldv, 'Business');
+const ALL = [fathom, readai, fireflies, tldv, otter];
+const CHECKED_ON = checkDatesText(ALL);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const hours = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const crmItems = (p: Plan) => p.includes.filter((i) => /CRM|Salesforce|HubSpot|Deal View|integrations/i.test(i));
+
+// 10-rep team cost, from the numeric mirrors in tools.ts via the tested calculator math (regular prices, no promos).
+const REPS = 10;
+type Row = { tool: Tool; plan: Plan; crm: string; caveat: string };
+const rows: Row[] = [
+  { tool: fathom, plan: faBiz, crm: crmItems(faBiz).join(', '), caveat: `Minimum ${faBiz.minSeats} users.` },
+  { tool: fathom, plan: faTeam, crm: crmItems(faTeam).join(', '), caveat: `CRM sync stops short of a ${REPS}-rep team.` },
+  { tool: readai, plan: rdPro, crm: 'Premium integrations, including Salesforce and HubSpot', caveat: 'The pricing page does not state a per-user CRM sync limit; every license in a workspace must be on the same plan.' },
+  { tool: fireflies, plan: ffPro, crm: crmItems(ffPro).join(', '), caveat: `The pricing page does not name which CRMs; recording limit of ${hours(ffPro.maxMeetingMinutes)}.` },
+  { tool: fireflies, plan: ffBiz, crm: 'Same integrations as Pro, plus unlimited storage', caveat: `Recording limit of ${hours(ffBiz.maxMeetingMinutes)}.` },
+  { tool: tldv, plan: tlBiz, crm: crmItems(tlBiz).join(', '), caveat: 'Salesforce and HubSpot are not named on the pricing page.' },
+  { tool: otter, plan: otBiz, crm: crmItems(otBiz).join(', '), caveat: `CRM sync covers only part of a ${REPS}-rep team; up to ${otBiz.maxSeats} members.` },
+];
+const costOf = (p: Plan, billing: 'annual' | 'monthly') => {
+  const q = quotePlan(p, { teamSize: REPS, billing, meetingMinutes: 45 });
+  return q ? `${fmtUsd2(q.monthlyCost)}/mo` : 'Not confirmed';
+};
+
+// Quick Verdict — must agree with "Our verdict" below (Fathom for most sales teams; Read.ai for budget with named Salesforce/HubSpot).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Business (${faBiz.yearly.value} billed annually, ${faBiz.minSeats}-user minimum) gives every rep CRM sync: ${crmItems(faBiz).join(', ')}. Otter Business stops at 5 synced users.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free includes CRM sync for up to 3 users per domain with unlimited recordings and transcription, so a small sales pod can test CRM logging for $0.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Fathom Business has no CRM-user cap, and teams switching from Gong can get Business free through their existing contract (listed on Fathom’s pricing page).`,
+  },
+  note: {
+    tool: 'readai',
+    text: `On a tighter budget? Read.ai Pro (${price(rdPro.yearly.value)} per seat billed annually) lists Salesforce and HubSpot among its premium integrations, though it doesn’t state a per-user sync limit.`,
+  },
+};
+
+const q10 = (p: Plan) => quotePlan(p, { teamSize: REPS, billing: 'annual', meetingMinutes: 45 })!;
+const faqs = [
+  {
+    q: 'What is the best Otter alternative for a sales team?',
+    a: `Fathom, for most teams of 2 or more reps. Fathom Business is ${faBiz.yearly.value} per month billed annually (${faBiz.monthly.value} monthly, ${faBiz.minSeats}-user minimum) and includes unlimited CRM-connected users, CRM field sync and Deal View. Otter syncs Salesforce/HubSpot for 1 user on Pro and 5 users on Business. Prices checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Why not just upgrade to Otter Business?',
+    a: `Otter Business (${otBiz.yearly.value} billed annually, ${otBiz.monthly.value} billed monthly) syncs notes to Salesforce/HubSpot for 5 users and holds up to ${otBiz.maxSeats} workspace members. If more than 5 reps need CRM sync, the next step is Otter Enterprise, which is custom-priced; its SSO/SCIM needs a ${otEnt.minSeats}-user minimum license.`,
+  },
+  {
+    q: `How much would a ${REPS}-rep team pay?`,
+    a: `Billed annually at regular prices: Fireflies Pro ${fmtUsd2(q10(ffPro).monthlyCost)} a month, Read.ai Pro ${fmtUsd2(q10(rdPro).monthlyCost)}, Otter Business ${fmtUsd2(q10(otBiz).monthlyCost)} (CRM sync for 5 of the 10), Fathom Business ${fmtUsd2(q10(faBiz).monthlyCost)} and tl;dv Business ${fmtUsd2(q10(tlBiz).monthlyCost)}. These are seats times the published per-seat price; taxes and add-ons are not included.`,
+  },
+  {
+    q: 'Which Otter alternatives work with Salesforce and HubSpot?',
+    a: `Read.ai names Salesforce and HubSpot among its premium integrations from the Pro plan. Fathom describes CRM sync (up to 3 users per domain on Free, Premium and Team; unlimited users plus CRM field sync on Business) but the plan details we record do not name the CRMs, so check Fathom’s integrations page for your CRM. Fireflies offers CRM integrations from Pro per its pricing FAQ without naming them, and tl;dv lists CRM integrations and field mapping on Business without naming Salesforce or HubSpot.`,
+  },
+  {
+    q: 'Is there a free option for sales reps?',
+    a: `Fathom Free includes unlimited recordings and transcription and CRM sync for up to 3 users per domain, with no meeting-length cap. On Free it limits custom summary templates to the first 5 calls a month and Ask Fathom to 10 queries a month. Otter Basic is ${otter.freeTier.value}.`,
+  },
+  {
+    q: 'Do any of these include call coaching?',
+    a: 'Not as a priced feature we could verify. On the pricing pages we read, Fathom Business lists Deal View and tl;dv Business lists playbooks; Read.ai positions itself around meeting analytics. We did not find scorecards or rep-coaching tiers in the plan details we record, so if coaching is the main need, ask each vendor for a demo before buying.',
+  },
+];
+---
+<ArticleLayout
+  title="Best Otter Alternatives for Sales Teams (2026)"
+  description="Otter caps Salesforce/HubSpot sync at 5 users on Business. We compare Fathom, Read.ai, Fireflies.ai and tl;dv for sales teams on CRM sync, seat rules and real per-rep cost, using figures from each vendor’s pricing page."
+  slug="best-otter-alternatives-for-sales-teams"
+  type="alternatives"
+  tools={['fathom', 'readai', 'fireflies', 'tldv', 'otter']}
+  datePublished="2026-12-09"
+  dateModified="2026-12-09"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Otter.ai is a solid note-taker, but sales teams hit one limit fast: Otter syncs notes to Salesforce or HubSpot for 1 user on Pro and 5 users on Business, and Business tops out at {otBiz.maxSeats} members. This roundup looks at four alternatives strictly through a sales lens — who gets CRM sync, which CRMs are named, seat minimums and caps, and what a {REPS}-rep team actually pays. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-09">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
+
+  <h2>The short list</h2>
+  <ul>
+    <li><strong>Fathom</strong> — best for most sales teams: Business gives unlimited CRM-connected users, CRM field sync and Deal View at {price(faBiz.yearly.value)} per user billed annually.</li>
+    <li><strong>Read.ai</strong> — the budget pick that names Salesforce and HubSpot: premium integrations start on Pro at {price(rdPro.yearly.value)} per seat billed annually.</li>
+    <li><strong>Fireflies.ai</strong> — lowest seat price among these four: Pro is {price(ffPro.yearly.value)} per seat billed annually with CRM integrations from Pro, but the pricing page doesn’t name which CRMs.</li>
+    <li><strong>tl;dv</strong> — CRM field mapping and playbooks on Business at {price(tlBiz.yearly.value)} per seat billed annually; EU-hosted.</li>
+  </ul>
+
+  <h2>CRM sync: who gets it, on which plan</h2>
+  <p>For a sales team, the question isn’t “does it integrate with a CRM?” but “does every rep’s call land in the CRM?” Here is what each pricing page says, plan by plan.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">CRM sync by tool and plan, from each vendor’s pricing page</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">CRM features on the pricing page</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[otter, fathom, readai, fireflies, tldv].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.integrations)}{t.integrations.note && <p class="mt-1 text-xs text-slate-500">{t.integrations.note}</p>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Two things stand out. Only Fathom states unlimited CRM-connected users (on Business and Enterprise); Read.ai, Fireflies and tl;dv don’t state a per-user limit either way, and only Otter and Read.ai name Salesforce and HubSpot in the pricing-page text we recorded. Fireflies and tl;dv describe CRM integrations without naming the systems, so confirm your CRM on their integration pages before you commit a team.</p>
+
+  <h2>What a {REPS}-rep team pays</h2>
+  <p>Seats multiplied by the published per-seat price, at regular prices (no promotions), for the plan on each tool that unlocks its CRM features. Run your own team size in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[48rem] text-left text-sm">
+      <caption class="sr-only">Monthly cost for a {REPS}-rep sales team, by plan</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Per seat (annual / monthly)</th><th scope="col" class="px-3 py-2">{REPS} reps, billed annually</th><th scope="col" class="px-3 py-2">{REPS} reps, billed monthly</th><th scope="col" class="px-3 py-2">CRM coverage and caveats</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {rows.map((r) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={r.tool.id} name={r.tool.name} />{r.tool.name} {r.plan.name}</span></th>
+            <td class="px-3 py-3">{price(r.plan.yearly.value)} / {price(r.plan.monthly.value)}</td>
+            <td class="px-3 py-3 font-medium">{costOf(r.plan, 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{costOf(r.plan, 'monthly')}</td>
+            <td class="px-3 py-3">{r.crm}. <span class="text-slate-500">{r.caveat}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Otter Business monthly uses the {price(otBiz.monthly.value)} regular price (last confirmed {otBiz.monthly.checked}); on 2026-12-08 the page showed $24 as a “20% off for 3 months” offer next to the struck-through $30, and on {otter.checked} its plan table showed $24 on monthly billing with a “first-time subscribers only” footnote still present. Fireflies Enterprise ({price(planOf(fireflies, 'Enterprise').yearly.value)}, annual only), Fathom Enterprise ({price(faEnt.yearly.value)}, annual only) and Read.ai Enterprise+ ({price(rdEntPlus.yearly.value)} billed annually, {rdEntPlus.minSeats}+ licenses) add SSO/SCIM if IT requires it.</p>
+
+  <h2>Seat minimums and caps that bite sales teams</h2>
+  <ul>
+    <li><strong>Otter:</strong> {show(otter.perSeat)}.</li>
+    <li><strong>Fathom:</strong> {show(fathom.perSeat)}. Free, Premium and Team cap CRM sync at 3 users per domain, so a growing team effectively needs Business.</li>
+    <li><strong>Read.ai:</strong> {show(readai.perSeat)}.</li>
+    <li><strong>Fireflies.ai:</strong> {show(fireflies.perSeat)}.</li>
+    <li><strong>tl;dv:</strong> {show(tldv.perSeat)}. That lets you pay for Business only for the reps who need CRM mapping.</li>
+  </ul>
+
+  <h2>Call length and coaching</h2>
+  <p>Most sales calls fit inside every paid plan’s limit: Otter Pro allows {hours(otPro.maxMeetingMinutes)} per conversation and Business {hours(otBiz.maxMeetingMinutes)}; Fireflies records up to {hours(ffPro.maxMeetingMinutes)} on Pro; tl;dv caps every plan at {hours(tlBiz.maxMeetingMinutes)}; Read.ai allows {hours(rdPro.maxMeetingMinutes)} on Pro; Fathom has no meeting-length cap. Long discovery workshops are the only place this matters.</p>
+  <p>Coaching is where we have to be careful. The pricing pages list Deal View on Fathom Business and playbooks on tl;dv Business, and Read.ai positions itself around meeting analytics, but we didn’t find scorecards or a rep-coaching tier in the plan details we read. If structured coaching is the reason you’re leaving Otter, book demos and ask to see it. One verified switching incentive: Fathom lists Business free for teams moving from Gong, through their existing contract.</p>
+
+  <h2>All five side by side</h2>
+  <ComparisonMatrix tools={ALL} id="side-by-side" heading="Otter alternatives comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best for sales teams' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan tables for each alternative, then Otter for reference. Prices are USD per seat; check dates are shown under each table.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={readai} />
+  <PricingTable tool={fireflies} />
+  <PricingTable tool={tldv} />
+  <PricingTable tool={otter} />
+
+  <h2>Pros and cons for sales teams</h2>
+  <ProsCons
+    title="Fathom"
+    pros={[
+      `Business: ${crmItems(faBiz).join(', ')}.`,
+      'Free plan includes CRM sync for up to 3 users per domain and unlimited recordings.',
+      'Business is free for teams switching from Gong (through the existing contract), per the pricing page.',
+      `HIPAA with a standard BAA from Team; ${show(fathom.trial).split(';')[1]?.trim() ?? 'money-back guarantee on paid plans'}.`,
+    ]}
+    cons={[
+      `Business costs ${price(faBiz.yearly.value)} per user billed annually (${price(faBiz.monthly.value)} monthly), more than Read.ai or Fireflies Pro.`,
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      'Team and below cap CRM sync at 3 users per domain.',
+      'CRM names are not listed in the plan details we record; confirm yours.',
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Salesforce and HubSpot named among premium integrations from Pro (${price(rdPro.yearly.value)} per seat billed annually).`,
+      `${hours(rdPro.maxMeetingMinutes)} per meeting on Pro; unlimited storage on paid plans.`,
+      'Volume discounts from 100 licenses.',
+    ]}
+    cons={[
+      'No per-user CRM sync limit stated on the pricing page.',
+      'Every license in a workspace must be on the same plan, and Free users can’t join a workspace.',
+      'No trial listed, and the pricing FAQ says no refunds.',
+    ]}
+  />
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      `Lowest seat price of these four: Pro ${price(ffPro.yearly.value)} billed annually (${price(ffPro.monthly.value)} monthly).`,
+      'CRM integrations from Pro per the pricing FAQ; unlimited integrations on Pro.',
+      `${fireflies.languages.value.split(' (')[0]} — useful for multilingual teams.`,
+    ]}
+    cons={[
+      'The pricing page doesn’t name which CRMs are supported.',
+      `Recording limit of ${hours(ffPro.maxMeetingMinutes)} on Pro; Pro storage is 8,000 minutes per seat.`,
+      'SSO/SCIM only on Enterprise (annual only).',
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `Business: ${crmItems(tlBiz).join(', ')}, playbooks.`,
+      'Pay only for members on a paid plan; no seat minimum listed.',
+      'EU-hosted; GDPR, SOC 2 and EU AI Act compliant.',
+    ]}
+    cons={[
+      `Most expensive CRM tier here: Business ${price(tlBiz.yearly.value)} billed annually (${price(tlBiz.monthly.value)} monthly).`,
+      'Salesforce and HubSpot aren’t named on the pricing page.',
+      `Recording limit of ${hours(tlBiz.maxMeetingMinutes)} on every plan; trial length not confirmed.`,
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>Most sales teams should look at Fathom first.</strong> It is the only alternative here whose pricing page removes the cap on CRM-connected users (Business, {price(faBiz.yearly.value)} per user billed annually, {faBiz.minSeats}-user minimum), and its Free plan lets up to 3 users per domain test CRM sync before anyone pays. Teams leaving Gong get an extra reason to try it.</p>
+  <p><strong>Pick Read.ai for the lowest price with Salesforce and HubSpot named.</strong> Pro at {price(rdPro.yearly.value)} per seat billed annually is cheaper than Fathom Business, but its pricing page doesn’t state how many users can sync, and it offers no trial or refunds — test on Free first.</p>
+  <p><strong>Pick Fireflies.ai if budget rules</strong> and you can confirm your CRM is supported: Pro is the cheapest seat here. <strong>Pick tl;dv</strong> if you want CRM field mapping with EU hosting and only some reps need paid seats.</p>
+  <p><strong>Stay on Otter</strong> if 5 or fewer reps need CRM sync and the team stays under {otBiz.maxSeats} members: Business at {price(otBiz.yearly.value)} billed annually is competitive for that shape of team.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="readai" variant="secondary">See Read.ai plans</AffiliateLink>
+    <AffiliateLink tool="fireflies" variant="secondary">See Fireflies.ai plans</AffiliateLink>
+    <AffiliateLink tool="tldv" variant="secondary">See tl;dv plans</AffiliateLink>
+  </div>
+  <p>Going head to head instead? See <a href="/otter-vs-fathom/">Otter vs Fathom</a> and <a href="/otter-vs-readai/">Otter vs Read.ai</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ALL.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser (some details were confirmed by the site owner on 2026-12-06 and are noted as such). Team costs are seats × published per-seat price, computed with the same tested math as our calculators. Promotions are labelled and never used as the regular price. “Not confirmed” means the vendor page didn’t show it.</li>
+  </ul>
+</ArticleLayout>

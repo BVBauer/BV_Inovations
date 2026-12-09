@@ -1,7 +1,7 @@
 ---
 /**
  * Public price change log. Shows readers only before/after figures (vendor, plan, old price, new price, date).
- * Entries are hand-listed from the dated re-check records in src/data/tools.ts (VERIFIED_UPDATES_DEC6 and _DEC7);
+ * Entries are hand-listed from the dated re-check records in src/data/tools.ts (VERIFIED_UPDATES_DEC6, _DEC7, _DEC8 and _DEC9);
  * internal audit wording in those records is deliberately NOT rendered. Never add an entry that is not recorded.
  * When a re-check finds a changed price, add a row to CHANGES. Re-checks that found no price change need no row:
  * they are covered by the "last pricing check" date (CHECKED).
@@ -16,6 +16,8 @@ type Change = { date: string; tool: string; plan: string; oldPrice: string; newP
 const CHANGES: Change[] = [
   { date: '2026-12-07', tool: 'otter', plan: 'Pro (billed annually)', oldPrice: '$4.17/user/mo (first-year promo, shown 2026-12-06)', newPrice: '$8.33/user/mo (regular annual price)', note: 'The first-year promotion was no longer shown on the pricing page.' },
 ];
+/** Dated re-checks (VERIFIED_UPDATES_DEC7, _DEC8, _DEC9 in tools.ts). Add each new re-check date here. */
+const RECHECKS = ['2026-12-07', '2026-12-08', '2026-12-09'];
 const NAME: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.id, t.name]));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Price change log', href: '/pricing-changes/' }];
 const title = 'AI Note-Taker Price Change Log (2026)';
@@ -48,7 +50,7 @@ const jsonLd = [
         </tbody>
       </table>
     </div>
-    <p class="mt-4 text-slate-600">{CHANGES.map((c) => c.note).join(' ')} At every other check on 2026-12-07 and 2026-12-08, plan prices for all five tools matched the previous check.</p>
+    <p class="mt-4 text-slate-600">{CHANGES.map((c) => c.note).join(' ')} At every other check ({RECHECKS.join(', ')}), plan prices for all five tools matched the previous check.</p>
     <p class="mt-8 text-sm text-slate-600">Current figures live in the <a class="font-semibold text-brand-600 underline underline-offset-2" href="/#matrix">comparison matrix</a>; every head-to-head <a class="font-semibold text-brand-600 underline underline-offset-2" href="/comparisons/">comparison</a> uses the same data. Vendors can change prices at any time, so confirm on the vendor’s site before buying.</p>
   </main>
 </BaseLayout>

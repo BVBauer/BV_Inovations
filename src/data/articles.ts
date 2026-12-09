@@ -83,6 +83,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['fireflies', 'readai'],
   },
   {
+    slug: 'best-otter-alternatives-for-sales-teams',
+    title: 'Best Otter Alternatives for Sales Teams (2026)',
+    description: 'Fathom, Read.ai, Fireflies.ai and tl;dv compared for sales teams on CRM sync limits, Salesforce/HubSpot support, seat rules and real per-rep cost.',
+    date: '2026-12-09',
+    type: 'alt',
+    tools: ['otter', 'fathom', 'readai', 'fireflies', 'tldv'],
+  },
+  {
+    slug: 'best-fireflies-alternatives-for-small-teams',
+    title: 'Best Fireflies Alternatives for Small Teams (2026)',
+    description: 'Fathom, tl;dv, Otter.ai and Read.ai compared for small teams on cost per seat, seat minimums, free plans and storage caps.',
+    date: '2026-12-09',
+    type: 'alt',
+    tools: ['fireflies', 'fathom', 'tldv', 'otter', 'readai'],
+  },
+  {
     slug: 'tools/meeting-roi-calculator',
     title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
     description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',
