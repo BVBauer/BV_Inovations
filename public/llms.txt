@@ -1,5 +1,5 @@
 # PlainSight Notes
-> Independent comparisons of AI meeting assistants and note-takers (Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai). Pricing is read from vendors' official pages, with a source URL and check date; anything unconfirmed is flagged "verify". Affiliate links are marked rel="sponsored nofollow".
+> PlainSight Notes is part of PlainSight Media Network. Independent comparisons of AI meeting assistants and note-takers (Fireflies.ai, Otter.ai, tl;dv, Fathom, Read.ai). Pricing is read from vendors' official pages, with a source URL and check date; anything unconfirmed is flagged "verify". Affiliate links are marked rel="sponsored nofollow".
 
 ## Key pages
 - [Home / comparison matrix](https://www.sightplainreviews.com/)

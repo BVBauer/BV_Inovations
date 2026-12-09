@@ -25,6 +25,7 @@ Full documentation: https://docs.astro.build
 - Article titles use the three formats in `docs/KEYWORD_PLAN.md`.
 - Never put tokens in the git remote URL or git config; push with a one-off `http.extraHeader` (see README).
 - IndexNow: key `da03537d86da4c0290e4471931b3406f` (public; file `public/da03537d86da4c0290e4471931b3406f.txt`), host `www.sightplainreviews.com`. After `git push origin main`, wait 60 seconds for the Cloudflare deploy, then run `npm run indexnow -- <new page URLs>` (or `-- --all` after a build). HTTP 200/202 = accepted.
+- Brand: **PlainSight Notes**, part of **PlainSight Media Network** (`SITE.network`; use it wherever an operator/publisher is named).
 - Canonical URL: `https://www.sightplainreviews.com`; contact email `celtbauer@gmail.com` (both in `src/config/site.ts`).
 - Social recaps: every new article gets a ~250-word recap appended to `docs/SOCIAL_RECAPS.md` (verified figures from `tools.ts` only, who should pick which, and a link to the full page). Part of the publishing routine, right after the article is live.
 - Comparison articles (`type="comparison"`) must pass a `quickVerdict` prop to `ArticleLayout` (Best Overall, Best Free/Starter Value, Best for Teams). Build reasons from `tools.ts` figures; picks must agree with the article's verdict section. The build fails if it is missing.

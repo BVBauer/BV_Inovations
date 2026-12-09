@@ -7,6 +7,8 @@ export const SITE = {
   // Live site URL (custom domain on the bv-inovations Cloudflare Pages project). Keep in sync with `site` in astro.config.mjs, public/robots.txt, public/llms.txt, scripts/indexnow.mjs.
   url: 'https://www.sightplainreviews.com',
   contactEmail: 'celtbauer@gmail.com',
+  // Parent brand shared by all PlainSight sites. Use where an operator or publisher is named.
+  network: 'PlainSight Media Network',
 };
 
 // FTC one-sentence disclosure — shown at the TOP of every page.
