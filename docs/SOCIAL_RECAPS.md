@@ -217,3 +217,23 @@ Fireflies is cheap, but small teams keep hitting its caps. We read all five pric
 Always confirm prices on the vendor's page before buying.
 
 Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-fireflies-alternatives-for-small-teams/
+## Otter vs tl;dv: Pricing, Features & Which Is Better (2026) — 2026-12-09
+
+Otter.ai or tl;dv for your meeting notes? We re-read both pricing pages on December 9, 2026, and checked each vendor’s desktop-app and privacy pages for how they record and whether they train AI on your meetings.
+
+**Paid plans (per seat).** Otter is cheaper at every published paid tier. Otter Pro is $16.99 monthly or $8.33 billed annually (a regular price), versus tl;dv Pro at $29 or $18. Otter Business is $30 monthly list (a “20% off for 3 months” promo has been shown) or $19.99 annually, versus tl;dv Business at $39 or $29. Both Enterprise plans are custom-priced. Otter also has student/teacher Pro at $6.67 a month billed annually.
+
+**Free plans.** tl;dv wins. tl;dv Free has unlimited recordings and transcription in 100+ languages, with a 3-hour recording limit, but keeps data up to 3 months and limits AI notes to 10 meetings. Otter Basic allows 300 minutes a month, 30 minutes per conversation and keeps the 25 most recent conversations.
+
+**Limits.** Otter allows 90 minutes per conversation on Pro and 4 hours on Business. tl;dv caps recordings at 3 hours on every plan.
+
+**Bots.** Both can send a notetaker bot, and both offer a desktop app that records without a bot. tl;dv’s help center says its bot-free mode records audio only.
+
+**Privacy.** Otter says it trains its models on de-identified user data. tl;dv’s privacy policy says customer content isn’t used to train AI, and tl;dv is EU-hosted.
+
+**Who should pick which?** Most paying users and teams under 25: Otter, for price and 4-hour Business meetings. Free-plan users, multilingual teams and privacy-focused teams: tl;dv.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/otter-vs-tldv/
+

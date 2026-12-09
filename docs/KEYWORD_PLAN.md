@@ -27,3 +27,5 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 18 | planned | tl;dv Review: Honest Pros, Cons & Real Pricing |
 | 19 | planned | Fathom Review: Honest Pros, Cons & Real Pricing |
 | 20 | planned | Read.ai Review: Honest Pros, Cons & Real Pricing |
+
+**Extra (outside the 20-page plan):** Otter vs tl;dv: Pricing, Features & Which Is Better (2026) — **LIVE** 2026-12-09 (`/otter-vs-tldv/`). This was the only missing pairing among the five tools. It does not change the routine order above.

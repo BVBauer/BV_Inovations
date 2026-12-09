@@ -1,0 +1,191 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const otter = toolById('otter');
+const tldv = toolById('tldv');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const otEnt = planOf(otter, 'Enterprise');
+const otStudent = planOf(otter, 'Student');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const otCaps = otter.freeCaps!;
+const tlCaps = tldv.freeCaps!;
+const CHECKED_ON = checkDatesText([otter, tldv]);
+const price = (s: string | null) => s?.split(' (')[0] ?? 'Not confirmed';
+const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Non-pricing details read on official vendor pages on 2026-12-09 (desktop-app and security/privacy pages, cited in Sources).
+const OT_DESKTOP = 'https://otter.ai/desktop';
+const OT_SECURITY = 'https://otter.ai/privacy-security';
+const TL_DESKTOP = 'https://tldv.io/desktop-app/';
+const TL_DESKTOP_HELP = 'https://support.tldv.io/en/articles/14433337-recording-without-a-bot';
+const TL_PRIVACY = 'https://tldv.io/privacy/';
+
+// Quick Verdict picks — must agree with "Our verdict" below (Otter on price and teams; tl;dv on the free plan, languages and no AI training on customer content).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'otter',
+    reason: `Cheaper at every published paid tier: Pro is ${price(otPro.yearly.value)} billed annually or ${otPro.monthly.value} monthly, versus tl;dv Pro at ${tlPro.yearly.value} or ${tlPro.monthly.value} per seat, and Business is ${otBiz.yearly.value} annually versus ${tlBiz.yearly.value}.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `tl;dv Free has unlimited recordings and transcription in ${tldv.languages.value} with a ${hourLimit(tlCaps.maxMeetingMinutes)} recording limit; Otter Basic caps you at ${otCaps.monthlyMinutes} minutes a month, 30 minutes per conversation and the ${otCaps.conversationsKept} most recent conversations.`,
+  },
+  teams: {
+    tool: 'otter',
+    reason: `Business is ${otBiz.yearly.value} billed annually versus tl;dv Business at ${tlBiz.yearly.value}, with ${hours(otBiz.maxMeetingMinutes)} per conversation versus tl;dv’s ${hourLimit(tlCaps.maxMeetingMinutes)} limit on every plan — but Otter Business tops out at ${otBiz.maxSeats} members.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv instead if you want a free plan you can use daily, transcription in ${tldv.languages.value}, EU hosting, or a vendor that says it doesn’t train AI on your recordings.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Otter or tl;dv cheaper?',
+    a: `Otter is cheaper at every published paid tier. For one person, Otter Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually (a regular price), versus tl;dv Pro at ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually. For teams, Otter Business is ${otBiz.monthly.value} monthly (list price; a 3-month promotion has been shown) or ${otBiz.yearly.value} annually, versus tl;dv Business at ${tlBiz.monthly.value} or ${tlBiz.yearly.value}. Both Enterprise plans are custom-priced, and Otter also sells student/teacher Pro at ${otStudent.yearly.value}. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `tl;dv for most people. tl;dv’s free plan is ${tldv.freeTier.value?.replace(/^Free: /, '')}. Otter’s is ${otter.freeTier.value?.replace(/^Basic \(free\): /, '')}. The trade-off is retention: tl;dv keeps free recordings for up to ${tlCaps.retentionMonths} months.`,
+  },
+  {
+    q: 'Can either record a meeting without a bot?',
+    a: `Yes, both offer a desktop app that records without a notetaker bot joining the call. Otter’s desktop app for Mac and Windows records meetings without the Otter Notetaker joining as a participant. tl;dv’s desktop app records system audio in the background; its help center says bot-free recording captures audio only, not video, screen sharing or chat. Both can also send a notetaker bot to Zoom, Google Meet and Microsoft Teams.`,
+  },
+  {
+    q: 'Do Otter or tl;dv train AI on my recordings?',
+    a: `They differ. Otter’s security page says it uses a proprietary method to de-identify user data before training its models, and that its AI service providers don’t use customer data to train theirs. tl;dv’s privacy policy says it does not use customer content, including recordings and transcripts, to train or improve foundation or generative AI models, for itself or any third party.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `Otter: ${otter.maxMeetingLength.value}. tl;dv: ${tldv.maxMeetingLength.value}. So tl;dv allows longer recordings on its free and entry paid plans, while Otter Business goes further (${hours(otBiz.maxMeetingMinutes)}).`,
+  },
+  {
+    q: 'How many languages do Otter and tl;dv support?',
+    a: `Otter lists ${otter.languages.value}; its pricing page names English (US & UK), French, Spanish, Japanese, Mandarin Chinese (Simplified), German, Italian, Cantonese, Korean, Portuguese (Brazil), Russian, Indonesian, Malay, Dutch, Turkish, Vietnamese and Polish. tl;dv lists ${tldv.languages.value} for transcription, including on Free.`,
+  },
+];
+---
+<ArticleLayout
+  title="Otter vs tl;dv: Pricing, Features & Which Is Better (2026)"
+  description="Otter.ai and tl;dv compared on plan prices, free-plan limits, recording caps, languages, bot-free recording and AI training."
+  slug="otter-vs-tldv"
+  type="comparison"
+  tools={['otter', 'tldv']}
+  datePublished="2026-12-09"
+  dateModified="2026-12-09"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Otter.ai and tl;dv both record and transcribe your online meetings and turn them into AI notes. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-09">{CHECKED_ON}</time>, plus recording and privacy details from each vendor’s official desktop-app and security or privacy pages. Otter’s only promotion on the latest check was a 3-month offer on monthly Business, which we label as a promo; where a page didn’t show something, we say so.</p>
+
+  <h2>Otter vs tl;dv at a glance</h2>
+  <ComparisonMatrix tools={[otter, tldv]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per user or seat per month. Otter Basic and Pro workspaces hold up to 5 members and Business up to {otBiz.maxSeats}; tl;dv lists no seat minimum, and you pay only for workspace members on a paid plan (Free and paid members can share a workspace). To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={otter} />
+  <PricingTable tool={tldv} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Otter vs tl;dv paid plans by tier (USD per user or seat per month)</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Otter.ai</th><th scope="col" class="px-3 py-2">tl;dv</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {otPro.monthly.value}</td><td class="px-3 py-2">Pro {tlPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {price(otPro.yearly.value)}</td><td class="px-3 py-2">Pro {tlPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, monthly</th><td class="px-3 py-2">Business {otBiz.monthly.value}</td><td class="px-3 py-2">Business {tlBiz.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, annual</th><td class="px-3 py-2">Business {otBiz.yearly.value}</td><td class="px-3 py-2">Business {tlBiz.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">Custom pricing</td><td class="px-3 py-2">Custom pricing</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Student / teacher</th><td class="px-3 py-2">Student {otStudent.yearly.value}</td><td class="px-3 py-2">Not listed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Reading the prices correctly</h3>
+  <ul>
+    <li><strong>Otter’s annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, both billed annually (confirmed {otter.checked}).</li>
+    <li><strong>Otter Business monthly:</strong> {otBiz.monthly.value} list price, with a “20% off for 3 months” promotion ($24 per user) shown next to it. A footnote says “Offer valid for first-time subscribers only” without tying it to a specific price, so budget on {otBiz.monthly.value}.</li>
+    <li><strong>tl;dv</strong> labels its annual toggle “up to 40% off” and offers a nonprofit/NGO discount on request.</li>
+  </ul>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Otter: {show(otter.freeTier)}. tl;dv: {show(tldv.freeTier)}. Otter’s free caps are tight on minutes and conversation length; tl;dv records and transcribes without a meeting count, but deletes free recordings after up to {tlCaps.retentionMonths} months and limits AI notes to {tlCaps.aiNotesMeetings} meetings. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <h3>Recording limits, storage and AI</h3>
+  <p>Otter: {show(otter.maxMeetingLength)}; {show(otter.storage)}. tl;dv: {show(tldv.maxMeetingLength)}; {show(tldv.storage)}. Transcription — Otter: {show(otter.transcriptionLimits)}. tl;dv: {show(tldv.transcriptionLimits)}.</p>
+  <h3>Bots and bot-free recording</h3>
+  <p>Both can join your calls as a notetaker bot: Otter’s pricing page says it “joins Zoom, MS Teams, and Google Meet to automatically write and share notes”, and tl;dv’s pricing table lists a “custom bot appearance” from Pro. Both also offer a desktop app for Mac and Windows that records without a bot in the meeting. Otter’s desktop app records meetings without the Otter Notetaker joining as a participant (<a href={OT_DESKTOP} rel="nofollow noopener">otter.ai/desktop</a>). tl;dv’s desktop app records your computer’s system audio in the background (<a href={TL_DESKTOP} rel="nofollow noopener">tldv.io/desktop-app</a>); its help center says this bot-free mode captures audio only — not video, screen sharing or chat — and that recording notifications may not appear automatically, so you need to tell participants (<a href={TL_DESKTOP_HELP} rel="nofollow noopener">tl;dv help center</a>).</p>
+  <h3>CRM and integrations</h3>
+  <p>Otter: {show(otter.integrations)}. tl;dv: {show(tldv.integrations)}.</p>
+  <h3>Privacy, compliance and languages</h3>
+  <p>Compliance — Otter: {show(otter.compliance)}. tl;dv: {show(tldv.compliance)}. AI training is a real difference: Otter’s security page says it de-identifies user data before training its models (<a href={OT_SECURITY} rel="nofollow noopener">otter.ai/privacy-security</a>), while tl;dv’s privacy policy says it does not use customer content, including meeting recordings and transcripts, to train or improve foundation or generative AI models (<a href={TL_PRIVACY} rel="nofollow noopener">tldv.io/privacy</a>). Languages — Otter: {show(otter.languages)}. tl;dv: {show(tldv.languages)}.</p>
+  <h3>Trials</h3>
+  <p>Otter: {show(otter.trial)}. tl;dv: {show(tldv.trial)}.</p>
+
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Cheaper at every published paid tier: Pro ${price(otPro.yearly.value)} and Business ${otBiz.yearly.value} billed annually.`,
+      `${hours(otBiz.maxMeetingMinutes)} per conversation on Business, longer than tl;dv’s ${hourLimit(tlCaps.maxMeetingMinutes)} limit.`,
+      `Student/teacher Pro at ${otStudent.yearly.value}.`,
+      'Salesforce, HubSpot and Zapier from Pro, and a desktop app that records without a bot.',
+    ]}
+    cons={[
+      `Tight free plan: ${otCaps.monthlyMinutes} minutes a month, 30 minutes per conversation, ${otCaps.conversationsKept} most recent conversations.`,
+      `Pro conversations stop at 90 minutes; ${otter.languages.value}.`,
+      `Business tops out at ${otBiz.maxSeats} members; CRM sync for 1 user on Pro and 5 on Business.`,
+      `HIPAA is an Enterprise add-on, SSO/SCIM needs a ${otEnt.minSeats}-user minimum license, and Otter says it trains its models on de-identified user data.`,
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `Free plan with unlimited recordings and transcription in ${tldv.languages.value}.`,
+      'Unlimited recording storage on every plan.',
+      'Privacy policy says customer content isn’t used to train AI; GDPR, SOC 2 and EU AI Act compliant, EU-hosted.',
+      'Desktop app for bot-free recording, and Free and paid members can share a workspace.',
+    ]}
+    cons={[
+      `More expensive: Pro is ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually, Business ${tlBiz.monthly.value} or ${tlBiz.yearly.value}.`,
+      `Every plan has a ${hourLimit(tlCaps.maxMeetingMinutes)} recording limit, and weekly web-recording capacity is capped per plan.`,
+      `Free keeps recordings up to ${tlCaps.retentionMonths} months and limits AI notes to ${tlCaps.aiNotesMeetings} meetings.`,
+      'HIPAA is not listed, Enterprise is custom-priced, and the trial length was not shown.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most people who pay for a notetaker, Otter is the better value.</strong> It is cheaper at every published paid tier — Pro is {otPro.monthly.value} monthly or {price(otPro.yearly.value)} billed annually versus tl;dv Pro at {tlPro.monthly.value} or {tlPro.yearly.value}, and Business is {otBiz.yearly.value} annually versus {tlBiz.yearly.value} — and Otter Business allows {hours(otBiz.maxMeetingMinutes)} per conversation versus tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} recording limit on every plan.</p>
+  <p><strong>Choose tl;dv if you stay on a free plan, or if languages and privacy matter most.</strong> tl;dv Free records and transcribes without limit in {tldv.languages.value}, where Otter Basic stops at {otCaps.monthlyMinutes} minutes a month and 30 minutes per conversation. tl;dv is EU-hosted, and its privacy policy says customer content isn’t used to train AI.</p>
+  <p><strong>Caveats.</strong> Otter Pro caps conversations at 90 minutes, shorter than tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} limit, and Otter Business tops out at {otBiz.maxSeats} members. tl;dv Free keeps recordings for up to {tlCaps.retentionMonths} months, and its trial length was not shown on the pricing page, so we mark it unconfirmed.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Otter.ai if…</h3>
+  <p>you’ll pay for a plan and want the lowest per-user price, your meetings run past 3 hours (Business), you’re a student or teacher, or you need Salesforce/HubSpot sync for up to 5 users.</p>
+  <h3>Pick tl;dv if…</h3>
+  <p>you want a free plan you can use every day, you transcribe meetings in many languages, you want EU hosting and a no-AI-training commitment, or only some teammates need paid seats.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="otter">See Otter.ai plans</AffiliateLink>
+    <AffiliateLink tool="tldv" variant="secondary">See tl;dv plans</AffiliateLink>
+  </div>
+  <p>Comparing other options? See <a href="/otter-vs-fathom/">Otter vs Fathom</a>, <a href="/otter-vs-readai/">Otter vs Read.ai</a>, <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a> and <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {otter.checked}.</li>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    <li>Bot-free recording — Otter: <a href={OT_DESKTOP} rel="nofollow noopener">{OT_DESKTOP}</a>; tl;dv: <a href={TL_DESKTOP} rel="nofollow noopener">{TL_DESKTOP}</a> and <a href={TL_DESKTOP_HELP} rel="nofollow noopener">{TL_DESKTOP_HELP}</a> — read 2026-12-09.</li>
+    <li>AI training and privacy — Otter: <a href={OT_SECURITY} rel="nofollow noopener">{OT_SECURITY}</a>; tl;dv: <a href={TL_PRIVACY} rel="nofollow noopener">{TL_PRIVACY}</a> — read 2026-12-09.</li>
+    <li>Prices are USD list prices read in a browser; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
+  </ul>
+</ArticleLayout>

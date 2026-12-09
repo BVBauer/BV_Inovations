@@ -99,6 +99,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['fireflies', 'fathom', 'tldv', 'otter', 'readai'],
   },
   {
+    slug: 'otter-vs-tldv',
+    title: 'Otter vs tl;dv: Pricing, Features & Which Is Better (2026)',
+    description: 'Otter.ai and tl;dv compared on plan prices, free-plan limits, recording caps, languages, bot-free recording and AI training.',
+    date: '2026-12-09',
+    type: 'vs',
+    tools: ['otter', 'tldv'],
+  },
+  {
     slug: 'tools/meeting-roi-calculator',
     title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
     description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',
