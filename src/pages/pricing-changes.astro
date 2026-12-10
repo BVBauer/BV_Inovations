@@ -1,7 +1,7 @@
 ---
 /**
  * Public price change log. Shows readers only before/after figures (vendor, plan, old price, new price, date).
- * Entries are hand-listed from the dated re-check records in src/data/tools.ts (VERIFIED_UPDATES_DEC6, _DEC7, _DEC8 and _DEC9);
+ * Entries are hand-listed from the dated re-check records in src/data/tools.ts (VERIFIED_UPDATES_DEC6, _DEC7, _DEC8, _DEC9 and _DEC10);
  * internal audit wording in those records is deliberately NOT rendered. Never add an entry that is not recorded.
  * When a re-check finds a changed price, add a row to CHANGES. Re-checks that found no price change need no row:
  * they are covered by the "last pricing check" date (CHECKED).
@@ -16,8 +16,8 @@ type Change = { date: string; tool: string; plan: string; oldPrice: string; newP
 const CHANGES: Change[] = [
   { date: '2026-12-07', tool: 'otter', plan: 'Pro (billed annually)', oldPrice: '$4.17/user/mo (first-year promo, shown 2026-12-06)', newPrice: '$8.33/user/mo (regular annual price)', note: 'The first-year promotion was no longer shown on the pricing page.' },
 ];
-/** Dated re-checks (VERIFIED_UPDATES_DEC7, _DEC8, _DEC9 in tools.ts). Add each new re-check date here. */
-const RECHECKS = ['2026-12-07', '2026-12-08', '2026-12-09'];
+/** Dated re-checks (VERIFIED_UPDATES_DEC7, _DEC8, _DEC9, _DEC10 in tools.ts). Add each new re-check date here. */
+const RECHECKS = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'];
 const NAME: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.id, t.name]));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Price change log', href: '/pricing-changes/' }];
 const title = 'AI Note-Taker Price Change Log (2026)';

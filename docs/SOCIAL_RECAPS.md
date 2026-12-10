@@ -237,3 +237,43 @@ Always confirm prices on the vendor's page before buying.
 
 Full comparison, with sources and check dates: https://www.sightplainreviews.com/otter-vs-tldv/
 
+
+## Best Fathom Alternatives for Agencies (2026) — 2026-12-10
+
+Running an agency on Fathom? Fathom is strong (unlimited recordings, storage and meeting length on every plan), so most agencies leave for narrower reasons: the 2-user minimum on Team ($15 per user billed annually), seat costs across a changing team, client calls in other languages, and recordings clients send over. We read all five pricing pages in a browser on December 10, 2026.
+
+**Fireflies.ai (our pick).** Pro is $10 per seat billed annually ($18 monthly) with a 1-seat minimum, and it lists 100+ languages (most non-English ones in beta). The catch: a 2-hour recording limit and 8,000 minutes of storage per seat on Pro. Business ($19) removes the storage cap and adds Multi-language Mode.
+
+**tl;dv.** Only members on a paid plan count as seats, so freelancers can stay on Free in the same workspace. Free records and transcribes without limit in 100+ languages but keeps data up to 3 months. Pro is $18 annually with unlimited uploads.
+
+**Otter.ai.** Cheapest seat: Pro is $8.33 billed annually, but holds up to 5 members. Business ($19.99) holds 25 and imports 6,000 minutes of client files per user a month.
+
+**Read.ai.** Pro is $15 annually with 4-hour meetings, but every license must be on the same plan.
+
+**A 12-person agency, billed annually:** Fireflies Pro $120 a month, Read.ai Pro $180, Fathom Team $180, tl;dv Pro $216, Otter Business $239.88.
+
+**Who should pick which?** Most agencies: Fireflies. Lots of freelancers: tl;dv. Workshops past 4 hours or heavy storage needs: stay on Fathom.
+
+Always confirm prices on the vendor's page before buying.
+
+Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-fathom-alternatives-for-agencies/
+
+## Best tl;dv Alternatives for Customer Success Calls (2026) — 2026-12-10
+
+Customer success runs on account history: renewals, QBRs and escalations that reach back months. We read all five pricing pages in a browser on December 10, 2026, and compared call history, cross-call AI, CRM, HIPAA and cost per CSM.
+
+**The tl;dv limits.** tl;dv Free keeps data up to 3 months. Pro is $18 per seat billed annually ($29 monthly); its plan table (last itemized December 9) allowed 5 multi-meeting Ask AI queries. CRM field mapping starts at Business ($29), and HIPAA isn't listed.
+
+**Fathom (our pick).** Unlimited recordings, transcription and storage on every plan, including Free, with no meeting-length cap. Team is $15 per user billed annually with a 2-user minimum and a HIPAA BAA. Business ($25) adds unlimited CRM-connected users and CRM field sync. For 10 CSMs billed annually: $250 a month on Fathom Business versus $290 on tl;dv Business.
+
+**Read.ai.** Pro is $15 annually, names Salesforce and HubSpot among its premium integrations, allows 4-hour meetings and lists no AI usage caps. HIPAA needs Enterprise+ (5+ licenses), and there's no trial.
+
+**Fireflies.ai.** Cheapest seat: Pro is $10 annually, with 100+ languages. Recordings stop at 2 hours on Pro, and AI runs on credits.
+
+**Otter.ai.** Business ($19.99 annually) allows 4-hour conversations and 200 AI Chat queries a month, for up to 25 members. Its per-plan CRM-sync user counts couldn't be confirmed this week.
+
+**Who should pick which?** Most CS teams: Fathom. CRM named on the pricing page: Read.ai. Multilingual accounts on a budget: Fireflies. EU hosting: stay on tl;dv.
+
+Always confirm prices on the vendor's page before buying.
+
+Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-tldv-alternatives-for-customer-success/

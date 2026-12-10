@@ -107,6 +107,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['otter', 'tldv'],
   },
   {
+    slug: 'best-fathom-alternatives-for-agencies',
+    title: 'Best Fathom Alternatives for Agencies (2026)',
+    description: 'Fireflies.ai, tl;dv, Otter.ai and Read.ai compared for agencies leaving Fathom: seat cost, contractor seats, client-call languages, uploads and workshop length.',
+    date: '2026-12-10',
+    type: 'alt',
+    tools: ['fireflies', 'tldv', 'otter', 'readai', 'fathom'],
+  },
+  {
+    slug: 'best-tldv-alternatives-for-customer-success',
+    title: 'Best tl;dv Alternatives for Customer Success Calls (2026)',
+    description: 'Fathom, Read.ai, Fireflies.ai and Otter.ai compared for customer success teams leaving tl;dv: call history, cross-call AI, CRM, HIPAA and cost per CSM.',
+    date: '2026-12-10',
+    type: 'alt',
+    tools: ['fathom', 'readai', 'fireflies', 'otter', 'tldv'],
+  },
+  {
     slug: 'tools/meeting-roi-calculator',
     title: 'Meeting Notes ROI Calculator: AI Note-Taker Cost vs Time Saved (Free)',
     description: 'Free calculator: estimate hours and dollars saved by an AI note-taker and compare exact monthly seat costs for Fireflies.ai, Otter.ai, tl;dv and Fathom.',

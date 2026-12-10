@@ -2,7 +2,7 @@
 
 Tools: Fireflies.ai (`fireflies`), Otter.ai (`otter`), tl;dv (`tldv`), Fathom (`fathom`), Read.ai (`readai`).
 Formats: `X vs Y: Pricing, Features & Which Is Better (2026)` · `Best X Alternatives for [use case] (2026)` · `X Review: Honest Pros, Cons & Real Pricing`.
-Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #12/#13 is #14 Best Read.ai Alternatives for Remote Teams and #15 Best Fireflies Alternatives for Recruiters.
+Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). Next pair after #14/#15 is #16 Fireflies.ai Review and #17 Otter.ai Review. (#12/#13 went LIVE 2026-12-10: `/best-fathom-alternatives-for-agencies/`, `/best-tldv-alternatives-for-customer-success/`.)
 Publishing rule: verify vendor pricing in a browser first; add each live page to `src/data/articles.ts`.
 
 | # | Status | Title |
@@ -18,10 +18,10 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 9 | **LIVE** | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 10 | **LIVE** | Best Otter Alternatives for Sales Teams (2026) |
 | 11 | **LIVE** | Best Fireflies Alternatives for Small Teams (2026) |
-| 12 | **NEXT** | Best Fathom Alternatives for Agencies (2026) |
-| 13 | **NEXT** | Best tl;dv Alternatives for Customer Success Calls (2026) |
-| 14 | planned | Best Read.ai Alternatives for Remote Teams (2026) |
-| 15 | planned | Best Fireflies Alternatives for Recruiters (2026) |
+| 12 | **LIVE** | Best Fathom Alternatives for Agencies (2026) |
+| 13 | **LIVE** | Best tl;dv Alternatives for Customer Success Calls (2026) |
+| 14 | **NEXT** | Best Read.ai Alternatives for Remote Teams (2026) |
+| 15 | **NEXT** | Best Fireflies Alternatives for Recruiters (2026) |
 | 16 | planned | Fireflies.ai Review: Honest Pros, Cons & Real Pricing |
 | 17 | planned | Otter.ai Review: Honest Pros, Cons & Real Pricing |
 | 18 | planned | tl;dv Review: Honest Pros, Cons & Real Pricing |

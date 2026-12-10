@@ -41,7 +41,7 @@ const rows: Row[] = [
   { tool: fireflies, plan: ffPro, crm: crmItems(ffPro).join(', '), caveat: `The pricing page does not name which CRMs; recording limit of ${hours(ffPro.maxMeetingMinutes)}.` },
   { tool: fireflies, plan: ffBiz, crm: 'Same integrations as Pro, plus unlimited storage', caveat: `Recording limit of ${hours(ffBiz.maxMeetingMinutes)}.` },
   { tool: tldv, plan: tlBiz, crm: crmItems(tlBiz).join(', '), caveat: 'Salesforce and HubSpot are not named on the pricing page.' },
-  { tool: otter, plan: otBiz, crm: crmItems(otBiz).join(', '), caveat: `CRM sync covers only part of a ${REPS}-rep team; up to ${otBiz.maxSeats} members.` },
+  { tool: otter, plan: otBiz, crm: crmItems(otBiz).join(', '), caveat: `Per-plan CRM-sync user limit not confirmed (pricing-page reads conflicted on 2026-12-09 and 2026-12-10); up to ${otBiz.maxSeats} members.` },
 ];
 const costOf = (p: Plan, billing: 'annual' | 'monthly') => {
   const q = quotePlan(p, { teamSize: REPS, billing, meetingMinutes: 45 });
@@ -52,7 +52,7 @@ const costOf = (p: Plan, billing: 'annual' | 'monthly') => {
 const quickVerdict: QuickVerdictPicks = {
   overall: {
     tool: 'fathom',
-    reason: `Business (${faBiz.yearly.value} billed annually, ${faBiz.minSeats}-user minimum) gives every rep CRM sync: ${crmItems(faBiz).join(', ')}. Otter Business stops at 5 synced users.`,
+    reason: `Business (${faBiz.yearly.value} billed annually, ${faBiz.minSeats}-user minimum) gives every rep CRM sync: ${crmItems(faBiz).join(', ')}. Otter states per-plan CRM-sync user limits, and its counts could not be confirmed on the latest check.`,
   },
   free: {
     tool: 'fathom',
@@ -72,19 +72,19 @@ const q10 = (p: Plan) => quotePlan(p, { teamSize: REPS, billing: 'annual', meeti
 const faqs = [
   {
     q: 'What is the best Otter alternative for a sales team?',
-    a: `Fathom, for most teams of 2 or more reps. Fathom Business is ${faBiz.yearly.value} per month billed annually (${faBiz.monthly.value} monthly, ${faBiz.minSeats}-user minimum) and includes unlimited CRM-connected users, CRM field sync and Deal View. Otter syncs Salesforce/HubSpot for 1 user on Pro and 5 users on Business. Prices checked ${CHECKED_ON}.`,
+    a: `Fathom, for most teams of 2 or more reps. Fathom Business is ${faBiz.yearly.value} per month billed annually (${faBiz.monthly.value} monthly, ${faBiz.minSeats}-user minimum) and includes unlimited CRM-connected users, CRM field sync and Deal View. Otter syncs Salesforce/HubSpot with per-plan user limits (the counts on Otter’s pricing page read differently on 2026-12-09 and 2026-12-10, so we don’t quote a number). Prices checked ${CHECKED_ON}.`,
   },
   {
     q: 'Why not just upgrade to Otter Business?',
-    a: `Otter Business (${otBiz.yearly.value} billed annually, ${otBiz.monthly.value} billed monthly) syncs notes to Salesforce/HubSpot for 5 users and holds up to ${otBiz.maxSeats} workspace members. If more than 5 reps need CRM sync, the next step is Otter Enterprise, which is custom-priced; its SSO/SCIM needs a ${otEnt.minSeats}-user minimum license.`,
+    a: `Otter Business (${otBiz.yearly.value} billed annually, ${otBiz.monthly.value} billed monthly) integrates with Salesforce and HubSpot and holds up to ${otBiz.maxSeats} workspace members. Otter states per-plan CRM-sync user limits, but the counts we read conflicted between 2026-12-09 and 2026-12-10, so confirm on Otter’s pricing table how many reps can sync on Business before you upgrade. Beyond Business is custom-priced Enterprise; its SSO/SCIM needs a ${otEnt.minSeats}-user minimum license.`,
   },
   {
     q: `How much would a ${REPS}-rep team pay?`,
-    a: `Billed annually at regular prices: Fireflies Pro ${fmtUsd2(q10(ffPro).monthlyCost)} a month, Read.ai Pro ${fmtUsd2(q10(rdPro).monthlyCost)}, Otter Business ${fmtUsd2(q10(otBiz).monthlyCost)} (CRM sync for 5 of the 10), Fathom Business ${fmtUsd2(q10(faBiz).monthlyCost)} and tl;dv Business ${fmtUsd2(q10(tlBiz).monthlyCost)}. These are seats times the published per-seat price; taxes and add-ons are not included.`,
+    a: `Billed annually at regular prices: Fireflies Pro ${fmtUsd2(q10(ffPro).monthlyCost)} a month, Read.ai Pro ${fmtUsd2(q10(rdPro).monthlyCost)}, Otter Business ${fmtUsd2(q10(otBiz).monthlyCost)}, Fathom Business ${fmtUsd2(q10(faBiz).monthlyCost)} and tl;dv Business ${fmtUsd2(q10(tlBiz).monthlyCost)}. These are seats times the published per-seat price; taxes and add-ons are not included.`,
   },
   {
     q: 'Which Otter alternatives work with Salesforce and HubSpot?',
-    a: `Read.ai names Salesforce and HubSpot among its premium integrations from the Pro plan. Fathom describes CRM sync (up to 3 users per domain on Free, Premium and Team; unlimited users plus CRM field sync on Business) but the plan details we record do not name the CRMs, so check Fathom’s integrations page for your CRM. Fireflies offers CRM integrations from Pro per its pricing FAQ without naming them, and tl;dv lists CRM integrations and field mapping on Business without naming Salesforce or HubSpot.`,
+    a: `Read.ai names Salesforce and HubSpot among its premium integrations from the Pro plan. Fathom describes CRM sync (up to 3 users per domain on Free, Premium and Team; unlimited users plus CRM field sync on Business) but the plan details we record do not name the CRMs, so check Fathom’s integrations page for your CRM. Fireflies offers CRM integrations from Pro per its pricing FAQ without naming them, and tl;dv lists personal CRM integrations on Pro and CRM field mapping on Business without naming Salesforce or HubSpot.`,
   },
   {
     q: 'Is there a free option for sales reps?',
@@ -98,16 +98,16 @@ const faqs = [
 ---
 <ArticleLayout
   title="Best Otter Alternatives for Sales Teams (2026)"
-  description="Otter caps Salesforce/HubSpot sync at 5 users on Business. We compare Fathom, Read.ai, Fireflies.ai and tl;dv for sales teams on CRM sync, seat rules and real per-rep cost, using figures from each vendor’s pricing page."
+  description="Otter limits Salesforce/HubSpot sync by plan and caps Business at 25 members. We compare Fathom, Read.ai, Fireflies.ai and tl;dv for sales teams on CRM sync, seat rules and real per-rep cost, using figures from each vendor’s pricing page."
   slug="best-otter-alternatives-for-sales-teams"
   type="alternatives"
   tools={['fathom', 'readai', 'fireflies', 'tldv', 'otter']}
   datePublished="2026-12-09"
-  dateModified="2026-12-09"
+  dateModified="2026-12-10"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Otter.ai is a solid note-taker, but sales teams hit one limit fast: Otter syncs notes to Salesforce or HubSpot for 1 user on Pro and 5 users on Business, and Business tops out at {otBiz.maxSeats} members. This roundup looks at four alternatives strictly through a sales lens — who gets CRM sync, which CRMs are named, seat minimums and caps, and what a {REPS}-rep team actually pays. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-09">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
+  <p>Otter.ai is a solid note-taker, but sales teams hit limits fast: Otter’s Salesforce and HubSpot sync comes with per-plan user limits (the counts on its pricing page read differently on 2026-12-09 and 2026-12-10, so confirm them before you buy), and Business tops out at {otBiz.maxSeats} members. This roundup looks at four alternatives strictly through a sales lens — who gets CRM sync, which CRMs are named, seat minimums and caps, and what a {REPS}-rep team actually pays. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-09">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
 
   <h2>The short list</h2>
   <ul>
@@ -240,7 +240,7 @@ const faqs = [
   <p><strong>Most sales teams should look at Fathom first.</strong> It is the only alternative here whose pricing page removes the cap on CRM-connected users (Business, {price(faBiz.yearly.value)} per user billed annually, {faBiz.minSeats}-user minimum), and its Free plan lets up to 3 users per domain test CRM sync before anyone pays. Teams leaving Gong get an extra reason to try it.</p>
   <p><strong>Pick Read.ai for the lowest price with Salesforce and HubSpot named.</strong> Pro at {price(rdPro.yearly.value)} per seat billed annually is cheaper than Fathom Business, but its pricing page doesn’t state how many users can sync, and it offers no trial or refunds — test on Free first.</p>
   <p><strong>Pick Fireflies.ai if budget rules</strong> and you can confirm your CRM is supported: Pro is the cheapest seat here. <strong>Pick tl;dv</strong> if you want CRM field mapping with EU hosting and only some reps need paid seats.</p>
-  <p><strong>Stay on Otter</strong> if 5 or fewer reps need CRM sync and the team stays under {otBiz.maxSeats} members: Business at {price(otBiz.yearly.value)} billed annually is competitive for that shape of team.</p>
+  <p><strong>Stay on Otter</strong> if Otter’s pricing table confirms enough CRM-sync users for your reps and the team stays under {otBiz.maxSeats} members: Business at {price(otBiz.yearly.value)} billed annually is competitive for that shape of team.</p>
   <div class="flex flex-wrap gap-2">
     <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
     <AffiliateLink tool="readai" variant="secondary">See Read.ai plans</AffiliateLink>

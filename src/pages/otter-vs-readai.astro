@@ -76,7 +76,7 @@ const faqs = [
   type="comparison"
   tools={['otter', 'readai']}
   datePublished="2026-12-06"
-  dateModified="2026-12-08"
+  dateModified="2026-12-10"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
@@ -132,7 +132,7 @@ const faqs = [
     cons={[
       `Tight free plan: ${otCaps.monthlyMinutes} minutes a month, ${otCaps.maxMeetingMinutes} minutes per conversation, ${otCaps.conversationsKept} most recent conversations.`,
       `Pro caps conversations at ${otPro.maxMeetingMinutes} minutes and 1,200 minutes a month, versus ${(rdPro.maxMeetingMinutes ?? 0) / 60} hours on Read.ai Pro.`,
-      `CRM sync is limited to 1 user on Pro and 5 on Business; Business tops out at ${otBiz.maxSeats} members.`,
+      `Salesforce/HubSpot sync has per-plan user limits (counts not confirmed); Business tops out at ${otBiz.maxSeats} members.`,
       `HIPAA is an Enterprise add-on, and Enterprise needs a ${otEnt.minSeats}-user minimum license.`,
     ]}
   />

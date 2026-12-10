@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: 'Which is better for CRM sync?',
-    a: `Fathom Free syncs to a CRM for up to 3 users per domain, and Fathom Business allows unlimited CRM-connected users with CRM field sync and Deal View. Otter offers Salesforce, HubSpot and Zapier from Pro, with Salesforce/HubSpot sync for 1 user on Pro and 5 users on Business.`,
+    a: `Fathom Free syncs to a CRM for up to 3 users per domain, and Fathom Business allows unlimited CRM-connected users with CRM field sync and Deal View. Otter offers Salesforce, HubSpot and Zapier from Pro, with per-plan user limits (the counts on Otter’s pricing page read differently on 2026-12-09 and 2026-12-10, so we don’t quote a number).`,
   },
   {
     q: 'Does either offer a free trial or a student discount?',
@@ -77,7 +77,7 @@ const faqs = [
   type="comparison"
   tools={['otter', 'fathom']}
   datePublished="2026-12-06"
-  dateModified="2026-12-08"
+  dateModified="2026-12-10"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
@@ -121,7 +121,7 @@ const faqs = [
     cons={[
       `Tight free plan: ${otCaps.monthlyMinutes} minutes a month, ${fmtMinutes(otCaps.maxMeetingMinutes as number)} per conversation, ${otCaps.conversationsKept} most recent conversations.`,
       'Free trial: none (Basic is the free-forever way to try it).',
-      `CRM sync limited to 1 user on Pro and 5 on Business; Business tops out at ${otBiz.maxSeats} members.`,
+      `Salesforce/HubSpot sync has per-plan user limits (counts not confirmed); Business tops out at ${otBiz.maxSeats} members.`,
       `HIPAA is an Enterprise add-on, and Enterprise SSO/SCIM needs a ${otEnt.minSeats}-user minimum license.`,
     ]}
   />
@@ -148,7 +148,7 @@ const faqs = [
 
   <h2>Who should pick which?</h2>
   <h3>Pick Fathom if…</h3>
-  <p>you want a free plan you can use daily, you’re a team of 2+ that needs a HIPAA BAA without an enterprise contract, or your sales team needs CRM sync for more than 5 users.</p>
+  <p>you want a free plan you can use daily, you’re a team of 2+ that needs a HIPAA BAA without an enterprise contract, or your sales team needs a pricing page that states unlimited CRM-connected users (Fathom Business).</p>
   <h3>Pick Otter.ai if…</h3>
   <p>you’re a student or teacher, you pay monthly for one person, you need a confirmed 4-hour per-conversation limit, or you want a published language list.</p>
   <p>Check each vendor’s published plans directly:</p>
