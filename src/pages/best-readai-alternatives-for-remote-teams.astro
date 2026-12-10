@@ -1,0 +1,245 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { toolById, planOf, show, checkDatesText, type Tool, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const readai = toolById('readai');
+const fathom = toolById('fathom');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const otter = toolById('otter');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const faTeam = planOf(fathom, 'Team');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlPro = planOf(tldv, 'Pro');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const ALL = [fathom, fireflies, tldv, otter, readai];
+const CHECKED_ON = checkDatesText(ALL);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const hours = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const lang = (t: Tool) => t.languages.value?.split(' (')[0] ?? 'Not confirmed';
+const rdCaps = readai.freeCaps!;
+const tlCaps = tldv.freeCaps!;
+const otCaps = otter.freeCaps!;
+const ffCaps = fireflies.freeCaps!;
+const faCaps = fathom.freeCaps!;
+
+// Remote-team sizes. Regular prices only (no promos), via the tested calculator math.
+const SIZES = [5, 15] as const;
+const MEETING = 60;
+const rows: { tool: Tool; plan: Plan; note: string }[] = [
+  { tool: readai, plan: rdPro, note: `For reference: ${hours(rdPro.maxMeetingMinutes)} per meeting, unlimited storage, ${lang(readai)}.` },
+  { tool: fathom, plan: faTeam, note: `Minimum ${faTeam.minSeats} users; no meeting-length cap; unlimited storage; HIPAA BAA.` },
+  { tool: fireflies, plan: ffPro, note: `${hours(ffPro.maxMeetingMinutes)} recording limit; 8,000 minutes of storage per seat; ${lang(fireflies)}.` },
+  { tool: fireflies, plan: ffBiz, note: `${hours(ffBiz.maxMeetingMinutes)} recording limit; unlimited storage.` },
+  { tool: tldv, plan: tlPro, note: `${hours(tlPro.maxMeetingMinutes)} recording limit on every plan; ${lang(tldv)}.` },
+  { tool: otter, plan: otPro, note: `Up to ${otPro.maxSeats} members; ${hours(otPro.maxMeetingMinutes)} per conversation; ${lang(otter)}.` },
+  { tool: otter, plan: otBiz, note: `Up to ${otBiz.maxSeats} members; ${hours(otBiz.maxMeetingMinutes)} per conversation.` },
+];
+const q = (p: Plan, n: number, billing: 'annual' | 'monthly' = 'annual') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = q(p, n, billing);
+  if (!r) return 'Not confirmed';
+  return `${fmtUsd2(r.monthlyCost)}/mo${r.exceedsMaxSeats ? ' (over member cap)' : ''}`;
+};
+const mo = (p: Plan, n: number) => fmtUsd2(q(p, n)!.monthlyCost);
+
+// Quick Verdict — must agree with "Our verdict" below (Fathom overall; tl;dv free; Fireflies for larger teams on a budget; Otter Pro for teams of 5 or fewer).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `No meeting-length cap and unlimited storage on every plan, ${lang(fathom)}, and Team is ${price(faTeam.yearly.value)} per user billed annually, the same as Read.ai Pro (${price(rdPro.yearly.value)}), which stops at ${hours(rdPro.maxMeetingMinutes)} per meeting.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `tl;dv Free records and transcribes without a meeting count, in ${lang(tldv)}, up to ${hours(tlCaps.maxMeetingMinutes as number)} per meeting; Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month at up to ${hours(rdCaps.maxMeetingMinutes as number)}.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `For ${SIZES[1]} people billed annually, Fireflies Pro is ${mo(ffPro, SIZES[1])} a month versus ${mo(rdPro, SIZES[1])} for Read.ai Pro, with ${lang(fireflies)} for distributed teams.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Team of ${otPro.maxSeats} or fewer, mostly English? Otter Pro is ${price(otPro.yearly.value)} per user billed annually, the lowest seat price here, with ${hours(otPro.maxMeetingMinutes)} per conversation.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'What is the best Read.ai alternative for remote teams?',
+    a: `Fathom, for most remote teams. Every Fathom plan, including Free, has unlimited recordings, transcription and storage with no meeting-length cap, so long all-hands and workshops are covered. Team is ${price(faTeam.yearly.value)} per user billed annually (${price(faTeam.monthly.value)} monthly, ${faTeam.minSeats}-user minimum), the same annual seat price as Read.ai Pro. Prices checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which alternative supports the most languages?',
+    a: `Fireflies.ai and tl;dv each list ${lang(fireflies)} (Fireflies marks languages other than its main ones as beta). Fathom lists ${lang(fathom)}, Read.ai lists ${lang(readai)}, and Otter.ai lists ${lang(otter)}.`,
+  },
+  {
+    q: 'Which tools handle meetings longer than 4 hours?',
+    a: `Fathom has no meeting-length cap on any plan. Read.ai allows ${hours(rdPro.maxMeetingMinutes)} on Pro and Enterprise and 8 hours on Enterprise+. Fireflies stops at ${hours(ffPro.maxMeetingMinutes)} on Free and Pro and ${hours(ffBiz.maxMeetingMinutes)} on Business, tl;dv at ${hours(tlPro.maxMeetingMinutes)} on every plan, and Otter at ${hours(otBiz.maxMeetingMinutes)} on Business.`,
+  },
+  {
+    q: 'Is there a free Read.ai alternative?',
+    a: `Yes. ${show(fathom.freeTier)}. ${show(tldv.freeTier)}. ${show(fireflies.freeTier)}. ${show(otter.freeTier)}. For comparison, Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month with a ${hours(rdCaps.maxMeetingMinutes as number)} maximum.`,
+  },
+  {
+    q: `What would a ${SIZES[1]}-person remote team pay?`,
+    a: `Billed annually at regular prices: Fireflies Pro ${mo(ffPro, SIZES[1])} a month, Fathom Team ${mo(faTeam, SIZES[1])}, Read.ai Pro ${mo(rdPro, SIZES[1])}, tl;dv Pro ${mo(tlPro, SIZES[1])} and Otter Business ${mo(otBiz, SIZES[1])} (Otter Pro holds up to ${otPro.maxSeats} members). These are seats times the published per-seat price; taxes and add-ons are not included.`,
+  },
+];
+---
+<ArticleLayout
+  title="Best Read.ai Alternatives for Remote Teams (2026)"
+  description={`Fathom, Fireflies.ai, tl;dv and Otter.ai vs Read.ai for remote teams: languages, meeting-length caps, free plans and cost per seat.`}
+  slug="best-readai-alternatives-for-remote-teams"
+  type="alternatives"
+  tools={['fathom', 'fireflies', 'tldv', 'otter', 'readai']}
+  datePublished="2026-12-10"
+  dateModified="2026-12-10"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Read.ai is built around meeting reports and analytics, and its paid plans list unlimited storage and no AI usage caps. Remote teams tend to push on different limits: meetings across many time zones and languages, long workshops and all-hands, and a free plan that a whole distributed team can try. Read.ai Free allows {rdCaps.meetingsPerMonth} meetings a month with a {hours(rdCaps.maxMeetingMinutes as number)} maximum, Pro ({price(rdPro.yearly.value)} per seat billed annually, {price(rdPro.monthly.value)} monthly) stops at {hours(rdPro.maxMeetingMinutes)} per meeting, and the pricing FAQ says it does not offer refunds. This roundup compares four alternatives on those points. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-10">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
+
+  <h2>The short list</h2>
+  <ul>
+    <li><strong>Fathom</strong> — best for most remote teams: no meeting-length cap and unlimited storage on every plan, {lang(fathom)}, and Team at {price(faTeam.yearly.value)} per user billed annually.</li>
+    <li><strong>tl;dv</strong> — the best free plan for distributed teams: unlimited recordings and transcription in {lang(tldv)}, up to {hours(tlCaps.maxMeetingMinutes as number)} per meeting (Free keeps data up to {tlCaps.retentionMonths} months).</li>
+    <li><strong>Fireflies.ai</strong> — the budget pick for larger multilingual teams: Pro at {price(ffPro.yearly.value)} per seat billed annually, {lang(fireflies)}.</li>
+    <li><strong>Otter.ai</strong> — the lowest seat price for small teams: Pro at {price(otPro.yearly.value)} per user billed annually, for up to {otPro.maxSeats} members.</li>
+  </ul>
+
+  <h2>Languages and meeting length</h2>
+  <p>Distributed teams often meet in more than one language and run long sessions across time zones. Here is what each vendor lists.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Languages and meeting-length limits by tool</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Languages</th><th scope="col" class="px-3 py-2">Meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[readai, fathom, fireflies, tldv, otter].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.languages)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom is the only tool here with no meeting-length cap on any plan. For the widest language coverage, Fireflies.ai and tl;dv each list {lang(fireflies)}. Otter.ai lists {lang(otter)}, the fewest of the five.</p>
+
+  <h2>Free plans for trying it across the team</h2>
+  <p>Check your own meeting load against each free plan with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <ul>
+    <li><strong>Fathom:</strong> {show(fathom.freeTier)}. {faCaps.extraNotes?.[0]}</li>
+    <li><strong>tl;dv:</strong> {show(tldv.freeTier)}.</li>
+    <li><strong>Fireflies.ai:</strong> {show(fireflies.freeTier)}.</li>
+    <li><strong>Otter.ai:</strong> {show(otter.freeTier)}.</li>
+    <li><strong>Read.ai (for reference):</strong> {show(readai.freeTier)}.</li>
+  </ul>
+
+  <h2>What a remote team pays per month</h2>
+  <p>Seats multiplied by the published per-seat price at regular prices (no promotions), with seat minimums and member caps applied, for teams of {SIZES[0]} and {SIZES[1]}. Read.ai Pro is included as the baseline. Run your own numbers in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[52rem] text-left text-sm">
+      <caption class="sr-only">Monthly cost for teams of {SIZES[0]} and {SIZES[1]} by plan</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Per seat (annual / monthly)</th><th scope="col" class="px-3 py-2">{SIZES[0]} people, annual</th><th scope="col" class="px-3 py-2">{SIZES[1]} people, annual</th><th scope="col" class="px-3 py-2">{SIZES[1]} people, monthly</th><th scope="col" class="px-3 py-2">Notes</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {rows.map((r) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={r.tool.id} name={r.tool.name} />{r.tool.name} {r.plan.name}</span></th>
+            <td class="px-3 py-3">{price(r.plan.yearly.value)} / {price(r.plan.monthly.value)}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, SIZES[0], 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, SIZES[1], 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, SIZES[1], 'monthly')}</td>
+            <td class="px-3 py-3 text-slate-600">{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Otter’s monthly Business figure is the {price(otBiz.monthly.value)} list price; a “20% off for 3 months” promotion was shown on the latest check and is not used here. Read.ai Enterprise ({price(rdEnt.yearly.value)} billed annually) adds audio and video playback and video highlights.</p>
+
+  <h2>All five side by side</h2>
+  <ComparisonMatrix tools={ALL} id="side-by-side" heading="Read.ai alternatives comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best for remote teams' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan tables for each alternative, then Read.ai for reference. Prices are USD per seat; check dates are shown under each table.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={fireflies} />
+  <PricingTable tool={tldv} />
+  <PricingTable tool={otter} />
+  <PricingTable tool={readai} />
+
+  <h2>Pros and cons for remote teams</h2>
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'No meeting-length cap and unlimited storage on every plan, including Free.',
+      `Team at ${price(faTeam.yearly.value)} per user billed annually includes a HIPAA BAA.`,
+      `${lang(fathom)}.`,
+    ]}
+    cons={[
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      'Free limits Ask Fathom to 10 queries a month and custom summary templates to 5 calls a month.',
+    ]}
+  />
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `Free plan: unlimited recordings and transcription in ${lang(tldv)}.`,
+      `Pro at ${price(tlPro.yearly.value)} billed annually adds unlimited AI notes, uploads and storage.`,
+    ]}
+    cons={[
+      `${hours(tlPro.maxMeetingMinutes)} recording limit on every plan.`,
+      `Free keeps data up to ${tlCaps.retentionMonths} months and writes AI notes for ${tlCaps.aiNotesMeetings} meetings.`,
+    ]}
+  />
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      `Pro at ${price(ffPro.yearly.value)} per seat billed annually (${price(ffPro.monthly.value)} monthly), 1-seat minimum.`,
+      `${lang(fireflies)}; SOC 2 Type II and GDPR on all plans.`,
+    ]}
+    cons={[
+      `Recordings stop at ${hours(ffPro.maxMeetingMinutes)} on Free and Pro (${hours(ffBiz.maxMeetingMinutes)} on Business).`,
+      `Free stores ${ffCaps.storageMinutes} minutes per team; AI is metered in credits.`,
+    ]}
+  />
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Lowest seat price here: Pro at ${price(otPro.yearly.value)} per user billed annually.`,
+      `${hours(otBiz.maxMeetingMinutes)} per conversation on Business.`,
+    ]}
+    cons={[
+      `Pro holds up to ${otPro.maxSeats} members and allows ${hours(otPro.maxMeetingMinutes)} per conversation.`,
+      `${lang(otter)}, the fewest here; Basic (free) allows ${otCaps.monthlyMinutes} minutes per user a month.`,
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>Fathom is the best Read.ai alternative for most remote teams.</strong> It removes the meeting-length cap entirely, keeps every recording on every plan, and its Team plan costs the same per seat as Read.ai Pro billed annually ({price(faTeam.yearly.value)}). The trade-off is a {faTeam.minSeats}-user minimum on Team.</p>
+  <p><strong>Pick tl;dv</strong> if you want the whole team on a free plan first, with {lang(tldv)}, and can live with a {hours(tlPro.maxMeetingMinutes)} limit. <strong>Pick Fireflies.ai</strong> for larger multilingual teams on a budget ({mo(ffPro, SIZES[1])} a month for {SIZES[1]} people billed annually). <strong>Pick Otter.ai Pro</strong> if your team is {otPro.maxSeats} people or fewer and mostly meets in English. <strong>Stay on Read.ai</strong> if its meeting reports and analytics are why you bought it, or if you need 8-hour meetings with HIPAA on Enterprise+.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="tldv" variant="secondary">See tl;dv plans</AffiliateLink>
+    <AffiliateLink tool="fireflies" variant="secondary">See Fireflies.ai plans</AffiliateLink>
+    <AffiliateLink tool="otter" variant="secondary">See Otter.ai plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools directly? See <a href="/fathom-vs-readai/">Fathom vs Read.ai</a>, <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>, <a href="/tldv-vs-readai/">tl;dv vs Read.ai</a> and <a href="/otter-vs-readai/">Otter vs Read.ai</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ALL.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read from each vendor’s official pricing page (some details were confirmed by the site owner on 2026-12-06 and are noted as such). Team costs are seats × published per-seat price with seat minimums applied, computed with the same tested math as our calculators. Promotions are never used as the regular price. “Not confirmed” means the vendor page didn’t show it. The remote-team framing (team sizes, languages, long sessions) is our editorial angle, not a vendor claim.</li>
+  </ul>
+</ArticleLayout>

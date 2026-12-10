@@ -138,6 +138,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'tool',
     tools: [],
   },
+  {
+    slug: 'best-readai-alternatives-for-remote-teams',
+    title: 'Best Read.ai Alternatives for Remote Teams (2026)',
+    description: 'Fathom, Fireflies.ai, tl;dv and Otter.ai compared for remote teams on languages, meeting-length caps, free plans and cost per seat.',
+    date: '2026-12-10',
+    type: 'alt',
+    tools: ['readai', 'fathom', 'fireflies', 'tldv', 'otter'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>
