@@ -1,0 +1,292 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { toolById, planOf, show, checkDatesText, ATS_INTEGRATIONS, type Tool, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const fathom = toolById('fathom');
+const otter = toolById('otter');
+const readai = toolById('readai');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const rdPro = planOf(readai, 'Pro');
+const ALL = [tldv, fathom, otter, readai, fireflies];
+const CHECKED_ON = checkDatesText(ALL);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const hours = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const ffCaps = fireflies.freeCaps!;
+const otCaps = otter.freeCaps!;
+const tlCaps = tldv.freeCaps!;
+const rdCaps = readai.freeCaps!;
+const ats = (id: string) => ATS_INTEGRATIONS[id];
+const atsText = (id: string) => ats(id).value ?? 'None named on the integrations page (not confirmed)';
+
+// Phone-screen illustration: a recruiter running SCREENS screens of SCREEN minutes in a month.
+const SCREEN = 30; // minutes
+const SCREENS = 40; // per month
+const SCREEN_MINUTES = SCREEN * SCREENS;
+const ffFreeScreens = Math.floor((ffCaps.storageMinutes ?? 0) / SCREEN);
+const otFreeScreens = Math.floor((otCaps.monthlyMinutes ?? 0) / SCREEN);
+const otProMonthly = 1200; // mirrors the verified Otter Pro string "1,200 minutes per user a month"
+if (!otPro.includes.some((i) => i.startsWith('1,200 minutes per user a month'))) throw new Error('Otter Pro monthly minutes changed in tools.ts; update otProMonthly.');
+const INTERVIEW = 60; // minutes, a typical hiring-manager or panel interview
+
+// Cost per recruiter team: regular prices via the tested calculator math (seat minimums applied; promotions never used).
+const TEAM = 5;
+const q = (p: Plan, n: number, billing: 'annual' | 'monthly' = 'annual') => quotePlan(p, { teamSize: n, billing, meetingMinutes: INTERVIEW })!;
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = quotePlan(p, { teamSize: n, billing, meetingMinutes: INTERVIEW });
+  if (!r) return 'Not confirmed';
+  return `${fmtUsd2(r.monthlyCost)}/mo${r.minSeatsApplied ? ` (${r.seats}-seat minimum)` : ''}${r.exceedsMaxSeats ? ' (over member cap)' : ''}`;
+};
+const rows: { tool: Tool; plan: Plan; note: string }[] = [
+  { tool: tldv, plan: tlPro, note: `Greenhouse integration (plan not stated); ${hours(tlPro.maxMeetingMinutes)} recording limit; unlimited storage.` },
+  { tool: tldv, plan: tlBiz, note: `Adds CRM field mapping, playbooks and unlimited Ask AI.` },
+  { tool: fathom, plan: faPrem, note: `Individual plan; no meeting-length cap; unlimited storage. No ATS named.` },
+  { tool: fathom, plan: faTeam, note: `Minimum ${faTeam.minSeats} users; no meeting-length cap. No ATS named.` },
+  { tool: otter, plan: otPro, note: `Up to ${otPro.maxSeats} members; ${hours(otPro.maxMeetingMinutes)} per conversation; 1,200 minutes per user a month.` },
+  { tool: otter, plan: otBiz, note: `Up to ${otBiz.maxSeats} members; ${hours(otBiz.maxMeetingMinutes)} per conversation.` },
+  { tool: readai, plan: rdPro, note: `${hours(rdPro.maxMeetingMinutes)} per meeting; every license on the same plan. No ATS named.` },
+  { tool: fireflies, plan: ffPro, note: `For reference: 8 ATS integrations named; ${hours(ffPro.maxMeetingMinutes)} recording limit.` },
+  { tool: fireflies, plan: ffBiz, note: `For reference: unlimited storage; ${hours(ffBiz.maxMeetingMinutes)} recording limit.` },
+];
+
+// Quick Verdict — must agree with "Our verdict" below (tl;dv overall for Greenhouse teams; Fathom free; Fathom Team for teams without ATS sync; stay on Fireflies for other ATSs).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'tldv',
+    reason: `The only alternative here with a named ATS integration (Greenhouse), plus unlimited recordings and transcription in 100+ languages on Free. Pro is ${price(tlPro.yearly.value)} per seat billed annually.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free has unlimited recordings, transcription and storage with no meeting-length cap, so ${SCREENS} ${SCREEN}-minute screens a month hit no limit. Fireflies Free stores ${ffCaps.storageMinutes} minutes in total, about ${ffFreeScreens} screens.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `For ${TEAM} recruiters billed annually, Fathom Team is ${fmtUsd2(q(faTeam, TEAM).monthlyCost)} a month versus ${fmtUsd2(q(tlPro, TEAM).monthlyCost)} for tl;dv Pro and ${fmtUsd2(q(ffBiz, TEAM).monthlyCost)} for Fireflies Business, with no length cap. No ATS integration is named, so notes move by copy or export.`,
+  },
+  note: {
+    tool: 'fireflies',
+    text: `On Lever, Ashby, Workable, Gem or another ATS besides Greenhouse? Fireflies names 8 ATS integrations and no alternative here comes close, so staying on Fireflies may be the right call.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'What is the best Fireflies alternative for recruiters?',
+    a: `tl;dv, if your team uses Greenhouse: it is the only alternative here whose integrations page names an ATS (Greenhouse, with summaries, feedback and recording links pushed to the candidate). Pro is ${price(tlPro.yearly.value)} per seat per month billed annually (${price(tlPro.monthly.value)} monthly). If you do not need ATS sync, Fathom is the better value: unlimited recordings and storage with no meeting-length cap, and Team is ${price(faTeam.yearly.value)} per user billed annually (${faTeam.minSeats}-user minimum). Prices checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which AI notetakers integrate with Greenhouse or other applicant tracking systems?',
+    a: `On their official integrations pages (fetched 2026-12-11), Fireflies.ai names 8 ATS integrations: ${atsText('fireflies').split(' (')[0]}. tl;dv names Greenhouse. Fathom, Otter.ai and Read.ai did not name an ATS integration on the pages we fetched, so treat ATS sync as not confirmed for them. None of these pages states which plan unlocks the ATS integration.`,
+  },
+  {
+    q: 'Can a recruiter run phone screens on a free plan?',
+    a: `Only Fathom Free has no recording, storage or length cap. At ${SCREENS} screens of ${SCREEN} minutes a month (${SCREEN_MINUTES.toLocaleString('en-US')} minutes): Otter Basic allows ${otCaps.monthlyMinutes} minutes a month (about ${otFreeScreens} screens) and ${hours(otCaps.maxMeetingMinutes as number)} per conversation; Read.ai Free allows ${rdCaps.meetingsPerMonth} meetings a month; tl;dv Free records without limit but writes AI notes for ${tlCaps.aiNotesMeetings} meetings and keeps data up to ${tlCaps.retentionMonths} months; Fireflies Free stores ${ffCaps.storageMinutes} minutes in total (about ${ffFreeScreens} screens).`,
+  },
+  {
+    q: 'Which tool handles long hiring-manager or panel interviews?',
+    a: `Fathom has no meeting-length cap on any plan. Read.ai Pro allows ${hours(rdPro.maxMeetingMinutes)} per meeting, tl;dv ${hours(tlPro.maxMeetingMinutes)} on every plan, Fireflies Pro ${hours(ffPro.maxMeetingMinutes)} (${hours(ffBiz.maxMeetingMinutes)} on Business) and Otter Pro ${hours(otPro.maxMeetingMinutes)} per conversation (${hours(otBiz.maxMeetingMinutes)} on Business).`,
+  },
+  {
+    q: 'Which notetaker is best for interviewing candidates in other languages?',
+    a: `Fireflies.ai and tl;dv both list 100+ languages. Fathom lists ${show(fathom.languages).split(' (')[0]}, Read.ai ${show(readai.languages).split(' (')[0]} and Otter.ai ${show(otter.languages)}. For international hiring, tl;dv is the alternative that keeps Fireflies’ language range.`,
+  },
+  {
+    q: `How much does a ${TEAM}-recruiter team pay per month?`,
+    a: `Billed annually at regular prices: Otter Pro ${fmtUsd2(q(otPro, TEAM).monthlyCost)}, Fireflies Pro ${fmtUsd2(q(ffPro, TEAM).monthlyCost)}, Fathom Team ${fmtUsd2(q(faTeam, TEAM).monthlyCost)}, Read.ai Pro ${fmtUsd2(q(rdPro, TEAM).monthlyCost)}, tl;dv Pro ${fmtUsd2(q(tlPro, TEAM).monthlyCost)} and tl;dv Business ${fmtUsd2(q(tlBiz, TEAM).monthlyCost)}. Otter Pro stops at ${hours(otPro.maxMeetingMinutes)} per conversation and ${otPro.maxSeats} members.`,
+  },
+];
+---
+<ArticleLayout
+  title="Best Fireflies Alternatives for Recruiters (2026)"
+  description={`Recruiters need ATS sync, room for dozens of phone screens and long panel interviews. We compare tl;dv, Fathom, Otter.ai and Read.ai with Fireflies on ATS integrations, free-plan caps, interview length, languages and cost per recruiter.`}
+  slug="best-fireflies-alternatives-for-recruiters"
+  type="alternatives"
+  tools={['tldv', 'fathom', 'otter', 'readai', 'fireflies']}
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Recruiting is a hard workload for a meeting notetaker: dozens of short phone screens a week, longer hiring-manager and panel interviews, candidates in more than one language, and notes that need to land on the candidate’s record in your applicant tracking system (ATS). Fireflies.ai is already strong here, so this roundup is honest about when switching makes sense. We compare four alternatives on ATS integrations, free-plan caps for screen volume, interview length, languages and cost per recruiter. Prices come from each vendor’s official pricing page, checked <time datetime="2026-12-11">{CHECKED_ON}</time>; ATS integrations come from each vendor’s official integrations page, fetched 2026-12-11.</p>
+
+  <h2>The short list</h2>
+  <ul>
+    <li><strong>tl;dv</strong> — best overall for recruiters on Greenhouse: the only alternative with a named ATS integration, unlimited recordings and transcription on Free, 100+ languages. Pro is {price(tlPro.yearly.value)} per seat billed annually.</li>
+    <li><strong>Fathom</strong> — best free plan and best-value team plan: no recording, storage or meeting-length cap on any plan; Team is {price(faTeam.yearly.value)} per user billed annually ({faTeam.minSeats}-user minimum). No ATS integration named.</li>
+    <li><strong>Otter.ai</strong> — cheapest seat for small desks: Pro is {price(otPro.yearly.value)} per user billed annually with 1,200 minutes a month, but conversations stop at {hours(otPro.maxMeetingMinutes)} and workspaces at {otPro.maxSeats} members.</li>
+    <li><strong>Read.ai</strong> — long interviews ({hours(rdPro.maxMeetingMinutes)} on Pro) at {price(rdPro.yearly.value)} per seat billed annually, but the thinnest free plan and no ATS named.</li>
+  </ul>
+
+  <h2>ATS integrations: the deciding factor</h2>
+  <p>For most recruiters, getting interview notes onto the candidate record without copy-paste matters more than a few dollars per seat. This is where Fireflies is hard to beat. Here is what each vendor’s integrations page names:</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Applicant tracking system integrations named by each vendor</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">ATS integrations named</th><th scope="col" class="px-3 py-2">Source</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[fireflies, tldv, fathom, otter, readai].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{ats(t.id).value ?? <span class="rounded bg-amber-200 px-1.5 text-xs font-semibold text-amber-900">Not confirmed</span>}{ats(t.id).note && <p class="mt-1 text-xs text-slate-500">{ats(t.id).note}</p>}</td>
+            <td class="px-3 py-3 text-xs text-slate-500"><a href={ats(t.id).source} rel="nofollow noopener" class="underline">Integrations page</a>, fetched {ats(t.id).checked}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>If your ATS is Lever, Ashby, Workable, Gem, Loxo, Breezy HR or BambooHR, only Fireflies names it, so switching means losing automatic sync. If you are on Greenhouse, tl;dv is the one alternative that keeps it. With Fathom, Otter.ai or Read.ai, plan on copying or exporting notes, or ask the vendor about ATS support before you buy.</p>
+
+  <h2>Phone-screen volume: which free plan survives a real week?</h2>
+  <p>Picture one recruiter running {SCREENS} phone screens of {SCREEN} minutes a month, {SCREEN_MINUTES.toLocaleString('en-US')} minutes in total. Here is how far each free plan goes. Test your own volume with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+  <ul>
+    <li><strong>Fathom Free:</strong> {show(fathom.freeTier)}, with unlimited storage and no meeting-length cap, so the whole month fits. The limits are on AI extras: custom summary templates for the first 5 calls a month and 10 Ask Fathom queries a month.</li>
+    <li><strong>tl;dv Free:</strong> unlimited recordings and transcription, but AI notes for {tlCaps.aiNotesMeetings} meetings and data kept up to {tlCaps.retentionMonths} months. That is too short a memory for candidates who come back next quarter.</li>
+    <li><strong>Otter.ai Basic:</strong> {otCaps.monthlyMinutes} minutes per user a month (about {otFreeScreens} screens) and {hours(otCaps.maxMeetingMinutes as number)} per conversation, so a screen that runs over is cut. Otter Pro’s {otProMonthly.toLocaleString('en-US')} minutes a month is exactly {SCREENS} screens of {SCREEN} minutes, with no headroom for longer interviews.</li>
+    <li><strong>Read.ai Free:</strong> {rdCaps.meetingsPerMonth} meetings a month with a {hours(rdCaps.maxMeetingMinutes as number)} maximum, which runs out in the first week at this volume.</li>
+    <li><strong>Fireflies.ai Free (for reference):</strong> {ffCaps.storageMinutes} minutes of storage per team in total, about {ffFreeScreens} screens before you must delete or upgrade. Unlimited transcription needs Auto-Join enabled.</li>
+  </ul>
+
+  <h2>Interview length and languages</h2>
+  <p>Phone screens are short, but final rounds and panels often run {INTERVIEW} minutes or more. International hiring adds languages.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Meeting-length limits and languages</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Max meeting length</th><th scope="col" class="px-3 py-2">Languages</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {ALL.map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+            <td class="px-3 py-3">{show(t.languages)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>tl;dv is the only alternative that matches Fireflies’ 100+ languages, and its {hours(tlPro.maxMeetingMinutes)} limit applies on every plan, which covers almost any interview loop. Fathom has no length cap at all. Otter.ai has the shortest caps and the fewest languages.</p>
+
+  <h2>What a recruiting team pays per month</h2>
+  <p>Seats multiplied by the published per-seat price, at regular prices (no promotions), with seat minimums and member caps applied. Run your own team size in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[50rem] text-left text-sm">
+      <caption class="sr-only">Monthly cost for one recruiter and a {TEAM}-recruiter team by plan</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Per seat (annual / monthly)</th><th scope="col" class="px-3 py-2">1 recruiter, annual</th><th scope="col" class="px-3 py-2">{TEAM} recruiters, annual</th><th scope="col" class="px-3 py-2">{TEAM} recruiters, monthly</th><th scope="col" class="px-3 py-2">Notes for recruiters</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {rows.map((r) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={r.tool.id} name={r.tool.name} />{r.tool.name} {r.plan.name}</span></th>
+            <td class="px-3 py-3">{price(r.plan.yearly.value)} / {price(r.plan.monthly.value)}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, 1, 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, TEAM, 'annual')}</td>
+            <td class="px-3 py-3 font-medium">{cost(r.plan, TEAM, 'monthly')}</td>
+            <td class="px-3 py-3 text-slate-600">{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Otter Business billed monthly is shown at its regular {price(otBiz.monthly.value)} per user; Otter’s pricing page also shows a first-time-subscriber promotion on monthly Business (20% off for 3 months), which we do not use as the price. Fathom Team bills at least {faTeam.minSeats} users, so a solo recruiter is better served by Premium.</p>
+
+  <h2>Candidate data: storage, retention and security</h2>
+  <ul>
+    <li><strong>tl;dv:</strong> {show(tldv.storage)}. {show(tldv.compliance)}.</li>
+    <li><strong>Fathom:</strong> {show(fathom.storage)} on every plan. {show(fathom.compliance)}.</li>
+    <li><strong>Otter.ai:</strong> {show(otter.storage)}. {show(otter.compliance)}.</li>
+    <li><strong>Read.ai:</strong> {show(readai.storage)}. {show(readai.compliance)}.</li>
+    <li><strong>Fireflies.ai (for reference):</strong> {show(fireflies.storage)}. {show(fireflies.compliance)}.</li>
+  </ul>
+  <p>Whichever tool you pick, tell candidates the call is being recorded and follow the consent rules where you and the candidate are located.</p>
+
+  <h2>All five side by side</h2>
+  <ComparisonMatrix tools={ALL} id="side-by-side" heading="Fireflies alternatives for recruiters: comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best for recruiters' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan tables for each alternative, then Fireflies.ai for reference. Prices are USD per seat; check dates are shown under each table.</p>
+  <PricingTable tool={tldv} />
+  <PricingTable tool={fathom} />
+  <PricingTable tool={otter} />
+  <PricingTable tool={readai} />
+  <PricingTable tool={fireflies} />
+
+  <h2>Pros and cons for recruiters</h2>
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      'Greenhouse integration named on its integrations page: summaries, feedback and recording links pushed into Greenhouse.',
+      'Unlimited recordings and transcription on Free, in 100+ languages.',
+      `${hours(tlPro.maxMeetingMinutes)} recording limit on every plan covers long interview loops; unlimited storage.`,
+    ]}
+    cons={[
+      `Free keeps data up to ${tlCaps.retentionMonths} months and writes AI notes for ${tlCaps.aiNotesMeetings} meetings.`,
+      `Pro is ${price(tlPro.yearly.value)} billed annually (${price(tlPro.monthly.value)} monthly), more per seat than Fireflies Pro (${price(ffPro.yearly.value)}).`,
+      'Only one ATS named, and the plan that includes it is not stated; trial length not confirmed.',
+    ]}
+  />
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'Unlimited recordings, transcription and storage on every plan, with no meeting-length cap.',
+      `Team at ${price(faTeam.yearly.value)} per user billed annually; 90-day money-back guarantee on paid plans.`,
+      'The free plan handles a full month of phone screens.',
+    ]}
+    cons={[
+      'No ATS integration named on its integrations page.',
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      `${show(fathom.languages).split(' (')[0]}, fewer than Fireflies or tl;dv.`,
+    ]}
+  />
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Cheapest paid seat: Pro is ${price(otPro.yearly.value)} per user billed annually (${price(otPro.monthly.value)} monthly).`,
+      '1,200 minutes per user a month on Pro, with unlimited storage.',
+    ]}
+    cons={[
+      `${hours(otPro.maxMeetingMinutes)} per conversation on Pro and ${hours(otCaps.maxMeetingMinutes as number)} on Basic; Pro workspaces hold up to ${otPro.maxSeats} members.`,
+      `${show(otter.languages)}, the fewest here; no ATS integration named.`,
+    ]}
+  />
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `${hours(rdPro.maxMeetingMinutes)} per meeting and unlimited storage on Pro.`,
+      'Salesforce, HubSpot, Notion, Jira and Zapier among Pro’s premium integrations.',
+    ]}
+    cons={[
+      `Free allows ${rdCaps.meetingsPerMonth} meetings a month with a ${hours(rdCaps.maxMeetingMinutes as number)} maximum.`,
+      'No ATS integration named; all licenses must be on the same plan; no trial listed and no refunds.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>tl;dv is the best Fireflies alternative for recruiters on Greenhouse.</strong> It is the only alternative whose integrations page names an ATS, and it keeps Fireflies’ 100+ languages with a {hours(tlPro.maxMeetingMinutes)} recording limit on every plan. The trade-offs are a higher seat price than Fireflies Pro and a free plan that only remembers {tlCaps.retentionMonths} months.</p>
+  <p><strong>Pick Fathom</strong> for the best free plan and the best-value team plan if you do not need ATS sync: no recording, storage or length cap anywhere, and Team at {price(faTeam.yearly.value)} per user billed annually. <strong>Pick Otter.ai</strong> only for a small desk with short screens on a tight budget. <strong>Pick Read.ai</strong> if long interviews matter more than a free plan.</p>
+  <p><strong>Stay on Fireflies</strong> if you use Lever, Ashby, Workable, Gem, Loxo, Breezy HR or BambooHR. No alternative here names those integrations, and Fireflies Pro at {price(ffPro.yearly.value)} per seat billed annually is still one of the cheapest options.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+    <AffiliateLink tool="fathom" variant="secondary">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="fireflies" variant="secondary">See Fireflies.ai plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools directly? See <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a>, <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/fireflies-vs-otter/">Fireflies vs Otter</a> and <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>. Small team rather than a recruiting desk? See <a href="/best-fireflies-alternatives-for-small-teams/">Best Fireflies Alternatives for Small Teams</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ALL.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}. Integrations: <a href={ats(t.id).source} rel="nofollow noopener">{ats(t.id).source}</a> — fetched {ats(t.id).checked}.</li>)}
+    <li>Prices are USD list prices read in a browser (some details were confirmed by the site owner on 2026-12-06 and are noted as such). Team costs are seats × published per-seat price with seat minimums applied, computed with the same tested math as our calculators. Promotions are never used as the regular price. The phone-screen example ({SCREENS} screens of {SCREEN} minutes a month) is an illustration, not a vendor figure. “Not confirmed” means the vendor page didn’t show it.</li>
+  </ul>
+</ArticleLayout>

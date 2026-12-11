@@ -1,0 +1,220 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { TOOLS, toolById, planOf, show, checkDatesText, ATS_INTEGRATIONS, FF_INTEGRATIONS_COUNT, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const fathom = toolById('fathom');
+const tldv = toolById('tldv');
+const otter = toolById('otter');
+const readai = toolById('readai');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const ffEnt = planOf(fireflies, 'Enterprise');
+const faTeam = planOf(fathom, 'Team');
+const CHECKED_ON = checkDatesText([fireflies]);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const hours = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const caps = fireflies.freeCaps!;
+const MEETING = 45; // minutes, for the storage illustration
+const freeMeetings = Math.floor((caps.storageMinutes ?? 0) / MEETING);
+const proStorageMin = 8000; // mirrors the verified Pro string "8,000 minutes of storage per seat"
+if (!ffPro.includes.some((i) => i.startsWith('8,000 minutes of storage per seat'))) throw new Error('Fireflies Pro storage changed in tools.ts; update proStorageMin.');
+const proMeetings = Math.floor(proStorageMin / MEETING);
+const savePct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((1 - p.yearlyUsd / p.monthlyUsd) * 100) : null);
+const proSave = savePct(ffPro);
+const bizSave = savePct(ffBiz);
+const ats = ATS_INTEGRATIONS.fireflies;
+
+// Team cost table, regular prices via the tested calculator math (Enterprise is annual only).
+const SIZES = [1, 5, 10, 25] as const;
+const q = (p: Plan, n: number, billing: 'annual' | 'monthly' = 'annual') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+const cell = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = q(p, n, billing);
+  if (!r) return 'Not confirmed';
+  return `${fmtUsd2(r.monthlyCost)}/mo${r.annualOnlyForced ? ' (annual only)' : ''}`;
+};
+const paid = [ffPro, ffBiz, ffEnt];
+const others = TOOLS.filter((t) => t.id !== 'fireflies');
+
+// Quick Verdict — must agree with "Our verdict" below (Fireflies Pro for most buyers; Fathom if the free plan is the budget; Fireflies Business for teams).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: `Pro at ${price(ffPro.yearly.value)} per seat billed annually is one of the cheapest paid seats among the five tools we track, with unlimited transcription, 100+ languages and integrations with ${FF_INTEGRATIONS_COUNT.value}.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `If the free plan is your whole budget, Fathom Free records, transcribes and stores without limit and has no length cap. Fireflies Free stores ${caps.storageMinutes} minutes per team in total, about ${freeMeetings} ${MEETING}-minute meetings.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `Business at ${price(ffBiz.yearly.value)} per seat billed annually adds unlimited storage, a recording limit of ${hours(ffBiz.maxMeetingMinutes)}, conversation intelligence and team analytics, with a 1-seat minimum.`,
+  },
+  note: {
+    tool: 'fathom',
+    text: `Need a HIPAA BAA without Enterprise pricing? Fireflies offers it on Enterprise (${price(ffEnt.yearly.value)} per seat, annual only); Fathom includes a standard BAA on Team (${price(faTeam.yearly.value)} per user billed annually, ${faTeam.minSeats}-user minimum).`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'How much does Fireflies.ai cost?',
+    a: `Fireflies has a free plan. Pro is ${price(ffPro.monthly.value)} per seat per month billed monthly or ${price(ffPro.yearly.value)} billed annually; Business is ${price(ffBiz.monthly.value)} monthly or ${price(ffBiz.yearly.value)} annually; Enterprise is ${price(ffEnt.yearly.value)} per seat, annual billing only. Prices are USD, checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'How much do you save with annual billing?',
+    a: `About ${proSave}% on Pro (${price(ffPro.yearly.value)} instead of ${price(ffPro.monthly.value)} per seat a month) and about ${bizSave}% on Business (${price(ffBiz.yearly.value)} instead of ${price(ffBiz.monthly.value)}). Fireflies labels the annual toggle “Save up to 44%”.`,
+  },
+  {
+    q: 'Is the Fireflies free plan enough?',
+    a: `For light use. Free includes ${caps.storageMinutes} minutes of storage per team in total (about ${freeMeetings} ${MEETING}-minute meetings), ${caps.aiCredits} AI credits, limited AI summaries and a ${hours(caps.maxMeetingMinutes as number)} recording limit. Transcription is unlimited only with Auto-Join enabled; manual uploads are capped at 3 free transcriptions plus sign-up credits.`,
+  },
+  {
+    q: 'Does Fireflies.ai offer a free trial?',
+    a: `${show(fireflies.trial)}. ${fireflies.trial.note ?? ''}`.trim(),
+  },
+  {
+    q: 'Is Fireflies.ai HIPAA compliant, and does it support SSO?',
+    a: `${show(fireflies.compliance)}. HIPAA (with a BAA) and SSO/SCIM are Enterprise-only; Free, Pro and Business do not include them.`,
+  },
+  {
+    q: 'Does Fireflies integrate with a CRM or ATS?',
+    a: `Its integrations page lists ${FF_INTEGRATIONS_COUNT.value}, including ${ats.value?.split(' (')[0]} in the applicant tracking category. The pricing page lists unlimited integrations on Pro, with CRM integrations on premium tiers starting at Pro.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fireflies.ai Review: Honest Pros, Cons & Real Pricing"
+  description={`Fireflies.ai reviewed on real pricing: Pro ${price(ffPro.yearly.value)} per seat billed annually, the ${caps.storageMinutes}-minute free storage cap, AI credits, recording limits, integrations with ${FF_INTEGRATIONS_COUNT.value} and Enterprise-only HIPAA, from the official pricing page.`}
+  slug="fireflies-review"
+  type="review"
+  tools={['fireflies']}
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+  review={{ toolId: 'fireflies', summary: `Fireflies.ai is a low-cost per-seat AI notetaker (Pro ${price(ffPro.yearly.value)} per seat billed annually) with 100+ languages and integrations with ${FF_INTEGRATIONS_COUNT.value}. Its free plan is limited by a ${caps.storageMinutes}-minute team storage cap, recordings stop at ${hours(ffPro.maxMeetingMinutes)} on Pro, and HIPAA and SSO require Enterprise.` }}
+>
+  <p>Fireflies.ai records, transcribes and summarizes online meetings, and it is priced per seat. This review skips the feature tour and focuses on what you actually pay and where the limits bite: the free plan’s storage cap, AI credits, recording limits per plan, integrations and the Enterprise-only security features. Every price comes from the official Fireflies pricing page, checked <time datetime="2026-12-11">{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <h2>Fireflies.ai at a glance</h2>
+  <ul>
+    <li><strong>Free:</strong> {show(fireflies.freeTier)}.</li>
+    <li><strong>Entry price:</strong> {show(fireflies.entryMonthly)} billed monthly; {show(fireflies.entryYearly)}.</li>
+    <li><strong>Seats:</strong> {show(fireflies.perSeat)}.</li>
+    <li><strong>Languages:</strong> {show(fireflies.languages)}.</li>
+    <li><strong>Integrations:</strong> {FF_INTEGRATIONS_COUNT.value} on the integrations page. {show(fireflies.integrations)}.</li>
+    <li><strong>Security:</strong> {show(fireflies.compliance)}.</li>
+  </ul>
+
+  <h2>Real pricing: every plan</h2>
+  <PricingTable tool={fireflies} />
+  <p>Annual billing cuts Pro by about {proSave}% ({price(ffPro.yearly.value)} instead of {price(ffPro.monthly.value)} per seat a month) and Business by about {bizSave}% ({price(ffBiz.yearly.value)} instead of {price(ffBiz.monthly.value)}). Enterprise is {price(ffEnt.yearly.value)} per seat and sold on annual billing only. No discount promotion was shown on the pricing page; the only badge is the annual toggle’s “Save up to 44%”.</p>
+
+  <h2>What a team actually pays</h2>
+  <p>Seats multiplied by the published per-seat price, at regular prices. Try other team sizes in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Fireflies.ai monthly cost by team size and billing</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billing</th>{SIZES.map((n) => <th scope="col" class="px-3 py-2">{n} seat{n === 1 ? '' : 's'}</th>)}</tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {paid.flatMap((p) => (p.annualOnly ? ['annual'] as const : ['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(p, n, b)}</td>)}
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">{fireflies.pricingNotes[0]} {fireflies.pricingNotes[3]}</p>
+
+  <h2>The free plan’s real limits</h2>
+  <p>Fireflies Free stores {caps.storageMinutes} minutes for the whole team. That is a total, not a monthly allowance: at {MEETING} minutes a meeting it is about {freeMeetings} meetings before you must delete recordings or upgrade. Pro raises storage to 8,000 minutes per seat (about {proMeetings} such meetings per person), and Business and Enterprise are unlimited.</p>
+  <p>Two more catches: {fireflies.freeTier.note?.split(' The Free plan')[0]} Free also includes {caps.aiCredits} AI credits and a {hours(caps.maxMeetingMinutes as number)} recording limit. Check whether your meeting load fits with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+
+  <h2>AI credits and recording limits by plan</h2>
+  <ul>
+    <li><strong>Transcription and AI credits:</strong> {show(fireflies.transcriptionLimits)}.</li>
+    <li><strong>Recording limits:</strong> {show(fireflies.maxMeetingLength)}.</li>
+    <li><strong>Storage:</strong> {show(fireflies.storage)}.</li>
+  </ul>
+  <p>How many credits one AI summary uses is not stated on the pricing page, so we can’t translate the credit counts into a number of summaries. If you record workshops or all-hands longer than {hours(ffPro.maxMeetingMinutes)}, Pro is too small: you need Business ({hours(ffBiz.maxMeetingMinutes)}) or Enterprise ({hours(ffEnt.maxMeetingMinutes)}).</p>
+
+  <h2>Integrations</h2>
+  <p>The integrations page headline lists {FF_INTEGRATIONS_COUNT.value}. Recruiters get unusually deep coverage: the applicant-tracking category names {ats.value}. {ats.note} For CRM, the pricing page says integrations are unlimited on Pro, with CRM integrations on premium tiers starting at Pro. See how this plays out in <a href="/best-fireflies-alternatives-for-recruiters/">Best Fireflies Alternatives for Recruiters</a>.</p>
+
+  <h2>Security and compliance</h2>
+  <p>{show(fireflies.compliance)}. That makes Fireflies a weaker fit for small healthcare or regulated teams: HIPAA, SSO and SCIM are not available on Free, Pro or Business. Fathom includes a standard BAA on its Team plan ({price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum).</p>
+
+  <h2>Free trial</h2>
+  <p>{show(fireflies.trial)}. {fireflies.trial.note}</p>
+
+  <h2>How Fireflies compares</h2>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Fireflies.ai versus the other four tools on entry price and meeting length</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (annual, per month)</th><th scope="col" class="px-3 py-2">Max meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[fireflies, ...others].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.entryMonthly)}</td>
+            <td class="px-3 py-3">{show(t.entryYearly)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Head-to-head comparisons: <a href="/fireflies-vs-otter/">Fireflies vs Otter</a>, <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a> and <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>. Looking to switch? See <a href="/best-fireflies-alternatives-for-small-teams/">Best Fireflies Alternatives for Small Teams</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Fireflies.ai"
+    pros={[
+      `Low annual seat price: Pro ${price(ffPro.yearly.value)}, Business ${price(ffBiz.yearly.value)} per seat a month.`,
+      '100+ languages listed (English primary; most others in beta).',
+      `Integrations with ${FF_INTEGRATIONS_COUNT.value}, including 8 applicant tracking systems; unlimited integrations from Pro.`,
+      'Published Enterprise price with SSO + SCIM and a HIPAA BAA.',
+      'SOC 2 Type II and GDPR on every plan.',
+    ]}
+    cons={[
+      `Free storage is ${caps.storageMinutes} minutes per team in total, and free transcription is unlimited only with Auto-Join.`,
+      `Recording limit of ${hours(ffPro.maxMeetingMinutes)} on Free and Pro.`,
+      'AI features run on credits, and credit use per summary is not stated.',
+      'HIPAA, SSO and SCIM only on Enterprise, which is annual-only.',
+      `Monthly billing costs much more: ${price(ffPro.monthly.value)} versus ${price(ffPro.yearly.value)} per Pro seat.`,
+    ]}
+  />
+
+  <h2>Who should buy Fireflies, and who should skip it</h2>
+  <ul>
+    <li><strong>Buy it</strong> if you want a cheap annual seat, work in several languages, or need notes pushed into a CRM or ATS: Pro at {price(ffPro.yearly.value)} per seat covers most individuals and small teams.</li>
+    <li><strong>Go Business</strong> if storage or {hours(ffPro.maxMeetingMinutes)} recordings are a problem, or managers want conversation intelligence and team analytics.</li>
+    <li><strong>Skip it</strong> if you want to stay on a free plan long term (Fathom Free has no storage or length cap), if you run meetings longer than {hours(ffEnt.maxMeetingMinutes)}, or if you need HIPAA on a small-team budget.</li>
+  </ul>
+
+  <h2>Our verdict</h2>
+  <p><strong>Fireflies.ai is a good buy on annual Pro.</strong> At {price(ffPro.yearly.value)} per seat it is one of the cheapest paid plans among the tools we track, with 100+ languages and integrations with {FF_INTEGRATIONS_COUNT.value}, including 8 applicant tracking systems. <strong>For teams, Business</strong> ({price(ffBiz.yearly.value)} per seat billed annually) removes the storage cap and lifts recordings to {hours(ffBiz.maxMeetingMinutes)}.</p>
+  <p>The free plan is the weak spot: {caps.storageMinutes} minutes of storage per team fills up in about {freeMeetings} meetings. If the free plan is your whole budget, <strong>Fathom Free</strong> is the better starting point. And if you need HIPAA or SSO, budget for Fireflies Enterprise at {price(ffEnt.yearly.value)} per seat on annual billing.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fireflies">See Fireflies.ai plans</AffiliateLink>
+    <AffiliateLink tool="fathom" variant="secondary">See Fathom plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fireflies.ai pricing: <a href={fireflies.pricingUrl} rel="nofollow noopener">{fireflies.pricingUrl}</a> — checked {fireflies.checked}.</li>
+    <li>Fireflies.ai integrations: <a href={FF_INTEGRATIONS_COUNT.source} rel="nofollow noopener">{FF_INTEGRATIONS_COUNT.source}</a> — fetched {FF_INTEGRATIONS_COUNT.checked}.</li>
+    {others.map((t) => <li>{t.name} pricing (comparison table): <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser; the 7-day Business trial was confirmed by the site owner on 2026-12-06 and is noted as such. Team costs are seats × published per-seat price, computed with the same tested math as our calculators. Annual savings percentages are calculated from the listed prices and rounded. No star rating is given because we did not run a scored hands-on test.</li>
+  </ul>
+</ArticleLayout>

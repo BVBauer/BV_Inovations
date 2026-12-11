@@ -299,3 +299,45 @@ Remote teams push on different limits than office teams: meetings in more than o
 Always confirm prices on the vendor's page before buying.
 
 Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-readai-alternatives-for-remote-teams/
+
+## Best Fireflies Alternatives for Recruiters (2026) — 2026-12-11
+
+Recruiters push a notetaker harder than most teams: dozens of phone screens, long panel interviews, candidates in several languages, and notes that belong on the candidate record in your ATS. We read all five pricing pages in a browser on December 11, 2026, and checked each vendor's official integrations page for ATS support.
+
+**The honest headline.** Fireflies.ai is hard to leave if you rely on ATS sync. Its integrations page names 8 applicant tracking systems: Ashby, BambooHR, Breezy HR, Gem, Greenhouse, Lever, Loxo and Workable.
+
+**tl;dv (our pick for Greenhouse teams).** The only alternative that names an ATS integration (Greenhouse). Unlimited recordings and transcription in 100+ languages on Free, and a 3-hour limit on every plan. Pro is $18 per seat billed annually ($29 monthly). Free keeps data up to 3 months.
+
+**Fathom.** Best free plan: unlimited recordings, transcription and storage, no meeting-length cap. A recruiter running 40 thirty-minute screens a month hits no limit. Team is $15 per user billed annually (2-user minimum). No ATS integration named.
+
+**Otter.ai.** Cheapest seat: Pro is $8.33 per user billed annually with 1,200 minutes a month, but conversations stop at 90 minutes and workspaces at 5 members.
+
+**Read.ai.** 4-hour meetings on Pro ($15 annually), but Free allows only 5 meetings a month.
+
+**Five recruiters, billed annually:** Fathom Team $75 a month, tl;dv Pro $90, Fireflies Business $95.
+
+**Who should pick which?** On Greenhouse: tl;dv. No ATS sync needed: Fathom. On Lever, Ashby or Workable: stay on Fireflies.
+
+Always confirm prices on the vendor's page before buying.
+
+Full roundup, with sources and check dates: https://www.sightplainreviews.com/best-fireflies-alternatives-for-recruiters/
+
+## Fireflies.ai Review: Honest Pros, Cons & Real Pricing — 2026-12-11
+
+Is Fireflies.ai worth paying for? We read its official pricing page in a browser on December 11, 2026, and reviewed it on what you actually pay and where the limits bite. No star rating: we compare published plans and limits, not a scored hands-on test.
+
+**Pricing.** Pro is $18 per seat billed monthly or $10 billed annually, about 44% less. Business is $29 monthly or $19 annually, about 34% less. Enterprise is $39 per seat, annual billing only. For 10 seats billed annually, that is $100 a month on Pro or $190 on Business.
+
+**The free plan's catch.** Free stores 400 minutes for the whole team in total, not per month: about 8 meetings of 45 minutes. Unlimited transcription needs Auto-Join enabled, and Free includes 20 AI credits and a 2-hour recording limit.
+
+**Limits by plan.** Recordings stop at 2 hours on Free and Pro, 3 hours on Business and 4 on Enterprise. AI credits: 20 on Free and Pro, 30 on Business, 50 on Enterprise. Pro stores 8,000 minutes per seat; Business and Enterprise are unlimited.
+
+**Strengths.** 100+ languages, integrations with 240+ apps (including 8 applicant tracking systems), SOC 2 Type II and GDPR on every plan.
+
+**Weak spots.** HIPAA with a BAA, SSO and SCIM are Enterprise-only. How many credits one AI summary uses isn't stated.
+
+**Who should buy it?** Individuals and small teams on annual Pro; teams that outgrow storage or 2-hour recordings on Business. If a free plan is your whole budget, Fathom Free has no storage or length cap.
+
+Always confirm prices on the vendor's page before buying.
+
+Full review, with sources and check dates: https://www.sightplainreviews.com/fireflies-review/

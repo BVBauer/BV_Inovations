@@ -16,8 +16,8 @@ type Change = { date: string; tool: string; plan: string; oldPrice: string; newP
 const CHANGES: Change[] = [
   { date: '2026-12-07', tool: 'otter', plan: 'Pro (billed annually)', oldPrice: '$4.17/user/mo (first-year promo, shown 2026-12-06)', newPrice: '$8.33/user/mo (regular annual price)', note: 'The first-year promotion was no longer shown on the pricing page.' },
 ];
-/** Dated re-checks (VERIFIED_UPDATES_DEC7, _DEC8, _DEC9, _DEC10 in tools.ts). Add each new re-check date here. */
-const RECHECKS = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'];
+/** Dated re-checks (VERIFIED_UPDATES_DEC7, _DEC8, _DEC9, _DEC10, _DEC11 in tools.ts). Add each new re-check date here. */
+const RECHECKS = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
 const NAME: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.id, t.name]));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Price change log', href: '/pricing-changes/' }];
 const title = 'AI Note-Taker Price Change Log (2026)';

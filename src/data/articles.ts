@@ -146,6 +146,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'alt',
     tools: ['readai', 'fathom', 'fireflies', 'tldv', 'otter'],
   },
+  {
+    slug: 'best-fireflies-alternatives-for-recruiters',
+    title: 'Best Fireflies Alternatives for Recruiters (2026)',
+    description: 'tl;dv, Fathom, Otter.ai and Read.ai compared with Fireflies for recruiters on ATS integrations, phone-screen volume on free plans, interview length, languages and cost per recruiter.',
+    date: '2026-12-11',
+    type: 'alt',
+    tools: ['fireflies', 'tldv', 'fathom', 'otter', 'readai'],
+  },
+  {
+    slug: 'fireflies-review',
+    title: 'Fireflies.ai Review: Honest Pros, Cons & Real Pricing',
+    description: 'Fireflies.ai reviewed on real pricing: every plan, team costs, the free plan’s storage cap, AI credits, recording limits, integrations and Enterprise-only HIPAA and SSO.',
+    date: '2026-12-11',
+    type: 'review',
+    tools: ['fireflies'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>
