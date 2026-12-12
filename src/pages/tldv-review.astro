@@ -1,0 +1,230 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { TOOLS, toolById, planOf, show, checkDatesText, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const tldv = toolById('tldv');
+const fathom = toolById('fathom');
+const otter = toolById('otter');
+const fireflies = toolById('fireflies');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const tlEnt = planOf(tldv, 'Enterprise');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faPrem = planOf(fathom, 'Premium');
+const otPro = planOf(otter, 'Pro');
+const ffPro = planOf(fireflies, 'Pro');
+const rdPro = planOf(toolById('readai'), 'Pro');
+const CHECKED_ON = checkDatesText([tldv]);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const dur = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const caps = tldv.freeCaps!;
+const savePct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((1 - p.yearlyUsd / p.monthlyUsd) * 100) : null);
+const proSave = savePct(tlPro);
+const bizSave = savePct(tlBiz);
+const others = TOOLS.filter((t) => t.id !== 'tldv');
+// Entry annual seat ranking from verified numeric mirrors (lowest first), for honest "most/least expensive" wording.
+const entryAnnual = others.map((t) => ({ t, usd: t.id === 'fathom' ? faPrem.yearlyUsd : t.plans.find((p) => (p.yearlyUsd ?? 0) > 0 && !p.annualOnly)?.yearlyUsd })).filter((x) => x.usd !== undefined);
+const pricierThanAll = entryAnnual.every((x) => (tlPro.yearlyUsd as number) > (x.usd as number));
+
+// Team cost table at regular prices via the tested calculator math.
+const MEETING = 45;
+const SIZES = [1, 5, 10, 25] as const;
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+const cell = (p: Plan, n: number, billing: 'annual' | 'monthly') => { const r = cost(p, n, billing); return r ? `${fmtUsd2(r.monthlyCost)}/mo` : 'Not confirmed'; };
+const paid = [tlPro, tlBiz];
+// Mixed workspace example: Free and paid members can share a workspace (tl;dv FAQ, in perSeat).
+const MIX_TEAM = 10;
+const MIX_PAID = 3;
+const mixCost = cost(tlPro, MIX_PAID, 'annual')!.monthlyCost;
+const allProCost = cost(tlPro, MIX_TEAM, 'annual')!.monthlyCost;
+if (!/Free and paid members can share a workspace/.test(tldv.perSeat.value ?? '')) throw new Error('tl;dv mixed-workspace wording changed in tools.ts; review the mixed-workspace section of tldv-review.');
+
+// Quick Verdict — must agree with "Our verdict" below (tl;dv for multilingual / EU-hosted teams and mixed free+paid workspaces; Fathom for a free plan you keep and for teams on price + HIPAA).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'tldv',
+    reason: `For multilingual or EU-based teams: Free records and transcribes without limit in ${tldv.languages.value}, Pro (${price(tlPro.yearly.value)} per seat billed annually) adds unlimited AI notes, and it is EU-hosted with SOC 2, GDPR and EU AI Act compliance.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free has unlimited recordings, transcription and storage with no length cap. tl;dv Free also records without limit, but keeps data up to ${caps.retentionMonths} months, writes AI notes for ${caps.aiNotesMeetings} meetings and caps recordings at ${dur(caps.maxMeetingMinutes as number)}.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Fathom Team is ${price(faTeam.yearly.value)} per user billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA, and Business is ${price(faBiz.yearly.value)}. tl;dv Business is ${price(tlBiz.yearly.value)} per seat and the pricing page lists no HIPAA.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Stay with tl;dv if most of your team can live on Free: Free and paid members share one workspace, so ${MIX_PAID} Pro seats in a ${MIX_TEAM}-person team cost ${fmtUsd2(mixCost)} a month billed annually.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'How much does tl;dv cost?',
+    a: `tl;dv has a free plan. Pro is ${price(tlPro.monthly.value)} per seat per month billed monthly or ${price(tlPro.yearly.value)} billed annually; Business is ${price(tlBiz.monthly.value)} monthly or ${price(tlBiz.yearly.value)} annually; Enterprise is custom-priced. Prices are USD, checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'How much do you save with annual billing?',
+    a: `About ${proSave}% on Pro (${price(tlPro.yearly.value)} instead of ${price(tlPro.monthly.value)} per seat a month) and about ${bizSave}% on Business (${price(tlBiz.yearly.value)} instead of ${price(tlBiz.monthly.value)}). tl;dv labels annual billing “up to 40% off”.`,
+  },
+  {
+    q: 'Is the tl;dv free plan enough?',
+    a: `For recording and transcripts, often yes: ${show(tldv.freeTier)}. The limits that bite are AI notes (${caps.aiNotesMeetings} meetings) and retention (up to ${caps.retentionMonths} months), so older calls are not kept on Free.`,
+  },
+  {
+    q: 'Does tl;dv offer a free trial?',
+    a: `${show(tldv.trial)}. ${tldv.trial.note ?? ''}`.trim(),
+  },
+  {
+    q: 'Is tl;dv HIPAA compliant, and does it support SSO?',
+    a: `${show(tldv.compliance)}. ${tldv.compliance.note ?? ''} SSO and SCIM are Enterprise-only.`.trim(),
+  },
+  {
+    q: 'Do all team members need a paid tl;dv seat?',
+    a: `No. ${show(tldv.perSeat)}.`,
+  },
+];
+---
+<ArticleLayout
+  title="tl;dv Review: Honest Pros, Cons & Real Pricing"
+  description={`tl;dv reviewed on real pricing: Pro ${price(tlPro.yearly.value)} per seat billed annually, a free plan with unlimited recordings in ${tldv.languages.value}, ${caps.retentionMonths}-month free retention, the ${dur(caps.maxMeetingMinutes as number)} recording limit and EU hosting.`}
+  slug="tldv-review"
+  type="review"
+  tools={['tldv']}
+  datePublished="2026-12-12"
+  dateModified="2026-12-12"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+  review={{ toolId: 'tldv', summary: `tl;dv has one of the most generous free plans we track (unlimited recordings and transcription in ${tldv.languages.value}) and EU hosting, but its paid Pro seat (${price(tlPro.yearly.value)} billed annually) costs more than its rivals’ entry plans, every plan has a ${dur(caps.maxMeetingMinutes as number)} recording limit, and HIPAA is not listed.` }}
+>
+  <p>tl;dv records online meetings, transcribes them and writes AI notes. This review focuses on what you actually pay and where the limits bite: what the free plan really keeps, AI-note and Ask AI caps, the recording limit on every plan, weekly recording capacity and how seats work in a mixed free-and-paid team. Every price comes from tl;dv’s official pricing page, checked <time datetime={tldv.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <h2>tl;dv at a glance</h2>
+  <ul>
+    <li><strong>Free:</strong> {show(tldv.freeTier)}.</li>
+    <li><strong>Entry price:</strong> {show(tldv.entryMonthly)} billed monthly; {show(tldv.entryYearly)}.</li>
+    <li><strong>Seats:</strong> {show(tldv.perSeat)}.</li>
+    <li><strong>Recording limit:</strong> {show(tldv.maxMeetingLength)}.</li>
+    <li><strong>Languages:</strong> {show(tldv.languages)}.</li>
+    <li><strong>Security:</strong> {show(tldv.compliance)}.</li>
+  </ul>
+
+  <h2>Real pricing: every plan</h2>
+  <PricingTable tool={tldv} />
+  <p>Annual billing cuts Pro by about {proSave}% ({price(tlPro.yearly.value)} instead of {price(tlPro.monthly.value)} per seat a month) and Business by about {bizSave}% ({price(tlBiz.yearly.value)} instead of {price(tlBiz.monthly.value)}). The only badge on the page is “up to 40% off” for annual billing; no time-limited promotion was shown. {pricierThanAll && <>Billed annually, Pro at {price(tlPro.yearly.value)} costs more than the entry paid plan of every other tool we track (Otter Pro {price(otPro.yearly.value)}, Fireflies Pro {price(ffPro.yearly.value)}, Read.ai Pro {price(rdPro.yearly.value)}, Fathom Premium {price(faPrem.yearly.value)}).</>}</p>
+
+  <h2>What a team actually pays</h2>
+  <p>Seats multiplied by the published per-seat price, at regular prices. Try other team sizes in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">tl;dv monthly cost by team size and billing</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billing</th>{SIZES.map((n) => <th scope="col" class="px-3 py-2">{n} seat{n === 1 ? '' : 's'}</th>)}</tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {paid.flatMap((p) => (['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(p, n, b)}</td>)}
+          </tr>
+        )))}
+        <tr class="odd:bg-white even:bg-slate-50">
+          <th scope="row" class="px-3 py-3 font-semibold text-slate-900">Enterprise</th>
+          <td class="px-3 py-3">Custom</td>
+          <td class="px-3 py-3" colspan={SIZES.length}>{show(tlEnt.monthly)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Mixed free and paid seats</h2>
+  <p>tl;dv’s FAQ says any workspace member on a paid plan is a seat, and Free and paid members can share a workspace. That changes the math for teams where only a few people need unlimited AI notes: in a {MIX_TEAM}-person team where {MIX_PAID} people take Pro, you pay {MIX_PAID} × {price(tlPro.yearly.value)} = <strong>{fmtUsd2(mixCost)} a month</strong> billed annually, versus {fmtUsd2(allProCost)} if all {MIX_TEAM} were on Pro. The other {MIX_TEAM - MIX_PAID} stay on Free with its limits.</p>
+
+  <h2>The free plan’s real limits</h2>
+  <p>Recording and transcription are unlimited on Free, which is rare. The catches are elsewhere: AI notes cover {caps.aiNotesMeetings} meetings, data is kept up to {caps.retentionMonths} months, uploads are limited to {caps.uploadsTotal}, recordings stop at {dur(caps.maxMeetingMinutes as number)}, and web recording capacity is {caps.weeklyRecordings} a week. If you want to search last quarter’s calls, Free will not keep them. Check whether your meeting load fits with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+
+  <h2>AI limits and recording caps by plan</h2>
+  <ul>
+    <li><strong>AI notes, Ask AI and weekly capacity:</strong> {show(tldv.transcriptionLimits)}.</li>
+    <li><strong>Recording limit:</strong> {show(tldv.maxMeetingLength)}.</li>
+    <li><strong>Storage and retention:</strong> {show(tldv.storage)}.</li>
+  </ul>
+  <p>The {(caps.maxMeetingMinutes as number) / 60}-hour limit applies on every plan, Enterprise included, so paying more does not lift it. Otter Business allows {dur(planOf(otter, 'Business').maxMeetingMinutes)} per conversation, and Fathom has no meeting-length cap.</p>
+
+  <h2>Integrations</h2>
+  <p>{show(tldv.integrations)}. {tldv.integrations.note}</p>
+
+  <h2>Security and compliance</h2>
+  <p>{show(tldv.compliance)}. {tldv.compliance.note} For EU-based teams, the EU hosting and EU AI Act compliance are real advantages. For US healthcare teams, Fathom includes a standard BAA on its Team plan ({price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum).</p>
+
+  <h2>Free trial</h2>
+  <p>{show(tldv.trial)}. {tldv.trial.note}</p>
+
+  <h2>How tl;dv compares</h2>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">tl;dv versus the other four tools on entry price and meeting length</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (annual, per month)</th><th scope="col" class="px-3 py-2">Max meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[tldv, ...others].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.entryMonthly)}</td>
+            <td class="px-3 py-3">{show(t.entryYearly)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Head-to-head comparisons: <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a>, <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>, <a href="/otter-vs-tldv/">Otter vs tl;dv</a> and <a href="/tldv-vs-readai/">tl;dv vs Read.ai</a>. Running customer calls? See <a href="/best-tldv-alternatives-for-customer-success/">Best tl;dv Alternatives for Customer Success Calls</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      `Free plan with unlimited recordings and transcription in ${tldv.languages.value}.`,
+      'Free and paid members can share one workspace, so only heavy users need seats.',
+      'EU-hosted; GDPR, SOC 2 and EU AI Act compliant.',
+      `Pro adds unlimited AI notes, 5,000+ integrations via Zapier, an MCP server, API and webhooks.`,
+      'Business lists CRM field mapping and no usage-based AI fees.',
+    ]}
+    cons={[
+      `Free keeps data up to ${caps.retentionMonths} months and writes AI notes for ${caps.aiNotesMeetings} meetings.`,
+      `${dur(caps.maxMeetingMinutes as number)} recording limit on every plan, Enterprise included.`,
+      `Pro at ${price(tlPro.yearly.value)} annually (${price(tlPro.monthly.value)} monthly) costs more than rivals’ entry plans.`,
+      'HIPAA is not listed on the pricing page.',
+      'Trial length is not shown on the pricing page.',
+    ]}
+  />
+
+  <h2>Who should buy tl;dv, and who should skip it</h2>
+  <ul>
+    <li><strong>Start on Free</strong> if you mainly need recordings and transcripts in many languages and don’t need calls kept past {caps.retentionMonths} months.</li>
+    <li><strong>Buy Pro for a few people</strong> in a mostly-free team: you pay only for the seats that need unlimited AI notes and integrations.</li>
+    <li><strong>Go Business</strong> if you want CRM field mapping, playbooks and unlimited Ask AI, and the price ({price(tlBiz.yearly.value)} per seat billed annually) is acceptable.</li>
+    <li><strong>Skip it</strong> if your meetings run past {dur(caps.maxMeetingMinutes as number)}, you need a HIPAA BAA, or price per paid seat is your main concern (Otter Pro is {price(otPro.yearly.value)} and Fathom Team {price(faTeam.yearly.value)} billed annually).</li>
+  </ul>
+
+  <h2>Our verdict</h2>
+  <p><strong>tl;dv is worth it for multilingual and EU-based teams, and for teams where most people can stay on Free.</strong> Its free plan records and transcribes without limit in {tldv.languages.value}, it is EU-hosted with SOC 2, GDPR and EU AI Act compliance, and Free and paid members can share one workspace.</p>
+  <p><strong>On price alone, it is not the best value.</strong> Pro at {price(tlPro.yearly.value)} per seat billed annually costs more than the entry plans of the other four tools we track, and every plan stops recording at {dur(caps.maxMeetingMinutes as number)}. For a free plan you can keep long term, or a team plan with a HIPAA BAA, <strong>Fathom</strong> is the better pick (Team {price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum).</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+    <AffiliateLink tool="fathom" variant="secondary">See Fathom plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    {others.map((t) => <li>{t.name} pricing (comparison table): <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser. tl;dv’s trial length is not shown on the pricing page, so it is marked unconfirmed. Team costs are seats × published per-seat price, computed with the same tested math as our calculators; annual savings percentages are calculated from the listed prices and rounded. No star rating is given because we did not run a scored hands-on test.</li>
+  </ul>
+</ArticleLayout>

@@ -162,6 +162,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'review',
     tools: ['fireflies'],
   },
+  {
+    slug: 'otter-review',
+    title: 'Otter.ai Review: Honest Pros, Cons & Real Pricing',
+    description: 'Otter.ai reviewed on real pricing: every plan, team costs with workspace member caps, the 300-minute free plan, per-conversation limits, the monthly Business promo in real dollars and Enterprise-only HIPAA.',
+    date: '2026-12-12',
+    type: 'review',
+    tools: ['otter'],
+  },
+  {
+    slug: 'tldv-review',
+    title: 'tl;dv Review: Honest Pros, Cons & Real Pricing',
+    description: 'tl;dv reviewed on real pricing: every plan, team costs, mixed free and paid seats, the free plan’s retention and AI-note limits, the 3-hour recording cap on every plan and EU hosting.',
+    date: '2026-12-12',
+    type: 'review',
+    tools: ['tldv'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>

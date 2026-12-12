@@ -341,3 +341,45 @@ Is Fireflies.ai worth paying for? We read its official pricing page in a browser
 Always confirm prices on the vendor's page before buying.
 
 Full review, with sources and check dates: https://www.sightplainreviews.com/fireflies-review/
+
+## Otter.ai Review: Honest Pros, Cons & Real Pricing — 2026-12-12
+
+Is Otter.ai worth paying for? We read its official pricing page in a browser on December 12, 2026, and reviewed it on what you actually pay and where the limits bite. No star rating: we compare published plans and limits, not a scored hands-on test.
+
+**Pricing.** Pro is $16.99 per user billed monthly or $8.33 billed annually ($99.96 a year), about 51% less and the cheapest paid seat among the five notetakers we track. Business is $30 monthly or $19.99 annually. Enterprise is custom-priced. The annual prices carried no Cyber Monday or promotion label.
+
+**The promo, in real dollars.** Monthly Business shows $24 per user for 3 months (labelled "20% off for 3 months", first-time subscribers only). Over a first year that is $342 per seat, versus $239.88 billed annually. Annual still wins.
+
+**The free plan's catch.** Basic gives 300 minutes a month, but each conversation stops at 30 minutes, it keeps only the 25 most recent conversations, and it allows 3 lifetime imports.
+
+**Limits by plan.** Pro: 1,200 minutes a month, 90 minutes per conversation, up to 5 workspace members. Business: unlimited meetings, 4 hours per conversation, up to 25 members.
+
+**Weak spots.** HIPAA is an Enterprise add-on, and SSO/SCIM needs a 100-user minimum license. No timed free trial.
+
+**Who should buy it?** Budget-minded individuals on annual Pro whose meetings fit 90 minutes; teams of up to 25 with long meetings on Business; students and teachers ($6.67 a month billed $79.99 a year). For a free plan without minute or length caps, or a HIPAA BAA on a small team, Fathom fits better.
+
+Always confirm prices on the vendor's page before buying.
+
+Full review, with sources and check dates: https://www.sightplainreviews.com/otter-review/
+
+## tl;dv Review: Honest Pros, Cons & Real Pricing — 2026-12-12
+
+Is tl;dv worth paying for? We read its official pricing page in a browser on December 12, 2026, and reviewed it on what you actually pay and where the limits bite. No star rating: we compare published plans and limits, not a scored hands-on test.
+
+**Pricing.** Pro is $29 per seat billed monthly or $18 billed annually, about 38% less. Business is $39 monthly or $29 annually, about 26% less. Enterprise is custom-priced. Billed annually, Pro costs more than the entry plan of every other tool we track (Otter Pro $8.33, Fireflies Pro $10, Read.ai Pro $15, Fathom Premium $16).
+
+**The free plan.** Unlimited recordings and transcription in 100+ languages, which is rare. The catches: AI notes for 10 meetings, data kept up to 3 months, 5 uploads and 40 web recordings a week.
+
+**Mixed seats.** Free and paid members can share one workspace, so a 10-person team where 3 people take Pro pays $54 a month billed annually instead of $180.
+
+**Limits.** Every plan, Enterprise included, stops recording at 3 hours.
+
+**Strengths.** EU-hosted; GDPR, SOC 2 and EU AI Act compliant. Pro adds unlimited AI notes, 5,000+ integrations via Zapier, an MCP server, API and webhooks; Business adds CRM field mapping.
+
+**Weak spots.** HIPAA isn't listed on the pricing page, and the trial length isn't shown.
+
+**Who should buy it?** Multilingual and EU-based teams, and teams where most people can stay on Free. On price per seat, or for a HIPAA BAA, Fathom Team ($15 per user billed annually, 2-user minimum) is better value.
+
+Always confirm prices on the vendor's page before buying.
+
+Full review, with sources and check dates: https://www.sightplainreviews.com/tldv-review/

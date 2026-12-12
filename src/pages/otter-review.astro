@@ -1,0 +1,235 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { TOOLS, toolById, planOf, show, checkDatesText, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const otter = toolById('otter');
+const fathom = toolById('fathom');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const otEnt = planOf(otter, 'Enterprise');
+const otStudent = planOf(otter, 'Student');
+const faTeam = planOf(fathom, 'Team');
+const faPrem = planOf(fathom, 'Premium');
+const CHECKED_ON = checkDatesText([otter]);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const dur = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const caps = otter.freeCaps!;
+const savePct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((1 - p.yearlyUsd / p.monthlyUsd) * 100) : null);
+const proSave = savePct(otPro);
+const bizSave = savePct(otBiz);
+
+// Monthly-minute math from the verified caps.
+const basicHalfHours = Math.floor((caps.monthlyMinutes ?? 0) / (caps.maxMeetingMinutes as number)); // 30-minute meetings that fit Basic's monthly minutes
+const PRO_MONTHLY_MIN = 1200; // mirrors the verified Pro string "1,200 minutes per user a month"
+if (!otPro.includes.some((i) => i.startsWith('1,200 minutes per user a month'))) throw new Error('Otter Pro monthly minutes changed in tools.ts; update PRO_MONTHLY_MIN.');
+const MEETING = 45;
+const proMeetings = Math.floor(PRO_MONTHLY_MIN / MEETING);
+
+// Labelled promotion on monthly Business, read from the verified note (never used as the regular price).
+const promoMatch = otBiz.monthly.note?.match(/promotion of \$(\d+(?:\.\d+)?) per user per month labelled “20% off for 3 months”/);
+if (!promoMatch) throw new Error('Otter Business monthly promo wording changed in tools.ts; review the promo section of otter-review.');
+const PROMO = Number(promoMatch[1]);
+const usd = (n: number) => (Number.isInteger(n) ? `$${n}` : fmtUsd2(n));
+const PROMO_MONTHS = 3;
+const bizMonthlyYear1 = PROMO * PROMO_MONTHS + (otBiz.monthlyUsd as number) * (12 - PROMO_MONTHS);
+const bizAnnualYear = Math.round((otBiz.yearlyUsd as number) * 12 * 100) / 100;
+const proAnnualYear = Math.round((otPro.yearlyUsd as number) * 12 * 100) / 100;
+const proMonthlyYear = Math.round((otPro.monthlyUsd as number) * 12 * 100) / 100;
+
+// Team cost table at regular prices via the tested calculator math; flags seat caps.
+const SIZES = [1, 5, 10, 25] as const;
+const cell = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+  if (!r) return 'Not confirmed';
+  return r.exceedsMaxSeats ? `Over the ${p.maxSeats}-member cap` : `${fmtUsd2(r.monthlyCost)}/mo`;
+};
+const paid = [otPro, otBiz];
+const others = TOOLS.filter((t) => t.id !== 'otter');
+
+// Quick Verdict — must agree with "Our verdict" below (Otter Pro annual for budget individuals; Fathom for a free plan and for small teams; Otter Business for long meetings up to 25 members).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'otter',
+    reason: `Pro at ${price(otPro.yearly.value)} per user billed annually is the cheapest paid seat among the five tools we track, with ${PRO_MONTHLY_MIN.toLocaleString('en-US')} minutes a month, ${dur(otPro.maxMeetingMinutes)} per conversation and ${otter.languages.value}.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Otter Basic stops at ${caps.monthlyMinutes} minutes a month, ${dur(caps.maxMeetingMinutes as number)} per conversation and the ${caps.conversationsKept} most recent conversations. Fathom Free records, transcribes and stores without limit and has no length cap.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Fathom Team is ${price(faTeam.yearly.value)} per user billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA. Otter Business (${price(otBiz.yearly.value)} annually) tops out at ${otBiz.maxSeats} members, and Otter offers HIPAA only as an Enterprise add-on.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Pick Otter Business instead if your meetings run up to ${dur(otBiz.maxMeetingMinutes)} and your team has ${otBiz.maxSeats} people or fewer: it adds unlimited meetings and ${dur(otBiz.maxMeetingMinutes)} per conversation at ${price(otBiz.yearly.value)} per user billed annually.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'How much does Otter.ai cost?',
+    a: `Basic is free. Pro is ${price(otPro.monthly.value)} per user per month billed monthly or ${price(otPro.yearly.value)} billed annually (${fmtUsd2(proAnnualYear)} a year). Business is ${price(otBiz.monthly.value)} monthly or ${price(otBiz.yearly.value)} annually. Enterprise is custom-priced. Prices are USD, checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Is Otter’s annual price a Cyber Monday deal?',
+    a: `No promotion label is attached to it now. Otter’s annual prices (${price(otPro.yearly.value)} for Pro, ${price(otBiz.yearly.value)} for Business) have been shown as regular annual prices on every check since 2026-12-07, with no Cyber Monday or Black Friday wording on the page on ${otter.checked}. The only labelled promotion is ${usd(PROMO)} for the first ${PROMO_MONTHS} months on monthly Business.`,
+  },
+  {
+    q: 'Is the Otter.ai free plan enough?',
+    a: `Only for short, occasional meetings. Basic gives ${caps.monthlyMinutes} minutes per user a month, cuts each conversation at ${dur(caps.maxMeetingMinutes as number)}, allows ${caps.uploadsTotal} lifetime file imports and keeps only the ${caps.conversationsKept} most recent conversations. That is about ${basicHalfHours} thirty-minute meetings a month.`,
+  },
+  {
+    q: 'Does Otter.ai offer a free trial or a student discount?',
+    a: `${show(otter.trial)}. Students and teachers with a .edu address can get Pro for ${show(otStudent.yearly)} or ${show(otStudent.monthly)} monthly.`,
+  },
+  {
+    q: 'Is Otter.ai HIPAA compliant, and does it support SSO?',
+    a: `${show(otter.compliance)}. Free, Pro and Business do not list HIPAA or SSO.`,
+  },
+  {
+    q: 'How many people can use one Otter workspace?',
+    a: `${show(otter.perSeat)}. A team larger than ${otBiz.maxSeats} has to move to Enterprise.`,
+  },
+];
+---
+<ArticleLayout
+  title="Otter.ai Review: Honest Pros, Cons & Real Pricing"
+  description={`Otter.ai reviewed on real pricing: Pro ${price(otPro.yearly.value)} per user billed annually, the ${caps.monthlyMinutes}-minute free plan, per-conversation caps, workspace member limits, the monthly Business promo and Enterprise-only HIPAA.`}
+  slug="otter-review"
+  type="review"
+  tools={['otter']}
+  datePublished="2026-12-12"
+  dateModified="2026-12-12"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+  review={{ toolId: 'otter', summary: `Otter.ai has the cheapest paid seat among the five notetakers we track (Pro ${price(otPro.yearly.value)} per user billed annually), but Pro cuts conversations at ${dur(otPro.maxMeetingMinutes)} and caps workspaces at ${otPro.maxSeats} members, the free plan allows ${caps.monthlyMinutes} minutes a month, and HIPAA and SSO require Enterprise.` }}
+>
+  <p>Otter.ai transcribes meetings in real time and writes AI summaries and notes. This review focuses on what you pay and where the limits bite: minutes per month, the length cap on each conversation, how many people fit in a workspace, and what is (and isn’t) a promotion on the pricing page. Every price comes from Otter’s official pricing page, checked <time datetime={otter.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <h2>Otter.ai at a glance</h2>
+  <ul>
+    <li><strong>Free:</strong> {show(otter.freeTier)}.</li>
+    <li><strong>Entry price:</strong> {show(otter.entryMonthly)} billed monthly; {show(otter.entryYearly)}.</li>
+    <li><strong>Seats:</strong> {show(otter.perSeat)}.</li>
+    <li><strong>Meeting length:</strong> {show(otter.maxMeetingLength)}.</li>
+    <li><strong>Languages:</strong> {show(otter.languages)}.</li>
+    <li><strong>Security:</strong> {show(otter.compliance)}.</li>
+  </ul>
+
+  <h2>Real pricing: every plan</h2>
+  <PricingTable tool={otter} />
+  <p>Annual billing cuts Pro by about {proSave}% ({price(otPro.yearly.value)} instead of {price(otPro.monthly.value)} a month, or {fmtUsd2(proAnnualYear)} a year versus {fmtUsd2(proMonthlyYear)}) and Business by about {bizSave}% ({price(otBiz.yearly.value)} instead of {price(otBiz.monthly.value)}). Otter labels these “save 51%” and “save 33%”. On {otter.checked} the annual prices carried no Cyber Monday, Black Friday or limited-time label, so we list them as regular prices.</p>
+
+  <h2>The monthly Business promotion, in real dollars</h2>
+  <p>On monthly billing, Otter shows Business at {price(otBiz.monthly.value)} struck through next to <strong>{usd(PROMO)} per user, labelled “20% off for {PROMO_MONTHS} months”</strong> (promotion; a footnote limits the offer to first-time subscribers, and no end date is shown). After {PROMO_MONTHS} months the price returns to {price(otBiz.monthly.value)}.</p>
+  <p>Over a first year, one Business seat on monthly billing with the promotion costs {PROMO_MONTHS} × {usd(PROMO)} + {12 - PROMO_MONTHS} × {price(otBiz.monthly.value)} = <strong>{fmtUsd2(bizMonthlyYear1)}</strong>. The same seat billed annually costs 12 × {price(otBiz.yearly.value)} = <strong>{fmtUsd2(bizAnnualYear)}</strong>. If you will keep Otter for a year, annual billing is still cheaper than the promotion. The page also carries a separate footnote saying an offer is valid only with an India-issued credit card, without tying it to a specific price; check the checkout total before you pay.</p>
+
+  <h2>What a team actually pays</h2>
+  <p>Seats multiplied by the published per-user price, at regular prices. Pro workspaces hold up to {otPro.maxSeats} members and Business up to {otBiz.maxSeats}, so larger teams are flagged. Try other team sizes in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Otter.ai monthly cost by team size and billing</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billing</th>{SIZES.map((n) => <th scope="col" class="px-3 py-2">{n} user{n === 1 ? '' : 's'}</th>)}</tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {paid.flatMap((p) => (['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(p, n, b)}</td>)}
+          </tr>
+        )))}
+        <tr class="odd:bg-white even:bg-slate-50">
+          <th scope="row" class="px-3 py-3 font-semibold text-slate-900">Enterprise</th>
+          <td class="px-3 py-3">Custom</td>
+          <td class="px-3 py-3" colspan={SIZES.length}>{show(otEnt.monthly)}; SSO/SCIM needs a {otEnt.minSeats}-user minimum license.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Monthly Business is shown at the regular {price(otBiz.monthly.value)} price; the {usd(PROMO)} promotion lasts only {PROMO_MONTHS} months.</p>
+
+  <h2>Minutes and meeting-length limits</h2>
+  <ul>
+    <li><strong>Monthly minutes:</strong> {show(otter.transcriptionLimits)}.</li>
+    <li><strong>Per conversation:</strong> {show(otter.maxMeetingLength)}.</li>
+    <li><strong>Storage:</strong> {show(otter.storage)}.</li>
+  </ul>
+  <p>The per-conversation cap matters more than the minutes. Basic’s {caps.monthlyMinutes} minutes are {(caps.monthlyMinutes ?? 0) / 60} hours a month, but each conversation stops at {dur(caps.maxMeetingMinutes as number)}, so a 45-minute meeting gets cut off: in practice Basic covers at most about {basicHalfHours} half-hour calls a month. Pro’s {PRO_MONTHLY_MIN.toLocaleString('en-US')} minutes cover roughly {proMeetings} meetings of {MEETING} minutes, but anything past {dur(otPro.maxMeetingMinutes)} is cut off; workshops, all-hands and long client calls need Business ({dur(otBiz.maxMeetingMinutes)}). Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+
+  <h2>Integrations</h2>
+  <p>{show(otter.integrations)}. {otter.integrations.note}</p>
+
+  <h2>Security and compliance</h2>
+  <p>{show(otter.compliance)}. Small regulated teams will find this a poor fit: HIPAA is not listed on Basic, Pro or Business, and SSO needs a {otEnt.minSeats}-user license. Fathom includes a standard BAA on its Team plan ({price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum).</p>
+
+  <h2>Free trial and student pricing</h2>
+  <p>{show(otter.trial)}. Students and teachers get 20% off Pro: {show(otStudent.yearly)}, or {show(otStudent.monthly)} billed monthly.</p>
+
+  <h2>How Otter compares</h2>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Otter.ai versus the other four tools on entry price and meeting length</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (annual, per month)</th><th scope="col" class="px-3 py-2">Max meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[otter, ...others].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.entryMonthly)}</td>
+            <td class="px-3 py-3">{show(t.entryYearly)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Head-to-head comparisons: <a href="/fireflies-vs-otter/">Fireflies vs Otter</a>, <a href="/otter-vs-fathom/">Otter vs Fathom</a>, <a href="/otter-vs-tldv/">Otter vs tl;dv</a> and <a href="/otter-vs-readai/">Otter vs Read.ai</a>. Selling with Otter? See <a href="/best-otter-alternatives-for-sales-teams/">Best Otter Alternatives for Sales Teams</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Otter.ai"
+    pros={[
+      `Cheapest paid seat we track: Pro ${price(otPro.yearly.value)} per user billed annually (${fmtUsd2(proAnnualYear)} a year).`,
+      `Business allows unlimited meetings and ${dur(otBiz.maxMeetingMinutes)} per conversation.`,
+      `Student/teacher Pro at ${show(otStudent.yearly)}.`,
+      `${otter.languages.value} for AI transcription, all published on the pricing page.`,
+      'Annual prices are regular prices, not a short-lived promotion.',
+    ]}
+    cons={[
+      `Basic allows ${caps.monthlyMinutes} minutes a month and ${dur(caps.maxMeetingMinutes as number)} per conversation, and keeps only the ${caps.conversationsKept} most recent conversations.`,
+      `Pro cuts conversations at ${dur(otPro.maxMeetingMinutes)} and holds only ${otPro.maxSeats} workspace members.`,
+      `Business tops out at ${otBiz.maxSeats} members; Enterprise SSO needs a ${otEnt.minSeats}-user license.`,
+      'HIPAA only as an Enterprise add-on; no timed free trial.',
+      'Per-plan CRM-sync user counts are not confirmed on the pricing page.',
+    ]}
+  />
+
+  <h2>Who should buy Otter, and who should skip it</h2>
+  <ul>
+    <li><strong>Buy Pro</strong> if you are one person (or a team of up to {otPro.maxSeats}) on a tight budget and your meetings stay under {dur(otPro.maxMeetingMinutes)}: annual Pro at {price(otPro.yearly.value)} is the cheapest paid seat we track.</li>
+    <li><strong>Buy Business</strong> if you run long meetings (up to {dur(otBiz.maxMeetingMinutes)}) with a team of {otBiz.maxSeats} or fewer, and pay annually ({price(otBiz.yearly.value)}) rather than chasing the {PROMO_MONTHS}-month monthly promotion.</li>
+    <li><strong>Students and teachers:</strong> the .edu plan ({show(otStudent.yearly)}) is hard to beat.</li>
+    <li><strong>Skip it</strong> if you want to stay on a free plan (Fathom Free has no minute or length cap), need HIPAA on a small-team budget, or have more than {otBiz.maxSeats} people who need seats.</li>
+  </ul>
+
+  <h2>Our verdict</h2>
+  <p><strong>Otter.ai is a good buy on annual Pro for budget-minded individuals.</strong> At {price(otPro.yearly.value)} per user billed annually it is the cheapest paid seat among the tools we track, as long as your meetings fit {dur(otPro.maxMeetingMinutes)} and your workspace fits {otPro.maxSeats} people. <strong>Otter Business</strong> ({price(otBiz.yearly.value)} annually) is the pick for long meetings in teams of up to {otBiz.maxSeats}.</p>
+  <p>For most small teams, though, <strong>Fathom</strong> is the better value: its free plan has no minute or length cap, and its Team plan ({price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum) includes a HIPAA BAA. Fathom Premium for individuals is {price(faPrem.yearly.value)} billed annually, more than Otter Pro but without a per-meeting cap.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="otter">See Otter.ai plans</AffiliateLink>
+    <AffiliateLink tool="fathom" variant="secondary">See Fathom plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {otter.checked}.</li>
+    {others.map((t) => <li>{t.name} pricing (comparison table): <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser. The monthly Business promotion is quoted only as a labelled promotion and is never used as the regular price. Team costs are seats × published per-user price, computed with the same tested math as our calculators; first-year promo totals and annual savings percentages are calculated from the listed prices and rounded. No star rating is given because we did not run a scored hands-on test.</li>
+  </ul>
+</ArticleLayout>

@@ -2,7 +2,7 @@
 
 Tools: Fireflies.ai (`fireflies`), Otter.ai (`otter`), tl;dv (`tldv`), Fathom (`fathom`), Read.ai (`readai`).
 Formats: `X vs Y: Pricing, Features & Which Is Better (2026)` · `Best X Alternatives for [use case] (2026)` · `X Review: Honest Pros, Cons & Real Pricing`.
-Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). #14 went LIVE early on 2026-12-10 (Bryan approved growth idea #19): `/best-readai-alternatives-for-remote-teams/`. #15 and #16 went LIVE 2026-12-11: `/best-fireflies-alternatives-for-recruiters/`, `/fireflies-review/`. The next pair is #17 Otter.ai Review and #18 tl;dv Review. (#12/#13 went LIVE 2026-12-10: `/best-fathom-alternatives-for-agencies/`, `/best-tldv-alternatives-for-customer-success/`.)
+Routine rule: publish the next two rows marked **NEXT** (then mark them LIVE and the following two rows NEXT). #14 went LIVE early on 2026-12-10 (Bryan approved growth idea #19): `/best-readai-alternatives-for-remote-teams/`. #15 and #16 went LIVE 2026-12-11: `/best-fireflies-alternatives-for-recruiters/`, `/fireflies-review/`. #17 and #18 went LIVE 2026-12-12: `/otter-review/`, `/tldv-review/`. The next pair is #19 Fathom Review and #20 Read.ai Review. (#12/#13 went LIVE 2026-12-10: `/best-fathom-alternatives-for-agencies/`, `/best-tldv-alternatives-for-customer-success/`.)
 Publishing rule: verify vendor pricing in a browser first; add each live page to `src/data/articles.ts`.
 
 | # | Status | Title |
@@ -23,9 +23,9 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 14 | **LIVE** | Best Read.ai Alternatives for Remote Teams (2026) |
 | 15 | **LIVE** | Best Fireflies Alternatives for Recruiters (2026) |
 | 16 | **LIVE** | Fireflies.ai Review: Honest Pros, Cons & Real Pricing |
-| 17 | **NEXT** | Otter.ai Review: Honest Pros, Cons & Real Pricing |
-| 18 | **NEXT** | tl;dv Review: Honest Pros, Cons & Real Pricing |
-| 19 | planned | Fathom Review: Honest Pros, Cons & Real Pricing |
-| 20 | planned | Read.ai Review: Honest Pros, Cons & Real Pricing |
+| 17 | **LIVE** | Otter.ai Review: Honest Pros, Cons & Real Pricing |
+| 18 | **LIVE** | tl;dv Review: Honest Pros, Cons & Real Pricing |
+| 19 | **NEXT** | Fathom Review: Honest Pros, Cons & Real Pricing |
+| 20 | **NEXT** | Read.ai Review: Honest Pros, Cons & Real Pricing |
 
 **Extra (outside the 20-page plan):** Otter vs tl;dv: Pricing, Features & Which Is Better (2026) — **LIVE** 2026-12-09 (`/otter-vs-tldv/`). This was the only missing pairing among the five tools. It does not change the routine order above.

@@ -101,7 +101,7 @@ const faqs = [
   quickVerdict={quickVerdict}
   review={{ toolId: 'fireflies', summary: `Fireflies.ai is a low-cost per-seat AI notetaker (Pro ${price(ffPro.yearly.value)} per seat billed annually) with 100+ languages and integrations with ${FF_INTEGRATIONS_COUNT.value}. Its free plan is limited by a ${caps.storageMinutes}-minute team storage cap, recordings stop at ${hours(ffPro.maxMeetingMinutes)} on Pro, and HIPAA and SSO require Enterprise.` }}
 >
-  <p>Fireflies.ai records, transcribes and summarizes online meetings, and it is priced per seat. This review skips the feature tour and focuses on what you actually pay and where the limits bite: the free plan’s storage cap, AI credits, recording limits per plan, integrations and the Enterprise-only security features. Every price comes from the official Fireflies pricing page, checked <time datetime="2026-12-11">{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+  <p>Fireflies.ai records, transcribes and summarizes online meetings, and it is priced per seat. This review skips the feature tour and focuses on what you actually pay and where the limits bite: the free plan’s storage cap, AI credits, recording limits per plan, integrations and the Enterprise-only security features. Every price comes from the official Fireflies pricing page, checked <time datetime={fireflies.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
 
   <h2>Fireflies.ai at a glance</h2>
   <ul>
