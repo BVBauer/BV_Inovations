@@ -1,0 +1,228 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { TOOLS, toolById, planOf, show, checkDatesText, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const readai = toolById('readai');
+const fathom = toolById('fathom');
+const otter = toolById('otter');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faEnt = planOf(fathom, 'Enterprise');
+const otPro = planOf(otter, 'Pro');
+const ffPro = planOf(fireflies, 'Pro');
+const tlPro = planOf(tldv, 'Pro');
+const CHECKED_ON = checkDatesText([readai]);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const dur = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const caps = readai.freeCaps!;
+const others = TOOLS.filter((t) => t.id !== 'readai');
+if (!/plan comparison table says 16\+/.test(readai.languages.value ?? '')) throw new Error('Read.ai language wording changed in tools.ts; review the languages FAQ in readai-review.');
+if (!/every license in a workspace must be on the same plan and Free users cannot join a workspace/.test(readai.perSeat.value ?? '')) throw new Error('Read.ai workspace licensing wording changed in tools.ts; review readai-review.');
+
+const savePct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((1 - p.yearlyUsd / p.monthlyUsd) * 100) : null);
+const paid = [rdPro, rdEnt, rdEntPlus];
+const freeHours = ((caps.meetingsPerMonth ?? 0) * (caps.maxMeetingMinutes ?? 0)) / 60;
+
+// Team cost table at regular prices via the tested calculator math (applies the Enterprise+ license minimum).
+const MEETING = 45;
+const SIZES = [1, 5, 10, 25] as const;
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+const cell = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = cost(p, n, billing);
+  if (!r) return 'Not confirmed';
+  return `${fmtUsd2(r.monthlyCost)}/mo${r.minSeatsApplied ? ` (billed for ${r.seats})` : ''}`;
+};
+// Same-plan rule: a 10-person workspace where anyone needs HIPAA/SAML puts everyone on Enterprise+.
+const SAME_TEAM = 10;
+const allEntPlus = cost(rdEntPlus, SAME_TEAM, 'annual')!.monthlyCost;
+const allPro = cost(rdPro, SAME_TEAM, 'annual')!.monthlyCost;
+// HIPAA for a team of 5: Read.ai Enterprise+ vs Fathom Team, annual.
+const HIPAA_TEAM = 5;
+const rdHipaa = cost(rdEntPlus, HIPAA_TEAM, 'annual')!.monthlyCost;
+const faHipaa = cost(faTeam, HIPAA_TEAM, 'annual')!.monthlyCost;
+
+// Quick Verdict — must agree with "Our verdict" below (Read.ai Pro for solo users who want long meetings and named premium integrations; Fathom for a free plan and for small teams needing a HIPAA BAA; Read.ai Enterprise+ for SAML/SCIM, EU/CA hosting and 8-hour meetings).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'readai',
+    reason: `For individuals with long meetings: Pro is ${price(rdPro.yearly.value)} per user billed annually with unlimited transcripts and reports, ${dur(rdPro.maxMeetingMinutes)} per meeting and premium integrations that name Salesforce, HubSpot, Notion, Jira and Zapier.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Read.ai Free allows ${caps.meetingsPerMonth} meetings a month of up to ${dur(caps.maxMeetingMinutes as number)} each. Fathom Free records, transcribes and stores without limit and has no meeting-length cap.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Fathom Team is ${price(faTeam.yearly.value)} per user billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA: ${fmtUsd2(faHipaa)} a month for ${HIPAA_TEAM} people. Read.ai’s HIPAA tier, Enterprise+, costs ${fmtUsd2(rdHipaa)} for the same ${HIPAA_TEAM}.`,
+  },
+  note: {
+    tool: 'readai',
+    text: `Pick Read.ai Enterprise+ instead if you need SAML/SCIM at a published price, EU or CA hosting, or meetings up to ${dur(rdEntPlus.maxMeetingMinutes)}: ${price(rdEntPlus.yearly.value)} per user billed annually with ${rdEntPlus.minSeats}+ licenses, below Fathom Enterprise at ${price(faEnt.yearly.value)}.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'How much does Read.ai cost?',
+    a: `Free is $0. Pro is ${price(rdPro.monthly.value)} per user per month billed monthly or ${price(rdPro.yearly.value)} billed annually. Enterprise is ${price(rdEnt.monthly.value)} or ${price(rdEnt.yearly.value)}, and Enterprise+ ${price(rdEntPlus.monthly.value)} or ${price(rdEntPlus.yearly.value)} with at least ${rdEntPlus.minSeats} licenses. Prices are USD, checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Is the Read.ai free plan enough?',
+    a: `Only for light use. Free covers ${caps.meetingsPerMonth} meeting transcripts and reports a month, each meeting up to ${dur(caps.maxMeetingMinutes as number)}, so at most ${freeHours} hours of meetings a month, with no file uploads. Its storage limit and AI usage caps are not stated on the pricing page.`,
+  },
+  {
+    q: 'Can free and paid users share a Read.ai workspace?',
+    a: `No. ${show(readai.perSeat)}. If one person needs Enterprise+ features, everyone in that workspace pays the Enterprise+ price.`,
+  },
+  {
+    q: 'How many languages does Read.ai support?',
+    a: `The pricing page is inconsistent: ${show(readai.languages)}.`,
+  },
+  {
+    q: 'Is Read.ai HIPAA compliant, and does it support SSO?',
+    a: `${show(readai.compliance)}. Free, Pro and Enterprise do not list HIPAA or SAML. Enterprise+ needs at least ${rdEntPlus.minSeats} licenses.`,
+  },
+  {
+    q: 'Does Read.ai have a free trial or refunds?',
+    a: `${show(readai.trial)}. The pricing FAQ says Read does not offer refunds, so cancel before renewal (re-confirmed 2026-12-08).`,
+  },
+];
+---
+<ArticleLayout
+  title="Read.ai Review: Honest Pros, Cons & Real Pricing"
+  description={`Read.ai reviewed on real pricing: Pro ${price(rdPro.yearly.value)} per user billed annually, the ${caps.meetingsPerMonth}-meeting free plan, the same-plan workspace rule, Enterprise+ with ${rdEntPlus.minSeats}+ licenses for HIPAA and SAML, and 8-hour meetings.`}
+  slug="readai-review"
+  type="review"
+  tools={['readai']}
+  datePublished="2026-12-13"
+  dateModified="2026-12-13"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+  review={{ toolId: 'readai', summary: `Read.ai Pro (${price(rdPro.yearly.value)} per user billed annually) gives unlimited transcripts, ${dur(rdPro.maxMeetingMinutes)} per meeting and named premium integrations, and Enterprise+ adds HIPAA, SAML/SCIM and ${dur(rdEntPlus.maxMeetingMinutes)} meetings with ${rdEntPlus.minSeats}+ licenses. The free plan allows only ${caps.meetingsPerMonth} meetings a month, every license in a workspace must be on the same plan, no trial is listed and the pricing FAQ says there are no refunds.` }}
+>
+  <p>Read.ai records meetings and writes AI summaries, reports and meeting analytics. This review focuses on what you pay and where the limits are: the small free plan, the rule that a whole workspace shares one plan, meeting-length caps, and what you need to buy for HIPAA and SAML. Every price comes from Read.ai’s official pricing page, checked <time datetime={readai.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <h2>Read.ai at a glance</h2>
+  <ul>
+    <li><strong>Free:</strong> {show(readai.freeTier)}.</li>
+    <li><strong>Entry price:</strong> {show(readai.entryMonthly)} billed monthly; {show(readai.entryYearly)}.</li>
+    <li><strong>Licenses:</strong> {show(readai.perSeat)}.</li>
+    <li><strong>Meeting length:</strong> {show(readai.maxMeetingLength)}.</li>
+    <li><strong>Storage:</strong> {show(readai.storage)}.</li>
+    <li><strong>Languages:</strong> {show(readai.languages)}.</li>
+    <li><strong>Security:</strong> {show(readai.compliance)}.</li>
+  </ul>
+
+  <h2>Real pricing: every plan</h2>
+  <PricingTable tool={readai} />
+  <p>Read.ai labels annual billing “-25%”. Measured against the monthly price, annual billing takes about {savePct(rdPro)}% off Pro ({price(rdPro.yearly.value)} instead of {price(rdPro.monthly.value)}), {savePct(rdEnt)}% off Enterprise and {savePct(rdEntPlus)}% off Enterprise+. {readai.pricingNotes[1]}</p>
+
+  <h2>The free plan</h2>
+  <p>{show(readai.transcriptionLimits)}. With each meeting capped at {dur(caps.maxMeetingMinutes as number)}, Free covers at most {freeHours} hours of meetings a month, and longer calls are cut off. That is enough to try Read.ai’s reports, not to run a working week on. Fathom Free, by comparison, has no minute or length cap. Check your own meeting load in the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+
+  <h2>The same-plan workspace rule</h2>
+  <p>{show(readai.perSeat)}. Two consequences:</p>
+  <ul>
+    <li><strong>No mixed teams.</strong> You cannot keep occasional users on Free inside a paid workspace (tl;dv, for example, lets Free and paid members share one).</li>
+    <li><strong>One requirement upgrades everyone.</strong> If anyone in a {SAME_TEAM}-person workspace needs HIPAA or SAML, all {SAME_TEAM} licenses move to Enterprise+: {fmtUsd2(allEntPlus)} a month billed annually, versus {fmtUsd2(allPro)} on Pro.</li>
+  </ul>
+
+  <h2>What a team actually pays</h2>
+  <p>Licenses multiplied by the published per-user price, at regular prices (volume discounts not applied). Enterprise+ bills a minimum of {rdEntPlus.minSeats} licenses. Try other team sizes and meeting loads in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Read.ai monthly cost by team size and billing</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billing</th>{SIZES.map((n) => <th scope="col" class="px-3 py-2">{n} user{n === 1 ? '' : 's'}</th>)}</tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {paid.flatMap((p) => (['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(p, n, b)}</td>)}
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">{readai.pricingNotes[0]}</p>
+
+  <h2>Meeting length</h2>
+  <p>{show(readai.maxMeetingLength)}. Enterprise+’s {dur(rdEntPlus.maxMeetingMinutes)} is the longest published cap among the tools we track that cap meetings at all (Fathom has no cap). Pro’s {dur(rdPro.maxMeetingMinutes)} covers workshops and long client calls that Otter Pro ({dur(otPro.maxMeetingMinutes)}) or Fireflies Pro ({dur(ffPro.maxMeetingMinutes)}) would cut off.</p>
+
+  <h2>Integrations</h2>
+  <p>{show(readai.integrations)}. Unlike some competitors, Read.ai names Salesforce and HubSpot on its pricing page and makes them available from Pro.</p>
+
+  <h2>Security and compliance</h2>
+  <p>{show(readai.compliance)}. HIPAA and SAML start at Enterprise+, which needs {rdEntPlus.minSeats}+ licenses: {fmtUsd2(rdHipaa)} a month for {HIPAA_TEAM} people billed annually. A small regulated team pays less with Fathom Team ({fmtUsd2(faHipaa)} for {HIPAA_TEAM}, standard BAA). For SAML/SCIM, though, Read.ai Enterprise+ ({price(rdEntPlus.yearly.value)}) is cheaper per user than Fathom Enterprise ({price(faEnt.yearly.value)}), and it adds EU and CA hosting.</p>
+
+  <h2>How Read.ai compares</h2>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Read.ai versus the other four tools on entry price and meeting length</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (annual, per month)</th><th scope="col" class="px-3 py-2">Max meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[readai, ...others].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.entryMonthly)}</td>
+            <td class="px-3 py-3">{show(t.entryYearly)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>On annual billing Read.ai Pro ({price(rdPro.yearly.value)}) sits in the middle: below Fathom Premium ({price(faPrem.yearly.value)}) and tl;dv Pro ({price(tlPro.yearly.value)}), above Fireflies Pro ({price(ffPro.yearly.value)}) and Otter Pro ({price(otPro.yearly.value)}). Head-to-head comparisons: <a href="/otter-vs-readai/">Otter vs Read.ai</a>, <a href="/fathom-vs-readai/">Fathom vs Read.ai</a>, <a href="/tldv-vs-readai/">tl;dv vs Read.ai</a> and <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>. Working remotely? See <a href="/best-readai-alternatives-for-remote-teams/">Best Read.ai Alternatives for Remote Teams</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Read.ai"
+    pros={[
+      `Pro has unlimited transcripts and reports and ${dur(rdPro.maxMeetingMinutes)} per meeting at ${price(rdPro.yearly.value)} per user billed annually.`,
+      'Premium integrations named on the pricing page from Pro: Notion, Salesforce, HubSpot, Jira, Confluence, Zapier and webhooks.',
+      `Enterprise+ allows ${dur(rdEntPlus.maxMeetingMinutes)} meetings and bundles HIPAA, SAML/SCIM, domain capture and EU/CA hosting at a published price.`,
+      'Published volume discounts from 100 licenses.',
+      'Unlimited storage on paid plans.',
+    ]}
+    cons={[
+      `Free allows ${caps.meetingsPerMonth} meetings a month of up to ${dur(caps.maxMeetingMinutes as number)}, with no uploads.`,
+      'Every license in a workspace must be on the same plan, and Free users cannot join a paid workspace.',
+      `HIPAA only on Enterprise+, with a ${rdEntPlus.minSeats}-license minimum.`,
+      'No trial listed, and the pricing FAQ says there are no refunds.',
+      'The pricing page gives conflicting language counts (20+ vs 16+).',
+    ]}
+  />
+
+  <h2>Who should buy Read.ai, and who should skip it</h2>
+  <ul>
+    <li><strong>Buy Pro</strong> if you work alone or in a small team, run meetings up to {dur(rdPro.maxMeetingMinutes)}, and want Salesforce, HubSpot or Notion integrations named on the pricing page ({price(rdPro.yearly.value)} billed annually).</li>
+    <li><strong>Buy Enterprise+</strong> if you have {rdEntPlus.minSeats} or more people and need SAML/SCIM, HIPAA, EU or CA hosting, or meetings up to {dur(rdEntPlus.maxMeetingMinutes)} ({price(rdEntPlus.yearly.value)} per user billed annually).</li>
+    <li><strong>Skip it</strong> if you want a usable free plan (Fathom Free has no minute or length cap), a small team with a HIPAA BAA (Fathom Team, {price(faTeam.yearly.value)} per user), the cheapest paid seat (Otter Pro, {price(otPro.yearly.value)}), or a mix of free and paid users in one workspace (tl;dv).</li>
+  </ul>
+
+  <h2>Our verdict</h2>
+  <p><strong>Read.ai is a solid pick for individuals with long meetings and for larger teams that need SAML/SCIM at a published price.</strong> Pro at {price(rdPro.yearly.value)} per user billed annually gives unlimited transcripts, {dur(rdPro.maxMeetingMinutes)} per meeting and named CRM integrations. Enterprise+ ({price(rdEntPlus.yearly.value)}, {rdEntPlus.minSeats}+ licenses) is cheaper per user than Fathom Enterprise for SSO and adds EU/CA hosting and {dur(rdEntPlus.maxMeetingMinutes)} meetings.</p>
+  <p>For most small teams, though, <strong>Fathom</strong> is the better value: its free plan has no minute or length cap, and its Team plan ({price(faTeam.yearly.value)} per user billed annually, {faTeam.minSeats}-user minimum) includes a HIPAA BAA. Read.ai’s same-plan rule, missing trial and no-refund policy also make it costlier to try and to mix users.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="readai">See Read.ai plans</AffiliateLink>
+    <AffiliateLink tool="fathom" variant="secondary">See Fathom plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Read.ai pricing: <a href={readai.pricingUrl} rel="nofollow noopener">{readai.pricingUrl}</a> — checked {readai.checked}.</li>
+    {others.map((t) => <li>{t.name} pricing (comparison table): <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser. The language list is owner-verified (2026-12-06); the pricing page shows both “20+” and “16+”. Team costs are licenses × published per-user price with the Enterprise+ {rdEntPlus.minSeats}-license minimum applied and no volume discount, computed with the same tested math as our calculators; percentages are rounded. No star rating is given because we did not run a scored hands-on test.</li>
+  </ul>
+</ArticleLayout>

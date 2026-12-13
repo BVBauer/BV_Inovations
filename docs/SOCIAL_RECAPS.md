@@ -383,3 +383,43 @@ Is tl;dv worth paying for? We read its official pricing page in a browser on Dec
 Always confirm prices on the vendor's page before buying.
 
 Full review, with sources and check dates: https://www.sightplainreviews.com/tldv-review/
+
+## Fathom Review: Honest Pros, Cons & Real Pricing — 2026-12-13
+
+Is Fathom worth paying for? We read its official pricing page in a browser on December 13, 2026, and reviewed it on what you actually pay and where the limits are. No star rating: we compare published plans and limits, not a scored hands-on test.
+
+**The free plan.** Unlimited recordings, transcription and storage, and no meeting-length cap. None of the other four notetakers we track matches that. The limits are on AI extras: custom summary templates for the first 5 calls a month, and 10 Ask Fathom queries a month.
+
+**Pricing.** Premium is $20 per user billed monthly or $16 billed annually ($240 versus $192 a year). Team is $19 monthly or $15 annually, and Business $34 or $25; both need at least 2 users. Enterprise is $35 per user, annual billing only.
+
+**Premium or Team?** Team is cheaper per user, but one person on Team pays for 2 seats ($30 a month versus $16 on Premium). For two people, Team costs $30 a month versus $32 for two Premium seats, and it adds a standard HIPAA BAA.
+
+**HIPAA on a budget.** Five people on Fathom Team cost $75 a month billed annually. Read.ai's HIPAA tier costs $148.75 for the same five.
+
+**Weak spots.** Premium isn't the cheapest paid seat (Otter Pro is $8.33). CRM sync covers 3 users per domain below Business. SSO needs Enterprise.
+
+**Who should buy it?** Almost everyone should start on Free. Individuals who outgrow the AI limits should take Premium, and teams of two or more should take Team.
+
+Always confirm prices on the vendor's page before buying.
+
+Full review, with sources and check dates: https://www.sightplainreviews.com/fathom-review/
+
+## Read.ai Review: Honest Pros, Cons & Real Pricing — 2026-12-13
+
+Is Read.ai worth paying for? We read its official pricing page in a browser on December 13, 2026, and reviewed it on what you actually pay and where the limits are. No star rating: we compare published plans and limits, not a scored hands-on test.
+
+**Pricing.** Pro is $19.75 per user billed monthly or $15 billed annually, about 24% less. Enterprise is $29.75 or $22.50. Enterprise+ is $39.75 or $29.75 and needs at least 5 licenses. Volume discounts start at 10% for 100+ licenses.
+
+**The free plan.** 5 meeting transcripts and reports a month, each meeting up to 1 hour, with no file uploads. That is 5 hours of meetings at most.
+
+**The same-plan rule.** Every license in a workspace must be on the same plan, and Free users can't join a paid workspace. If one person in a 10-person team needs HIPAA or SAML, all 10 move to Enterprise+: $297.50 a month billed annually, versus $150 on Pro.
+
+**Strengths.** Pro allows 4 hours per meeting, and Enterprise+ allows 8. Pro names Salesforce, HubSpot, Notion, Jira and Zapier integrations on the pricing page. Enterprise+ adds HIPAA, SAML/SCIM and EU/CA hosting.
+
+**Weak spots.** No trial is listed, and the pricing FAQ says there are no refunds. The page lists both "20+" and "16+" languages.
+
+**Who should buy it?** Individuals with long meetings, and teams of 5+ that need SAML/SCIM at a published price. For a usable free plan, or a HIPAA BAA on a small team, Fathom is better value (Team: $15 per user billed annually, 2-user minimum).
+
+Always confirm prices on the vendor's page before buying.
+
+Full review, with sources and check dates: https://www.sightplainreviews.com/readai-review/

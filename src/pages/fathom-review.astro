@@ -1,0 +1,257 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { TOOLS, toolById, planOf, show, checkDatesText, type Plan } from '../data/tools';
+import { quotePlan, fmtUsd2 } from '../lib/calculators';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const otter = toolById('otter');
+const readai = toolById('readai');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const otPro = planOf(otter, 'Pro');
+const rdPro = planOf(readai, 'Pro');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+const ffEnt = planOf(fireflies, 'Enterprise');
+const CHECKED_ON = checkDatesText([fathom]);
+const price = (s: string | null) => s?.split(' (')[0].replace(/ per (user|seat)$/, '') ?? 'Not confirmed';
+const dur = (m: number | undefined) => (!m ? 'Not confirmed' : m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : `${m} minutes`);
+const others = TOOLS.filter((t) => t.id !== 'fathom');
+// Free-plan AI limits and the CRM-sync user cap, read from the verified strings in tools.ts (guarded so a data change breaks the build, not the prose).
+const aiMatch = fathom.transcriptionLimits.value?.match(/first (\d+) calls a month and caps Ask Fathom AI queries at (\d+) a month/);
+const crmMatch = fathom.integrations.value?.match(/CRM sync for up to (\d+) users per domain/);
+if (!aiMatch || !crmMatch) throw new Error('Fathom Free AI limits or CRM-sync cap wording changed in tools.ts; review fathom-review.');
+const TEMPLATE_CALLS = Number(aiMatch[1]);
+const ASK_QUERIES = Number(aiMatch[2]);
+const CRM_USERS = Number(crmMatch[1]);
+
+// Annual vs monthly, both ways: what annual saves off monthly, and how much more monthly costs than annual.
+const savePct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((1 - p.yearlyUsd / p.monthlyUsd) * 100) : null);
+const premiumPct = (p: Plan) => (p.monthlyUsd && p.yearlyUsd ? Math.round((p.monthlyUsd / p.yearlyUsd - 1) * 100) : null);
+const premSave = savePct(faPrem);
+const teamSave = savePct(faTeam);
+const bizSave = savePct(faBiz);
+const premUplift = premiumPct(faPrem);
+const premAnnualYear = (faPrem.yearlyUsd as number) * 12;
+const premMonthlyYear = (faPrem.monthlyUsd as number) * 12;
+
+// Team cost table at regular prices via the tested calculator math (applies the 2-user minimum on Team and Business).
+const MEETING = 45;
+const SIZES = [1, 2, 5, 10] as const;
+const cost = (p: Plan, n: number, billing: 'annual' | 'monthly') => quotePlan(p, { teamSize: n, billing, meetingMinutes: MEETING });
+const cell = (p: Plan, n: number, billing: 'annual' | 'monthly') => {
+  const r = cost(p, n, billing);
+  if (!r) return 'Not confirmed';
+  return `${fmtUsd2(r.monthlyCost)}/mo${r.minSeatsApplied ? ` (billed for ${r.seats})` : ''}`;
+};
+const teamPlans = [faTeam, faBiz];
+// Two people: two Premium seats vs one Team plan (2-user minimum), billed annually.
+const twoPremium = cost(faPrem, 2, 'annual')!.monthlyCost;
+const twoTeam = cost(faTeam, 2, 'annual')!.monthlyCost;
+const soloTeam = cost(faTeam, 1, 'annual')!;
+const soloPrem = cost(faPrem, 1, 'annual')!.monthlyCost;
+if (faTeam.minSeats !== 2 || faBiz.minSeats !== 2) throw new Error('Fathom seat minimums changed in tools.ts; review the Premium vs Team section of fathom-review.');
+// Five-person HIPAA comparison: Fathom Team vs Read.ai Enterprise+ (5-license minimum), annual.
+const HIPAA_TEAM = 5;
+const faHipaa = cost(faTeam, HIPAA_TEAM, 'annual')!.monthlyCost;
+const rdHipaa = cost(rdEntPlus, HIPAA_TEAM, 'annual')!.monthlyCost;
+
+// Quick Verdict — must agree with "Our verdict" below (Fathom Free/Premium overall, Fathom Free for starters, Fathom Team for small teams; Otter Pro if the lowest paid seat matters and meetings are short).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Unlimited recordings, transcription and storage with no meeting-length cap on every plan, including Free. Premium is ${price(faPrem.yearly.value)} per user billed annually (${price(faPrem.monthly.value)} monthly), with a 90-day money-back guarantee on paid plans.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free has no minute, storage or length cap. Its limits are on AI extras: custom summary templates for the first ${TEMPLATE_CALLS} calls a month and ${ASK_QUERIES} Ask Fathom queries a month.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Team is ${price(faTeam.yearly.value)} per user billed annually (${faTeam.minSeats}-user minimum) with a standard HIPAA BAA, so ${HIPAA_TEAM} people cost ${fmtUsd2(faHipaa)} a month. Read.ai’s HIPAA tier (Enterprise+, ${rdEntPlus.minSeats}+ licenses) costs ${fmtUsd2(rdHipaa)} for the same ${HIPAA_TEAM}.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Pick Otter.ai instead if the lowest paid seat is all that matters and your meetings stay under ${dur(otPro.maxMeetingMinutes)}: Otter Pro is ${price(otPro.yearly.value)} per user billed annually.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'How much does Fathom cost?',
+    a: `Free is $0. Premium is ${price(faPrem.monthly.value)} per user per month billed monthly or ${price(faPrem.yearly.value)} billed annually. Team is ${price(faTeam.monthly.value)} monthly or ${price(faTeam.yearly.value)} annually, and Business ${price(faBiz.monthly.value)} or ${price(faBiz.yearly.value)}; both need at least ${faTeam.minSeats} users. Enterprise is ${price(faEnt.yearly.value)} per user, annual billing only. Prices are USD, checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Is Fathom really free?',
+    a: `Yes. Fathom Free records and transcribes without limit, keeps unlimited storage and has no meeting-length cap. The limits are on AI extras: custom summary templates cover only the first ${TEMPLATE_CALLS} calls a month (then the basic General template), and Ask Fathom is limited to ${ASK_QUERIES} queries a month. CRM sync covers up to ${CRM_USERS} users per domain.`,
+  },
+  {
+    q: 'Is Fathom Team cheaper than Premium?',
+    a: `Per user, yes: Team is ${price(faTeam.yearly.value)} billed annually versus ${price(faPrem.yearly.value)} for Premium. But Team needs at least ${faTeam.minSeats} users, so one person on Team pays for ${soloTeam.seats} seats (${fmtUsd2(soloTeam.monthlyCost)} a month) versus ${fmtUsd2(soloPrem)} on Premium. For two people, Team costs ${fmtUsd2(twoTeam)} a month versus ${fmtUsd2(twoPremium)} for two Premium seats, and it adds a standard HIPAA BAA.`,
+  },
+  {
+    q: 'Does Fathom have a free trial?',
+    a: `${show(fathom.trial)}. The pricing page shows the 90-day guarantee on every paid plan card; the 30-day trial length is owner-verified and not stated on the pricing page.`,
+  },
+  {
+    q: 'Is Fathom HIPAA compliant, and does it support SSO?',
+    a: `${show(fathom.compliance)}. Free and Premium do not list HIPAA.`,
+  },
+  {
+    q: 'How many languages does Fathom support?',
+    a: `${show(fathom.languages)}. The pricing page itself does not list languages.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fathom Review: Honest Pros, Cons & Real Pricing"
+  description={`Fathom reviewed on real pricing: the unlimited free plan and its AI limits, Premium ${price(faPrem.yearly.value)} per user billed annually, Team vs Premium with the ${faTeam.minSeats}-user minimum, a HIPAA BAA from Team, and what teams pay.`}
+  slug="fathom-review"
+  type="review"
+  tools={['fathom']}
+  datePublished="2026-12-13"
+  dateModified="2026-12-13"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+  review={{ toolId: 'fathom', summary: `Fathom has the most generous free plan among the five notetakers we track (unlimited recordings, transcription and storage, no length cap) and a HIPAA BAA from its Team plan (${price(faTeam.yearly.value)} per user billed annually, ${faTeam.minSeats}-user minimum). Premium for individuals is ${price(faPrem.yearly.value)} billed annually; it is not the cheapest paid seat, and SSO needs Enterprise.` }}
+>
+  <p>Fathom records, transcribes and summarizes video meetings. This review focuses on what you pay and where the limits are: what the free plan really includes, the gap between Premium and Team, seat minimums, HIPAA and SSO, and how Fathom’s prices compare with the other four tools we track. Every price comes from Fathom’s official pricing page, checked <time datetime={fathom.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <h2>Fathom at a glance</h2>
+  <ul>
+    <li><strong>Free:</strong> {show(fathom.freeTier)}.</li>
+    <li><strong>Entry price:</strong> {show(fathom.entryMonthly)} billed monthly; {show(fathom.entryYearly)}.</li>
+    <li><strong>Seats:</strong> {show(fathom.perSeat)}.</li>
+    <li><strong>Meeting length:</strong> {show(fathom.maxMeetingLength)}.</li>
+    <li><strong>Storage:</strong> {show(fathom.storage)}.</li>
+    <li><strong>Languages:</strong> {show(fathom.languages)}.</li>
+    <li><strong>Security:</strong> {show(fathom.compliance)}.</li>
+  </ul>
+
+  <h2>Real pricing: every plan</h2>
+  <PricingTable tool={fathom} />
+  <p>Fathom labels annual billing “save 25%+”. Measured against the monthly price, annual billing takes about {premSave}% off Premium ({price(faPrem.yearly.value)} instead of {price(faPrem.monthly.value)}), {teamSave}% off Team and {bizSave}% off Business. Put the other way round, paying Premium monthly costs {premUplift}% more than paying annually: {fmtUsd2(premMonthlyYear)} a year versus {fmtUsd2(premAnnualYear)}. Enterprise ({price(faEnt.yearly.value)} per user) is sold on annual billing only. The 90-day money-back guarantee appears on every paid plan card.</p>
+
+  <h2>The free plan: what “unlimited” covers</h2>
+  <p>{show(fathom.transcriptionLimits)}.</p>
+  <p>Fathom Free is the only free plan among the five tools we track with no minute cap, no storage cap and no meeting-length cap. tl;dv Free also records without limit, but keeps data up to {tldv.freeCaps?.retentionMonths} months and stops recordings at {dur(tldv.freeCaps?.maxMeetingMinutes ?? undefined)}; Otter Basic stops at {otter.freeCaps?.monthlyMinutes} minutes a month and Read.ai Free at {readai.freeCaps?.meetingsPerMonth} meetings. What Fathom Free limits is the AI layer: after the first {TEMPLATE_CALLS} calls a month your summaries fall back to the basic template, and you get {ASK_QUERIES} Ask Fathom questions a month. Check your own meeting load in the <a href="/tools/free-tier-checker/">Free Tier Checker</a>.</p>
+
+  <h2>Premium or Team? The 2-user minimum</h2>
+  <p>Team is cheaper per user than Premium ({price(faTeam.yearly.value)} versus {price(faPrem.yearly.value)} billed annually; {price(faTeam.monthly.value)} versus {price(faPrem.monthly.value)} billed monthly), but it requires at least {faTeam.minSeats} users.</p>
+  <ul>
+    <li><strong>One person:</strong> Premium costs {fmtUsd2(soloPrem)} a month billed annually. Team would bill you for {soloTeam.seats} seats: {fmtUsd2(soloTeam.monthlyCost)} a month.</li>
+    <li><strong>Two people:</strong> one Team plan costs {fmtUsd2(twoTeam)} a month billed annually, versus {fmtUsd2(twoPremium)} for two Premium seats, and Team adds a standard HIPAA BAA and unlimited MCP users.</li>
+  </ul>
+  <p>So two or more people should usually skip Premium and buy Team.</p>
+
+  <h2>What a team actually pays</h2>
+  <p>Seats multiplied by the published per-user price, at regular prices. Team and Business bill a minimum of {faTeam.minSeats} users. Try other team sizes and meeting loads in the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Fathom monthly cost by team size and billing</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billing</th>{SIZES.map((n) => <th scope="col" class="px-3 py-2">{n} user{n === 1 ? '' : 's'}</th>)}</tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {(['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">Premium</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            <td class="px-3 py-3 font-medium">{cell(faPrem, 1, b)}</td>
+            <td class="px-3 py-3 text-slate-500" colspan={SIZES.length - 1}>Listed on the Individuals tab; teams compare Team and Business below.</td>
+          </tr>
+        ))}
+        {teamPlans.flatMap((p) => (['annual', 'monthly'] as const).map((b) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-3">{b === 'annual' ? 'Billed annually' : 'Billed monthly'}</td>
+            {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(p, n, b)}</td>)}
+          </tr>
+        )))}
+        <tr class="odd:bg-white even:bg-slate-50">
+          <th scope="row" class="px-3 py-3 font-semibold text-slate-900">Enterprise</th>
+          <td class="px-3 py-3">Annual only</td>
+          {SIZES.map((n) => <td class="px-3 py-3 font-medium">{cell(faEnt, n, 'annual')}</td>)}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Integrations and CRM sync</h2>
+  <p>{show(fathom.integrations)}. The {CRM_USERS}-users-per-domain CRM limit is the catch for sales teams: if more than {CRM_USERS} people need CRM sync, you need Business ({price(faBiz.yearly.value)} per user billed annually).</p>
+
+  <h2>Security and compliance</h2>
+  <p>{show(fathom.compliance)}. That is the lowest published price for a HIPAA BAA among the tools we track (Otter offers HIPAA only as an add-on to custom-priced Enterprise): {HIPAA_TEAM} people on Team cost {fmtUsd2(faHipaa)} a month billed annually. Read.ai puts HIPAA on Enterprise+ ({rdEntPlus.minSeats}+ licenses, {fmtUsd2(rdHipaa)} a month for {HIPAA_TEAM}), and Fireflies on Enterprise ({price(ffEnt.yearly.value)} per seat, annual only). For SSO, Fathom requires Enterprise at {price(faEnt.yearly.value)} per user.</p>
+
+  <h2>Trial, guarantee and programs</h2>
+  <p>{show(fathom.trial)}. {fathom.trial.note}</p>
+  <p>{fathom.pricingNotes[3]}</p>
+
+  <h2>How Fathom compares</h2>
+  <div class="no-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Fathom versus the other four tools on entry price and meeting length</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (annual, per month)</th><th scope="col" class="px-3 py-2">Max meeting length</th></tr></thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {[fathom, ...others].map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900"><span class="flex items-center gap-2"><ToolBadge tool={t.id} name={t.name} />{t.name}</span></th>
+            <td class="px-3 py-3">{show(t.entryMonthly)}</td>
+            <td class="px-3 py-3">{show(t.entryYearly)}</td>
+            <td class="px-3 py-3">{show(t.maxMeetingLength)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom Premium ({price(faPrem.yearly.value)} billed annually) is not the cheapest paid seat: Otter Pro is {price(otPro.yearly.value)} and Read.ai Pro {price(rdPro.yearly.value)}. What you pay for is the absence of caps. Head-to-head comparisons: <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/otter-vs-fathom/">Otter vs Fathom</a>, <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a> and <a href="/fathom-vs-readai/">Fathom vs Read.ai</a>. Running an agency? See <a href="/best-fathom-alternatives-for-agencies/">Best Fathom Alternatives for Agencies</a>.</p>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'Free plan with unlimited recordings, transcription and storage, and no meeting-length cap.',
+      'No meeting-length cap on any paid plan either.',
+      `Standard HIPAA BAA from Team (${price(faTeam.yearly.value)} per user billed annually, ${faTeam.minSeats}-user minimum).`,
+      `Team is cheaper per user than Premium (${price(faTeam.yearly.value)} vs ${price(faPrem.yearly.value)} billed annually).`,
+      '90-day money-back guarantee on paid plans; free seats for nonprofits.',
+    ]}
+    cons={[
+      `Premium (${price(faPrem.yearly.value)} billed annually) costs more than Otter Pro (${price(otPro.yearly.value)}) or Read.ai Pro (${price(rdPro.yearly.value)}).`,
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      `Free limits custom summary templates to ${TEMPLATE_CALLS} calls a month and Ask Fathom to ${ASK_QUERIES} queries a month.`,
+      `CRM sync covers only ${CRM_USERS} users per domain below Business.`,
+      `SSO needs Enterprise (${price(faEnt.yearly.value)} per user, annual only); trial length and languages are not stated on the pricing page.`,
+    ]}
+  />
+
+  <h2>Who should buy Fathom, and who should skip it</h2>
+  <ul>
+    <li><strong>Start on Free</strong> if you want to record and transcribe every call without counting minutes. Upgrade only if the {TEMPLATE_CALLS}-call template limit or {ASK_QUERIES} Ask Fathom queries a month get in your way.</li>
+    <li><strong>Buy Premium</strong> if you are one person who wants unlimited AI summaries and Ask Fathom ({price(faPrem.yearly.value)} billed annually).</li>
+    <li><strong>Buy Team</strong> if there are two or more of you, or you need a HIPAA BAA on a small budget ({price(faTeam.yearly.value)} per user billed annually).</li>
+    <li><strong>Buy Business</strong> if more than {CRM_USERS} people need CRM sync, or you want CRM field sync and Deal View ({price(faBiz.yearly.value)} per user billed annually).</li>
+    <li><strong>Skip it</strong> if the cheapest paid seat is all you care about and your meetings are short (Otter Pro, {price(otPro.yearly.value)}), you need SAML/SCIM at a lower published price (Read.ai Enterprise+, {price(rdEntPlus.yearly.value)} with {rdEntPlus.minSeats}+ licenses), or you want 100+ transcription languages (Fireflies.ai).</li>
+  </ul>
+
+  <h2>Our verdict</h2>
+  <p><strong>Fathom is the best starting point for most people and small teams.</strong> Its free plan has no minute, storage or length cap, which no other tool we track matches. Individuals who outgrow the AI limits pay {price(faPrem.yearly.value)} a month billed annually for Premium. Teams of two or more get the better deal on Team ({price(faTeam.yearly.value)} per user billed annually), which also includes a standard HIPAA BAA.</p>
+  <p>It is not the cheapest paid plan: if you only need short meetings, Otter Pro ({price(otPro.yearly.value)}) costs less. And large organizations that need SSO pay {price(faEnt.yearly.value)} per user for Enterprise on annual billing.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="otter" variant="secondary">See Otter.ai plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fathom pricing: <a href={fathom.pricingUrl} rel="nofollow noopener">{fathom.pricingUrl}</a> — checked {fathom.checked}.</li>
+    {others.map((t) => <li>{t.name} pricing (comparison table): <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked}.</li>)}
+    <li>Prices are USD list prices read in a browser. Fathom’s 30-day trial, its language list and the Free plan’s Ask Fathom and template limits are owner-verified details (2026-12-06) that the pricing page does not state. Team costs are seats × published per-user price with the {faTeam.minSeats}-user minimum applied, computed with the same tested math as our calculators; percentages are rounded. No star rating is given because we did not run a scored hands-on test.</li>
+  </ul>
+</ArticleLayout>

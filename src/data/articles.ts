@@ -178,6 +178,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'review',
     tools: ['tldv'],
   },
+  {
+    slug: 'fathom-review',
+    title: 'Fathom Review: Honest Pros, Cons & Real Pricing',
+    description: 'Fathom reviewed on real pricing: the unlimited free plan and its AI limits, Premium vs Team with the 2-user minimum, team costs, CRM-sync caps and a HIPAA BAA from the Team plan.',
+    date: '2026-12-13',
+    type: 'review',
+    tools: ['fathom'],
+  },
+  {
+    slug: 'readai-review',
+    title: 'Read.ai Review: Honest Pros, Cons & Real Pricing',
+    description: 'Read.ai reviewed on real pricing: every plan, the 5-meeting free plan, the same-plan workspace rule, team costs, Enterprise+ for HIPAA and SAML with 5+ licenses, and 8-hour meetings.',
+    date: '2026-12-13',
+    type: 'review',
+    tools: ['readai'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>
