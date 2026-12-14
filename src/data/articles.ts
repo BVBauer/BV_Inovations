@@ -108,8 +108,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-fathom-alternatives-for-agencies',
-    title: 'Best Fathom Alternatives for Agencies (2026)',
-    description: 'Fireflies.ai, tl;dv, Otter.ai and Read.ai compared for agencies leaving Fathom: seat cost, contractor seats, client-call languages, uploads and workshop length.',
+    title: 'Best Fathom Alternatives & Competitors (2026)',
+    description: 'The best Fathom AI alternatives and competitors (Fireflies.ai, tl;dv, Otter.ai, Read.ai) compared on price, free plans, languages and limits, plus agencies.',
     date: '2026-12-10',
     type: 'alt',
     tools: ['fireflies', 'tldv', 'otter', 'readai', 'fathom'],

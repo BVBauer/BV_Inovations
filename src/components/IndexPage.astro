@@ -6,8 +6,9 @@ import ArticleCards from './ArticleCards.astro';
 import { articlesOfType, type ArticleType } from '../data/articles';
 import { CHECKED } from '../data/tools';
 import { SITE } from '../config/site';
-interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string }
-const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText } = Astro.props;
+interface Featured { href: string; label: string; title: string; text: string }
+interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string; featured?: Featured[] }
+const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText, featured = [] } = Astro.props;
 const items = articlesOfType(...types);
 // Empty hubs still give readers (and crawlers) somewhere to go: the live comparisons.
 const fallback = items.length ? [] : articlesOfType('vs');
@@ -44,6 +45,13 @@ const jsonLd = [
     </div>
   </div>
   <main id="main" class="mx-auto max-w-5xl px-4 pb-8">
+    {featured.map((f) => (
+      <a href={f.href} class="mb-6 block rounded-xl border border-slate-200 border-l-4 border-l-terra-500 bg-white p-5 shadow-warm transition-colors hover:border-l-brand-600">
+        <span class="text-xs font-semibold uppercase tracking-wide text-terra-700">{f.label}</span>
+        <span class="mt-1 block text-xl font-bold text-slate-900">{f.title} →</span>
+        <span class="mt-1 block text-sm text-slate-600">{f.text}</span>
+      </a>
+    ))}
     <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} fallback={fallback} />
   </main>
 </BaseLayout>

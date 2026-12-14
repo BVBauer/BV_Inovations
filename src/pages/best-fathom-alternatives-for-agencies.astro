@@ -16,6 +16,7 @@ const otter = toolById('otter');
 const readai = toolById('readai');
 const faTeam = planOf(fathom, 'Team');
 const faBiz = planOf(fathom, 'Business');
+const faPrem = planOf(fathom, 'Premium');
 const ffPro = planOf(fireflies, 'Pro');
 const ffBiz = planOf(fireflies, 'Business');
 const tlPro = planOf(tldv, 'Pro');
@@ -78,6 +79,10 @@ const quickVerdict: QuickVerdictPicks = {
 
 const faqs = [
   {
+    q: 'What are the best Fathom alternatives?',
+    a: `The main Fathom competitors are Fireflies.ai, tl;dv, Otter.ai and Read.ai. Fireflies.ai is our best overall pick (Pro is ${ffPro.yearly.value} per month billed annually with a 1-seat minimum), tl;dv has the most generous free plan, Otter.ai Pro is the cheapest paid seat (${price(otPro.yearly.value)} per user billed annually, up to ${otPro.maxSeats} members) and Read.ai allows the longest meetings among the alternatives (${hours(rdPro.maxMeetingMinutes)} on Pro). Prices checked ${CHECKED_ON}.`,
+  },
+  {
     q: 'What is the best Fathom alternative for an agency?',
     a: `Fireflies.ai for most agencies that want a cheaper seat and wider language coverage: Pro is ${ffPro.yearly.value} per month billed annually (${ffPro.monthly.value} monthly) with a 1-seat minimum, and it lists ${langShort(fireflies)}. Pick tl;dv instead if many of your people are freelancers or part-time, because only members on a paid plan count as seats. Prices checked ${CHECKED_ON}.`,
   },
@@ -104,19 +109,32 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Best Fathom Alternatives for Agencies (2026)"
-  description={`Fathom Team needs ${faTeam.minSeats} users at ${price(faTeam.yearly.value)} each billed annually. We compare Fireflies.ai, tl;dv, Otter.ai and Read.ai for agencies on seat cost, contractor seats, client-call languages and uploads, from each vendor’s pricing page.`}
+  title="Best Fathom Alternatives & Competitors (2026)"
+  description={`The best Fathom AI alternatives and competitors: Fireflies.ai, tl;dv, Otter.ai and Read.ai compared on price, free plans, languages and meeting limits, plus a section for agencies.`}
   slug="best-fathom-alternatives-for-agencies"
   type="alternatives"
   tools={['fireflies', 'tldv', 'otter', 'readai', 'fathom']}
   datePublished="2026-12-10"
-  dateModified="2026-12-10"
+  dateModified="2026-12-14"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Fathom is a strong note-taker with unlimited recordings, storage and meeting length on every plan, so this is not a “Fathom is bad” list. Agencies leave it for narrower reasons: the {faTeam.minSeats}-user minimum on Team and Business, a per-seat price ({price(faTeam.yearly.value)} billed annually on Team) that adds up across account managers, strategists and freelancers, client calls in languages beyond Fathom’s 7 native ones, and recordings that clients send over. This roundup compares four alternatives on exactly those points. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-10">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
+  <p>Looking for Fathom alternatives? The main Fathom competitors are <strong>Fireflies.ai</strong>, <strong>tl;dv</strong>, <strong>Otter.ai</strong> and <strong>Read.ai</strong>. Fathom itself is a strong AI note-taker, with unlimited recordings, storage and meeting length on every plan, so this is not a “Fathom is bad” list. People look for a Fathom AI alternative for narrower reasons: the {faTeam.minSeats}-user minimum on Team and Business, the per-seat price ({price(faPrem.yearly.value)} on Premium and {price(faTeam.yearly.value)} on Team, billed annually), calls in languages beyond Fathom’s 7 native ones, or a free plan that suits a mixed team better. Below we compare all four on price, free plans, languages and meeting limits, then go deeper for agencies. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-13">{CHECKED_ON}</time>; where a page doesn’t say something, we say so.</p>
 
-  <h2>The short list</h2>
+  <h2>Best Fathom alternatives at a glance</h2>
+  <ul>
+    <li><strong>Best overall: Fireflies.ai</strong> — Pro is {price(ffPro.yearly.value)} per seat billed annually ({price(ffPro.monthly.value)} monthly) with a 1-seat minimum, and it lists {langShort(fireflies)}. Recordings stop at {hours(ffPro.maxMeetingMinutes)} on Pro.</li>
+    <li><strong>Best free plan: tl;dv</strong> — tl;dv Free records and transcribes without limit in {tldv.languages.value}, and only members on a paid plan count as seats. Pro is {price(tlPro.yearly.value)} billed annually.</li>
+    <li><strong>Cheapest paid seat: Otter.ai</strong> — Pro is {price(otPro.yearly.value)} per user billed annually, for workspaces of up to {otPro.maxSeats} members; Business ({price(otBiz.yearly.value)}) holds up to {otBiz.maxSeats}.</li>
+    <li><strong>Best for long meetings among the alternatives: Read.ai</strong> — {hours(rdPro.maxMeetingMinutes)} per meeting on Pro ({price(rdPro.yearly.value)} billed annually) and {hours(rdEntPlus.maxMeetingMinutes)} on Enterprise+, but every license in a workspace must be on the same plan.</li>
+    <li><strong>Stay on Fathom</strong> if you need no meeting-length cap and unlimited storage on every plan; none of these Fathom competitors match that. See our <a href="/fathom-review/">Fathom review</a>.</li>
+  </ul>
+  <p>Head-to-head comparisons with Fathom: <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>, <a href="/otter-vs-fathom/">Otter vs Fathom</a> and <a href="/fathom-vs-readai/">Fathom vs Read.ai</a>.</p>
+
+  <h2>Fathom alternatives for agencies</h2>
+  <p>Agencies leave Fathom for specific reasons: the {faTeam.minSeats}-user minimum on Team and Business, a per-seat price ({price(faTeam.yearly.value)} billed annually on Team) that adds up across account managers, strategists and freelancers, client calls in languages beyond Fathom’s 7 native ones, and recordings that clients send over. The rest of this page compares the four alternatives on exactly those points.</p>
+
+  <h3>The short list for agencies</h3>
   <ul>
     <li><strong>Fireflies.ai</strong> — best overall for agencies: Pro at {price(ffPro.yearly.value)} per seat billed annually, a 1-seat minimum and {langShort(fireflies)}; Business ({price(ffBiz.yearly.value)}) adds unlimited storage and Multi-language Mode.</li>
     <li><strong>tl;dv</strong> — best when freelancers and part-timers come and go: only paid members count as seats, the free plan records and transcribes without limit, and Pro has unlimited uploads.</li>
