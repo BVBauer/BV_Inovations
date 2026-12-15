@@ -22,6 +22,21 @@ const ffCaps = fireflies.freeCaps!;
 const otCaps = otter.freeCaps!;
 const otEnt = planOf(otter, 'Enterprise');
 const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
+const ffSrc = fireflies.pricingUrl;
+const otSrc = otter.pricingUrl;
+// Both official pricing pages were re-read on 2026-12-15 (VERIFIED_UPDATES_DEC15 in tools.ts): no price changed.
+const RECHECK = '2026-12-15';
+const RECHECK_LABEL = 'Dec 15, 2026';
+const perMo = (val: string | null | undefined) => (val && val.startsWith('$') ? `${val.split(' (')[0].replace(/ per (seat|user)$/, '')}/mo` : val ?? 'See official pricing');
+const sideBySide = [
+  { level: 'Free plan', ff: `Free: ${ffFree.monthly.value}`, ffNote: '400 mins storage per team, 2-hour recordings', ot: `Basic: ${otter.plans[0].monthly.value}`, otNote: '300 mins a month, 30 mins per conversation' },
+  { level: 'Entry paid (billed monthly)', ff: `Pro: ${perMo(ffPro.monthly.value)} per seat`, ffNote: '', ot: `Pro: ${perMo(otPro.monthly.value)} per user`, otNote: '' },
+  { level: 'Entry paid (billed annually)', ff: `Pro: ${perMo(ffPro.yearly.value)} per seat`, ffNote: '', ot: `Pro: ${perMo(otPro.yearly.value)} per user`, otNote: 'Regular annual price ($99.96 a year)' },
+  { level: 'Business (billed monthly)', ff: `${perMo(ffBiz.monthly.value)} per seat`, ffNote: '', ot: `${perMo(otBiz.monthly.value)} per user`, otNote: 'Promotion: $24 for the first 3 months (20% off)' },
+  { level: 'Business (billed annually)', ff: `${perMo(ffBiz.yearly.value)} per seat`, ffNote: '', ot: `${perMo(otBiz.yearly.value)} per user`, otNote: '' },
+  { level: 'Enterprise', ff: `${perMo(ffEnt.yearly.value)} per seat`, ffNote: 'Annual billing only', ot: 'Custom pricing (see official pricing)', otNote: `${otEnt.minSeats}-user minimum for SSO/SCIM` },
+  { level: 'Student / teacher', ff: 'No student plan listed (see official pricing)', ffNote: '', ot: `${perMo(otStudent.monthly.value)} monthly`, otNote: `or ${otStudent.yearly.value}` },
+];
 
 // Quick Verdict picks — must agree with the "Our verdict" section below (Fireflies for most small teams; Otter for long meetings / students).
 const quickVerdict: QuickVerdictPicks = {
@@ -46,7 +61,7 @@ const quickVerdict: QuickVerdictPicks = {
 const faqs = [
   {
     q: 'Is Fireflies or Otter cheaper?',
-    a: `At the entry paid tier they are close when billed monthly: Otter Pro is ${otPro.monthly.value} versus Fireflies Pro at ${ffPro.monthly.value}. Annually, Fireflies Pro is ${ffPro.yearly.value} per month, while Otter Pro is ${otPro.yearly.value?.split(' (')[0]} (its regular annual price). At the Business tier, Otter is ${otBiz.monthly.value} monthly versus Fireflies at ${ffBiz.monthly.value}; billed annually, Fireflies Business is ${ffBiz.yearly.value} versus Otter’s ${otBiz.yearly.value}. Checked ${CHECKED}.`,
+    a: `At the entry paid tier they are close when billed monthly: Otter Pro is ${otPro.monthly.value} versus Fireflies Pro at ${ffPro.monthly.value}. Annually, Fireflies Pro is ${ffPro.yearly.value} per month, while Otter Pro is ${otPro.yearly.value?.split(' (')[0]} (its regular annual price). At the Business tier, Otter is ${otBiz.monthly.value} monthly versus Fireflies at ${ffBiz.monthly.value}; billed annually, Fireflies Business is ${ffBiz.yearly.value} versus Otter’s ${otBiz.yearly.value}. Both official pricing pages re-checked ${RECHECK_LABEL}; Otter was also showing a “2027 Head Start Sale” banner (40% off Pro and Business annual), which is a promotion, not the list price.`,
   },
   {
     q: 'Which has the better free plan?',
@@ -62,7 +77,7 @@ const faqs = [
   },
   {
     q: 'Does either one offer a free trial or a student discount?',
-    a: `Fireflies: ${fireflies.trial.value}. Otter: ${otter.trial.value}. Otter has a student/teacher plan at ${otStudent.yearly.value} (or ${otStudent.monthly.value} monthly). Fireflies didn’t list a student plan on the page we read. Checked ${CHECKED}.`,
+    a: `Fireflies: ${fireflies.trial.value}. Otter: ${otter.trial.value}. Otter has a student/teacher plan at ${otStudent.yearly.value} (or ${otStudent.monthly.value} monthly). Fireflies didn’t list a student plan on the page we read. Checked ${RECHECK_LABEL}.`,
   },
 ];
 ---
@@ -73,11 +88,32 @@ const faqs = [
   type="comparison"
   tools={['fireflies', 'otter']}
   datePublished="2026-12-05"
-  dateModified="2026-12-10"
+  dateModified="2026-12-15"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
   <p>Fireflies.ai and Otter.ai are two of the best-known AI meeting assistants: they capture your online meetings, transcribe them and produce searchable summaries. This comparison uses figures read on each vendor’s pricing page on <time datetime={CHECKED}>{CHECKED}</time>. Fireflies and Otter details were confirmed by the site owner on the same date; where we couldn’t confirm something, we say so.</p>
+
+  <h2>Side-by-side pricing</h2>
+  <p>Fireflies.ai and Otter.ai plan prices lined up level by level. Both official pricing pages were re-checked on <time datetime={RECHECK}>{RECHECK_LABEL}</time> and no price had changed. Prices are USD, per seat (Fireflies) or per user (Otter).</p>
+  <div class="no-prose overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fireflies.ai and Otter.ai prices side by side, checked {RECHECK}</caption>
+      <thead class="bg-brand-900 text-white">
+        <tr><th scope="col" class="px-3 py-2">Plan level</th><th scope="col" class="px-3 py-2">Fireflies.ai</th><th scope="col" class="px-3 py-2">Otter.ai</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {sideBySide.map((r) => (
+          <tr class="even:bg-slate-50">
+            <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{r.level}</th>
+            <td class="px-3 py-2">{r.ff}{r.ffNote && <p class="mt-0.5 text-xs text-slate-500">{r.ffNote}</p>}</td>
+            <td class="px-3 py-2">{r.ot}{r.otNote && <p class="mt-0.5 text-xs text-slate-500">{r.otNote}</p>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Sources: <a href={ffSrc} rel="nofollow noopener">{ffSrc}</a> and <a href={otSrc} rel="nofollow noopener">{otSrc}</a>, checked {RECHECK_LABEL}. Otter’s “2027 Head Start Sale” banner (40% off Pro and Business annual, subject to Otter’s promotional offer terms) is a limited-time promotion and is not reflected above; the plan cards still showed the regular annual prices.</p>
 
   <h2>Fireflies vs Otter at a glance</h2>
   <ComparisonMatrix tools={[fireflies, otter]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
@@ -89,7 +125,7 @@ const faqs = [
   <h3>Reading Otter’s prices correctly</h3>
   <ul>
     <li><strong>The annual prices are regular prices.</strong> {otPro.yearly.value?.split(' (')[0]} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, billed annually, are Otter’s regular annual prices (confirmed {otter.checked}).</li>
-    <li><strong>No annual promotion is running.</strong> The Cyber Monday first-year banner seen on 2026-12-06 was gone on 2026-12-07; the annual tab just says “save 51%” (Pro) and “save 33%” (Business).</li>
+    <li><strong>A new annual sale banner appeared on {RECHECK_LABEL}.</strong> Otter’s site showed “2027 Head Start Sale: 40% off Pro annual and Business annual” (subject to its promotional offer terms, no end date shown). The plan cards still list {otPro.yearly.value?.split(' (')[0]} and {otBiz.yearly.value} with “save 51%” and “save 33%”, so we list those regular prices and don’t calculate a sale price. Lower asterisked Pro prices on the page apply only with an India-issued credit card.</li>
     <li><strong>Business monthly:</strong> {otBiz.monthly.value} regularly; promotion: “20% off for 3 months” ($24 per user) on monthly billing. The page’s footnote “Offer valid for first-time subscribers only” isn’t tied to a specific price, so expect it may apply to new subscribers only.</li>
   </ul>
 
@@ -154,6 +190,7 @@ const faqs = [
   <ul>
     <li>Fireflies.ai pricing: <a href={fireflies.pricingUrl} rel="nofollow noopener">{fireflies.pricingUrl}</a> — checked {CHECKED}.</li>
     <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Both pricing pages were re-checked on {RECHECK_LABEL} (no price changes) for the side-by-side table.</li>
     <li>Prices are USD list prices read in a browser or confirmed by the site owner on 2026-12-06; vendors can change them at any time. “Verify” means not confirmed.</li>
   </ul>
 </ArticleLayout>

@@ -249,6 +249,15 @@ export const VERIFIED_UPDATES_DEC13 = {
   readai: 'No price changes (Pro $19.75/$15, Enterprise $29.75/$22.50, Enterprise+ $39.75/$29.75 with 5+ licenses; volume discounts 100+ 10%, 500+ 15%, 1,000+ 20%). Languages are inconsistent on the page again: the plan cards say “20+ languages supported” while the comparison table says “Support for 16+ Languages”; the languages cell now states both.',
 } as const;
 
+/** Partial pricing-page re-check on 2026-12-15 for the /fireflies-vs-otter/ refresh (task #36): Fireflies.ai and Otter.ai only,
+ *  official pricing pages fetched (page HTML/text, logged out). tl;dv, Fathom and Read.ai were NOT re-checked, so CHECKED and
+ *  CHECKED_BY_TOOL stay 2026-12-13 and this date is not added to RECHECKS on /pricing-changes/ (that list means all five tools). */
+export const VERIFIED_UPDATES_DEC15 = {
+  pricesUnchanged: 'Fireflies.ai and Otter.ai plan prices matched the 2026-12-13 figures. No price changed.',
+  fireflies: 'No changes: Free $0 (400 mins storage/team, 20 AI credits); Pro $18 monthly / $10 per seat billed annually; Business $29 / $19; Enterprise $39 per seat, annual only (SSO + SCIM, HIPAA-ready with BAA). Annual toggle badge “Save up to 44%”. Recording limit row: 2 hours (Free, Pro), 3 hours (Business), 4 hours (Enterprise).',
+  otter: 'No list-price changes: Pro $16.99 monthly / $8.33 annual (“save 51%”); Business $30 monthly shown next to $24 “20% off for 3 months” (promotion) / $19.99 annual (“save 33%”); Enterprise custom; Student/teacher Pro $6.67/month billed $79.99 a year or $13.59 monthly (pricing FAQ). NEW on 2026-12-15: a site banner “2027 Head Start Sale: 40% off Pro annual and Business annual” with Claim links that apply promo codes, “Subject to Otter.ai General Promotional Offer Terms”; the plan cards still showed $8.33 and $19.99, so no sale price is listed. Asterisked lower prices ($8.49* monthly Pro, $4.17* annual Pro, “save 50%”) are tied to the footnote “*Offer valid only with an India-issued credit card” and are not used.',
+} as const;
+
 const OTTER_PROMO_NOTE = 'Regular annual price (annual tab: “save 51%”), checked 2026-12-13 and shown without a promotion label. The Cyber Monday first-year promotion seen on 2026-12-06 has not been shown on any check since 2026-12-07 (latest 2026-12-13).';
 const FF_FREE_NOTE = 'Unlimited transcription requires Auto-Join to be enabled (shared bot, Chrome extension or mobile app). Manual uploads, or no Auto-Join, are capped at 3 free transcriptions plus sign-up credits.';
 const FA_FREE_AI = 'Free caps custom meeting summary templates (15+ templates) at the first 5 calls a month, then reverts to the basic General template, and limits monthly Ask Fathom AI queries to 10; both are unlimited on paid plans.';
@@ -319,6 +328,7 @@ export const TOOLS: Tool[] = [
     ],
     pricingNotes: [
       'Annual prices are regular prices: $8.33 per user per month for Pro ($99.96 a year, “save 51%”) and $19.99 for Business (“save 33%”). They are shown without any promotion label (no Cyber Monday or first-time annual promotion on any check from 2026-12-07 to 2026-12-13).',
+      'Promotion seen 2026-12-15: a site banner read “2027 Head Start Sale: 40% off Pro annual and Business annual” (subject to Otter’s promotional offer terms, no end date shown). The annual plan cards still showed the regular $8.33 (Pro) and $19.99 (Business), so those stay the listed prices and no sale price is calculated here. Lower asterisked Pro prices on the page ($8.49 monthly, $4.17 annual) apply only with an India-issued credit card.',
       'Promotion: Business billed monthly is $30 per user list, shown struck through on 2026-12-13 next to $24 per user labelled “20% off for 3 months” (no end date). The page footnote “+ Offer valid for first-time subscribers only” is not visibly tied to any price (no price carries the “+” marker). On 2026-12-12 a separate footnote also said “Offer valid only with an India-issued credit card”, again without a specific price. Budget on $30 after the promo.',
       'CRM sync: Salesforce and HubSpot integrations start at Pro with per-plan user limits; the counts read on 2026-12-10, 2026-12-11, 2026-12-12 and 2026-12-13 (“5 users” on Pro, unlimited CRM-synced users on Business) contradict earlier reads (1 and 5), so we do not quote a number yet.',
       'Concurrent meetings: 1 on Basic, 2 on Pro, 3 on Business and Enterprise (pricing-page table, 2026-12-09).',

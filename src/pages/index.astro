@@ -63,6 +63,7 @@ const btn = 'inline-flex items-center justify-center rounded-lg px-5 py-3 text-s
         <a href="#picker" class:list={[btn, 'bg-brand-600 text-white shadow-warm hover:bg-brand-700']}>Find my notetaker in 30 seconds</a>
         <a href="#matrix" class:list={[btn, 'border border-brand-600 bg-white/70 text-brand-700 hover:bg-brand-50']}>See the full comparison</a>
       </div>
+      <p class="mt-5 text-sm text-slate-600"><span class="font-semibold text-terra-700">Most read:</span> <a href="/fireflies-vs-otter/" class="font-semibold text-brand-600 underline-offset-2 hover:underline">Fireflies vs Otter: side-by-side pricing &amp; quick verdict →</a></p>
       <ul class="mt-7 flex list-none flex-wrap gap-2" aria-label="Tools covered">
         {TOOLS.map((t) => <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 py-1 pl-1 pr-3 text-sm font-medium text-slate-700"><ToolBadge tool={t.id} name={t.name} />{t.name}</li>)}
       </ul>
