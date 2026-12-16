@@ -5,13 +5,13 @@
  * .prose-article styles so it can sit inside article bodies. Empty state can show `fallback` cards.
  */
 import type { ArticleMeta } from '../data/articles';
-import { TOOLS } from '../data/tools';
+import { ALL_TOOLS } from '../data/tools';
 import ToolBadge from './ToolBadge.astro';
 interface Props { items: ArticleMeta[]; emptyTitle?: string; emptyText?: string; fallback?: ArticleMeta[]; fallbackHeading?: string; as?: 'h2' | 'h3' | 'p'; showDate?: boolean; cols?: 2 | 3 }
 const { items, emptyTitle = '', emptyText = '', fallback = [], fallbackHeading = 'Meanwhile, read the head-to-head comparisons', as = 'h2', showDate = true, cols = 2 } = Astro.props;
 const Tag = as;
 const LABEL: Record<string, string> = { vs: 'Comparison', alt: 'Alternatives', review: 'Review', guide: 'Guide', tool: 'Free tool' };
-const nameOf = (id: string) => TOOLS.find((t) => t.id === id)?.name ?? id;
+const nameOf = (id: string) => ALL_TOOLS.find((t) => t.id === id)?.name ?? id;
 const grid = cols === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2';
 ---
 {items.length > 0 ? (

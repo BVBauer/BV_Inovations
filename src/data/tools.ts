@@ -126,12 +126,17 @@ const OT = 'https://otter.ai/pricing';
 const TL = 'https://tldv.io/app/pricing/';
 const FA = 'https://www.fathom.ai/pricing';
 const RD = 'https://www.read.ai/plans-pricing';
+/** Secondary tools (comparison pages only; not in the homepage matrix, picker or calculators). */
+const CB = 'https://circleback.ai/pricing';
+const MG = 'https://meetgeek.ai/pricing';
 const CHECKED_BY_SOURCE: Record<string, string> = {
   [FF]: CHECKED_BY_TOOL.fireflies,
   [OT]: CHECKED_BY_TOOL.otter,
   [TL]: CHECKED_BY_TOOL.tldv,
   [FA]: CHECKED_BY_TOOL.fathom,
   [RD]: CHECKED_BY_TOOL.readai,
+  [CB]: '2026-12-16',
+  [MG]: '2026-12-16',
 };
 
 /** Vendor details Bryan verified on 2026-12-06 (kept verbatim for the audit trail; the figures below are merged into TOOLS). */
@@ -256,6 +261,19 @@ export const VERIFIED_UPDATES_DEC15 = {
   pricesUnchanged: 'Fireflies.ai and Otter.ai plan prices matched the 2026-12-13 figures. No price changed.',
   fireflies: 'No changes: Free $0 (400 mins storage/team, 20 AI credits); Pro $18 monthly / $10 per seat billed annually; Business $29 / $19; Enterprise $39 per seat, annual only (SSO + SCIM, HIPAA-ready with BAA). Annual toggle badge “Save up to 44%”. Recording limit row: 2 hours (Free, Pro), 3 hours (Business), 4 hours (Enterprise).',
   otter: 'No list-price changes: Pro $16.99 monthly / $8.33 annual (“save 51%”); Business $30 monthly shown next to $24 “20% off for 3 months” (promotion) / $19.99 annual (“save 33%”); Enterprise custom; Student/teacher Pro $6.67/month billed $79.99 a year or $13.59 monthly (pricing FAQ). NEW on 2026-12-15: a site banner “2027 Head Start Sale: 40% off Pro annual and Business annual” with Claim links that apply promo codes, “Subject to Otter.ai General Promotional Offer Terms”; the plan cards still showed $8.33 and $19.99, so no sale price is listed. Asterisked lower prices ($8.49* monthly Pro, $4.17* annual Pro, “save 50%”) are tied to the footnote “*Offer valid only with an India-issued credit card” and are not used.',
+} as const;
+
+/** Pricing-page check on 2026-12-16 for the new /fathom-vs-circleback/ and /tldv-vs-meetgeek/ pages (task #47). Official pricing
+ *  pages fetched logged out (page HTML/text; tl;dv's app-rendered page via a rendered fetch). Fireflies.ai, Otter.ai and Read.ai were
+ *  NOT re-checked and tl;dv monthly prices were not shown, so CHECKED and CHECKED_BY_TOOL for the five core tools stay unchanged and
+ *  this date is not added to RECHECKS on /pricing-changes/ (that list means all five tools). Circleback and MeetGeek are new
+ *  secondary tools (EXTRA_TOOLS), first recorded today. */
+export const VERIFIED_UPDATES_DEC16 = {
+  pricesUnchanged: 'Fathom plan prices and tl;dv annual prices matched the 2026-12-13 figures. No price changed.',
+  fathom: 'fathom.video/pricing redirects to www.fathom.ai/pricing. No changes: Free $0; Premium $20 monthly / $16 annual per user; Team $19 / $15 (2-user minimum); Business $34 / $25 (2-user minimum); Enterprise $35 per user, annual only. Annual toggle “save 25%+”; 90-day guarantee on paid plans.',
+  tldv: 'Annual tab only: Pro $18 and Business $29 per seat per month billed annually (matched); Enterprise custom. Annual toggle “UP TO 40% OFF”. Monthly prices ($29 Pro, $39 Business) were not shown in the fetched page, so they keep their earlier check dates. Free plan: unlimited recordings and transcription in 100+ languages, retention up to 3 months, AI notes for 10 meetings, 5 uploads, 3-hour recording limit, 40 web recordings a week.',
+  circleback: 'First record. Free $0; Pro $18 monthly / $15 yearly per user; Business $29 / $25; Enterprise $35 per user per month, yearly billing only, with automatic volume discounts. The page opens on the Yearly tab ($15 / $25 / $35, matching the FAQ: 50 users cost $9,000 a year on Pro, $15,000 on Business, $21,000 on Enterprise); the monthly prices come from the same page’s plan-price data behind the Monthly toggle. 30% non-profit and 50% student education discounts.',
+  meetgeek: 'First record. Basic free; Pro $15.99 monthly / $9.99 per user per month billed yearly; Business $27 / $17; Enterprise custom. Promotion shown: “BLACK FRIDAY 30% OFF Pro & Business — 12 Months”, code BLACKFRIDAY2026, for new monthly and annual subscriptions (countdown shown; not used as a price). Startups, non-profits and educational organizations: 30% lifetime discount.',
 } as const;
 
 const OTTER_PROMO_NOTE = 'Regular annual price (annual tab: “save 51%”), checked 2026-12-13 and shown without a promotion label. The Cyber Monday first-year promotion seen on 2026-12-06 has not been shown on any check since 2026-12-07 (latest 2026-12-13).';
@@ -482,6 +500,79 @@ export const ATS_INTEGRATIONS: Record<string, Fig> = {
 /** Fireflies integrations-page headline count (fetched 2026-12-11). */
 export const FF_INTEGRATIONS_COUNT: Fig = { value: '240+ apps', status: 'verified', source: 'https://fireflies.ai/integrations', checked: ATS_CHECKED, note: 'Headline on the Fireflies integrations page: “Seamless Integrations With 240+ Apps”.' };
 
+/**
+ * Secondary tools covered only by individual comparison pages (Fathom vs Circleback, tl;dv vs MeetGeek). They are deliberately
+ * NOT in TOOLS, so the homepage matrix, picker, Free Tier Checker and calculators (and their tests) still cover the five core tools.
+ * Same rules: every figure read on the official pricing page on 2026-12-16; anything the page does not state is 'verify' + null.
+ */
+export const EXTRA_TOOLS: Tool[] = [
+  {
+    id: 'circleback',
+    name: 'Circleback',
+    url: 'https://circleback.ai',
+    pricingUrl: CB,
+    checked: '2026-12-16',
+    tagline: 'AI meeting notes, action items and automations, recorded by a bot or the bot-free desktop app.',
+    schemaPrice: 18,
+    freeTier: v(CB, 'Free: unlimited meetings, AI meeting notes and action items, speaker-labeled transcripts, limited automations, API, MCP and CLI access, and a 30-day meeting and recording history'),
+    entryMonthly: v(CB, '$18 per user (Pro)', 'The pricing page opens on the Yearly tab; the monthly price comes from the same page’s plan-price data behind the Monthly toggle (fetched 2026-12-16).'),
+    entryYearly: v(CB, '$15 per user per month (Pro, billed yearly)', 'Shown on the Yearly tab; the pricing FAQ says 50 users cost $9,000 a year on Pro.'),
+    perSeat: v(CB, 'Per user; no seat minimum is stated. Business and Enterprise include unlimited free viewers (they can open shared meetings but not record their own)'),
+    transcriptionLimits: v(CB, 'Unlimited meetings on every plan, including Free (pricing FAQ). Free keeps meeting and recording history for 30 days; Pro and up keep unlimited meeting history'),
+    maxMeetingLength: u(CB, null, 'No per-meeting length limit is stated on the pricing page.'),
+    storage: v(CB, 'Free: 30-day meeting and recording history. Pro: unlimited meeting history and 1 year of recording storage. Business: 2 years of recording storage and custom data retention. Enterprise: unlimited recording storage'),
+    languages: u(CB, null, 'The pricing page does not state a language count.'),
+    integrations: v(CB, 'Free: limited automations; API, MCP and CLI access. Pro and up: automations with all integrations, including Notion, HubSpot, Salesforce, Attio and webhooks'),
+    compliance: v(CB, 'Enterprise: SSO (SAML or OIDC), SCIM provisioning and HIPAA compliance'),
+    trial: u(CB, 'A free trial is offered on Pro, Business and Enterprise (“Start free trial”); length not stated', 'The pricing page shows “Start free trial” buttons without a trial length (2026-12-16).'),
+    bestFor: v(CB, 'Teams that want unlimited meetings even on Free, automations into Notion, HubSpot, Salesforce or Attio, and free viewer seats on Business', 'Editorial summary of the verified figures above.'),
+    plans: [
+      { name: 'Free', monthly: v(CB, '$0'), yearly: v(CB, '$0'), includes: ['Unlimited meetings', '30-day meeting and recording history', 'Limited automations', 'API, MCP and CLI access', '2 teams'] },
+      { name: 'Pro', monthly: v(CB, '$18 per user'), yearly: v(CB, '$15 per user'), includes: ['Unlimited meeting history', '1 year of recording storage', 'Automations with all integrations', 'Custom AI insights', '5 teams'] },
+      { name: 'Business', monthly: v(CB, '$29 per user'), yearly: v(CB, '$25 per user'), includes: ['Admin and member roles', 'Unlimited free viewers', 'Custom data retention', '2 years of recording storage', 'Unlimited teams'] },
+      { name: 'Enterprise', monthly: v(CB, 'Yearly billing only'), yearly: v(CB, '$35 per user', 'Volume pricing: discounts apply automatically as you add users (no sales call required).'), includes: ['SSO (SAML or OIDC) and SCIM', 'HIPAA compliance', 'Unlimited recording storage', 'Invoice/PO billing', 'Priority support'] },
+    ],
+    pricingNotes: [
+      'The pricing page opens on the Yearly tab ($15 Pro, $25 Business, $35 Enterprise per user per month). Monthly billing is $18 (Pro) and $29 (Business); Enterprise is yearly billing only, with volume discounts applied automatically.',
+      'Every plan, including Free, has unlimited meetings. Business and Enterprise add unlimited free viewers.',
+      'Discounts listed in the pricing FAQ: 30% for non-profits and 50% for students (education).',
+    ],
+  },
+  {
+    id: 'meetgeek',
+    name: 'MeetGeek',
+    url: 'https://meetgeek.ai',
+    pricingUrl: MG,
+    checked: '2026-12-16',
+    tagline: 'AI meeting recorder and notetaker with transcription in 100+ languages, AI agents and CRM sync.',
+    schemaPrice: 15.99,
+    freeTier: v(MG, 'Basic (free): 3 hours of transcription a month, recordings up to 2 hours each, 3 months of transcript storage and 1 month of audio storage'),
+    entryMonthly: v(MG, '$15.99 per user (Pro)'),
+    entryYearly: v(MG, '$9.99 per user per month (Pro, billed yearly)', 'The page labels yearly billing “save up to 40%”.'),
+    perSeat: v(MG, 'Per user (prices are listed per user per month); no seat minimum is stated'),
+    transcriptionLimits: v(MG, 'Transcription per month: 3 hours (Basic), 20 hours (Pro, then $0.50 per extra hour), unlimited (Business and Enterprise)'),
+    maxMeetingLength: v(MG, 'Recording limit per meeting: 2 hours (Basic and Pro), 3 hours (Business), 4 hours (Enterprise)'),
+    storage: v(MG, 'Transcripts: 3 months (Basic), 1 year (Pro), unlimited (Business, Enterprise). Audio: 1 month, 6 months, 12 months, custom. Video: 12 months on Business, custom on Enterprise'),
+    languages: v(MG, '100+ languages, with automatic language detection'),
+    integrations: v(MG, 'Basic: API and MCP (100 requests a day), no other integrations listed. Pro: unlimited integrations, Zapier, Make and n8n, CRM sync with HubSpot, Salesforce and Pipedrive. Business and Enterprise: API and MCP at 100 requests a minute'),
+    compliance: v(MG, 'Every plan: SOC 2 Type II, ISO 9001, GDPR and CCPA, EU or US data storage. HIPAA with a BAA on annual plans. Enterprise: SSO and SCIM'),
+    trial: v(MG, '14-day free trial of Business, no credit card required'),
+    bestFor: v(MG, 'Budget-conscious individuals and teams: low per-user prices, transcription in 100+ languages and CRM sync with HubSpot, Salesforce and Pipedrive from Pro', 'Editorial summary of the verified figures above.'),
+    plans: [
+      { name: 'Basic', monthly: v(MG, '$0'), yearly: v(MG, '$0'), includes: ['3 hours of transcription a month', 'Recordings up to 2 hours', '3 months of transcript storage', '1 month of audio storage'] },
+      { name: 'Pro', monthly: v(MG, '$15.99 per user'), yearly: v(MG, '$9.99 per user'), includes: ['20 hours of transcription a month ($0.50 per extra hour)', '1 year of transcript storage', '6 months of audio storage', 'Unlimited integrations', 'CRM sync: HubSpot, Salesforce, Pipedrive'] },
+      { name: 'Business', monthly: v(MG, '$27 per user'), yearly: v(MG, '$17 per user'), includes: ['Unlimited transcription', 'Unlimited transcript storage', '12 months of video storage', 'Team and group spaces', '3-hour recording limit', '14-day free trial, no card'] },
+      { name: 'Enterprise', monthly: v(MG, 'Custom pricing'), yearly: v(MG, 'Custom pricing'), includes: ['SSO and SCIM', 'Zero or custom data retention', '4-hour recording limit'] },
+    ],
+    pricingNotes: [
+      'Promotion seen 2026-12-16: “BLACK FRIDAY 30% OFF Pro & Business — 12 Months” with code BLACKFRIDAY2026 for new monthly and annual subscriptions (a countdown was shown). No sale price is calculated here; the listed prices are the regular plan prices.',
+      'Startups, non-profits and educational organizations get a 30% lifetime discount (contact MeetGeek). HIPAA with a BAA is on annual plans only.',
+    ],
+  },
+];
+/** Every tool that can be featured on a page (core five + secondary). */
+export const ALL_TOOLS: Tool[] = [...TOOLS, ...EXTRA_TOOLS];
+
 /** Check date for one tool. */
 export const checkedOf = (t: Tool): string => t.checked ?? CHECKED_BY_TOOL[t.id] ?? CHECKED;
 /** "2026-12-06 (Fireflies.ai, Otter.ai); 2026-12-05 (tl;dv)" for the given tools (default: all). */
@@ -493,7 +584,7 @@ export function checkDatesText(tools: Tool[] = TOOLS): string {
 }
 
 export const toolById = (id: string) => {
-  const t = TOOLS.find((x) => x.id === id);
+  const t = TOOLS.find((x) => x.id === id) ?? EXTRA_TOOLS.find((x) => x.id === id);
   if (!t) throw new Error(`Unknown tool id: ${id}`);
   return t;
 };

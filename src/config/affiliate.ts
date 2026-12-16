@@ -46,6 +46,18 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'unknown',
     applyUrl: null,
   },
+  circleback: {
+    url: 'https://circleback.ai/', // plain homepage (untracked); Circleback lists an Affiliates page in its footer — not applied (2026-12-16)
+    placeholder: true,
+    program: 'Circleback Affiliates',
+    applyUrl: null,
+  },
+  meetgeek: {
+    url: 'https://meetgeek.ai/', // plain homepage (untracked); MeetGeek lists an affiliate program in its menu — not applied (2026-12-16)
+    placeholder: true,
+    program: 'MeetGeek Affiliate',
+    applyUrl: null,
+  },
 };
 
 export function affiliateUrl(id: string): string {

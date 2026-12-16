@@ -1,0 +1,166 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const circleback = toolById('circleback');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const cbPro = planOf(circleback, 'Pro');
+const cbBiz = planOf(circleback, 'Business');
+const cbEnt = planOf(circleback, 'Enterprise');
+// Both official pricing pages were read on 2026-12-16 (Fathom: every plan price matched the 2026-12-13 figures; see VERIFIED_UPDATES_DEC16).
+const CHECKED_ON = '2026-12-16';
+
+// Quick Verdict picks — must agree with "Our verdict" below (Fathom overall and free; Circleback for teams).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Unlimited recordings, transcription and storage with no meeting-length cap on every plan, and a standard HIPAA BAA from Team (${faTeam.yearly.value} billed annually, ${faTeam.minSeats}-user minimum). Circleback Pro is a little cheaper for one person (${cbPro.monthly.value} vs Fathom Premium ${faPrem.monthly.value} monthly).`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free keeps unlimited recordings and storage with no length cap. Circleback Free also has unlimited meetings but keeps meeting and recording history for only 30 days.`,
+  },
+  teams: {
+    tool: 'circleback',
+    reason: `No seat minimum is stated, Business is ${cbBiz.monthly.value} monthly (Fathom Business ${faBiz.monthly.value}, ${faBiz.minSeats}-user minimum) at the same ${cbBiz.yearly.value} billed yearly, and Business adds unlimited free viewers.`,
+  },
+  note: {
+    tool: 'circleback',
+    text: `Pick Circleback if you want automations into Notion, HubSpot, Salesforce or Attio from Pro (${cbPro.yearly.value} billed yearly) or free viewer seats for people who only read notes.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is Fathom or Circleback cheaper?',
+    a: `For one person Circleback is slightly cheaper: Pro is ${cbPro.monthly.value} monthly or ${cbPro.yearly.value} billed yearly, versus Fathom Premium at ${faPrem.monthly.value} or ${faPrem.yearly.value}. For teams the annual prices tie: Fathom Team is ${faTeam.yearly.value} (${faTeam.minSeats}-user minimum) and Circleback Pro ${cbPro.yearly.value}; Fathom Business and Circleback Business are both ${faBiz.yearly.value} billed annually. Billed monthly, Circleback Business (${cbBiz.monthly.value}) is cheaper than Fathom Business (${faBiz.monthly.value}). Both Enterprise plans are $35 per user per month, annual only. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `Fathom. Fathom — ${fathom.freeTier.value}, with no meeting-length cap and unlimited storage. Circleback — ${circleback.freeTier.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `Fathom: ${fathom.compliance.value}. Circleback: ${circleback.compliance.value}; HIPAA is listed only on Enterprise.`,
+  },
+  {
+    q: 'Do Fathom and Circleback need a minimum number of seats?',
+    a: `Fathom Team and Business require at least ${faTeam.minSeats} users; Premium is for one person. Circleback’s pricing page states no seat minimum, and Business and Enterprise include unlimited free viewers who can open shared meetings without a paid seat.`,
+  },
+  {
+    q: 'Does either offer a free trial or a guarantee?',
+    a: `Fathom: ${fathom.trial.value}. Circleback: ${circleback.trial.value}.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fathom vs Circleback: Pricing, Features & Which Is Better (2026)"
+  description="Fathom vs Circleback compared: plan prices, free-plan limits, seat minimums, storage, automations and HIPAA/SSO, from each official pricing page."
+  slug="fathom-vs-circleback"
+  type="comparison"
+  tools={['fathom', 'circleback']}
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>Fathom and Circleback both join (or quietly record) your meetings, transcribe them and write AI notes and action items. This comparison uses figures read on each vendor’s official pricing page on <time datetime="2026-12-16">Dec 16, 2026</time> (Fathom’s plan prices matched our earlier checks), plus a few Fathom details the site owner confirmed on 2026-12-06. Where a page doesn’t state something, we say so instead of guessing.</p>
+
+  <h2>Fathom vs Circleback at a glance</h2>
+  <ComparisonMatrix tools={[fathom, circleback]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+  <p class="text-sm">Fathom matrix cells carry Fathom’s last full check date; its plan prices were re-read on {CHECKED_ON} and matched.</p>
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per user per month. Fathom Team and Business need at least {faTeam.minSeats} users; Circleback states no seat minimum. Circleback’s pricing page opens on yearly billing; its monthly prices come from the same page’s Monthly toggle. To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={circleback} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fathom vs Circleback paid plans by tier (USD per user per month), checked {CHECKED_ON}</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Fathom</th><th scope="col" class="px-3 py-2">Circleback</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, monthly</th><td class="px-3 py-2">Premium {faPrem.monthly.value}</td><td class="px-3 py-2">Pro {cbPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Individual, annual</th><td class="px-3 py-2">Premium {faPrem.yearly.value}</td><td class="px-3 py-2">Pro {cbPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team, monthly</th><td class="px-3 py-2">Team {faTeam.monthly.value} ({faTeam.minSeats}-user min) · Business {faBiz.monthly.value}</td><td class="px-3 py-2">Business {cbBiz.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team, annual</th><td class="px-3 py-2">Team {faTeam.yearly.value} · Business {faBiz.yearly.value}</td><td class="px-3 py-2">Business {cbBiz.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">{faEnt.yearly.value} (annual only)</td><td class="px-3 py-2">{cbEnt.yearly.value} (yearly only, automatic volume discounts)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Fathom says annual billing saves “25%+” and lists program offers (free time for startups in select VC/accelerator portfolios, 10 free seats for nonprofits, Business free for teams switching from Gong). Circleback lists a 30% non-profit discount and a 50% education discount for students.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>Fathom — {show(fathom.freeTier)}. Circleback — {show(circleback.freeTier)}. Both let you record as many meetings as you like, but Fathom keeps them with unlimited storage, while Circleback Free keeps only 30 days of history. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a> (core five tools).</p>
+  <h3>Recording limits and storage</h3>
+  <p>Fathom: {show(fathom.maxMeetingLength)}; {show(fathom.storage).toLowerCase()}. Circleback: {show(circleback.storage)}. Circleback’s pricing page does not state a per-meeting length limit.</p>
+  <h3>Automations, CRM and integrations</h3>
+  <p>Fathom: {show(fathom.integrations)}. Circleback: {show(circleback.integrations)}.</p>
+  <h3>Compliance, seats and trials</h3>
+  <p>Fathom: {show(fathom.compliance)}. Circleback: {show(circleback.compliance)}. Seats — Fathom: {show(fathom.perSeat)}. Circleback: {show(circleback.perSeat)}. Trials — Fathom: {show(fathom.trial)}. Circleback: {show(circleback.trial)}.</p>
+
+  <ProsCons
+    title="Fathom"
+    pros={[
+      'Unlimited recordings, transcription and storage with no meeting-length cap, including on Free.',
+      `HIPAA with a standard BAA from the Team plan (${faTeam.yearly.value} annually, ${faTeam.minSeats}-user minimum).`,
+      `Team is ${faTeam.yearly.value} billed annually, the same as Circleback Pro billed yearly.`,
+      'A 90-day money-back guarantee on paid plans.',
+    ]}
+    cons={[
+      `Team and Business need at least ${faTeam.minSeats} users.`,
+      `Premium (${faPrem.monthly.value} monthly) and Business (${faBiz.monthly.value} monthly) cost more than Circleback Pro and Business billed monthly.`,
+      'CRM sync is capped at 3 users per domain on Free, Premium and Team; unlimited CRM users start at Business.',
+      'On Free, custom summary templates and Ask Fathom are limited.',
+    ]}
+  />
+  <ProsCons
+    title="Circleback"
+    pros={[
+      'Unlimited meetings on every plan, including Free.',
+      `Lower monthly prices: Pro ${cbPro.monthly.value} and Business ${cbBiz.monthly.value}, with no seat minimum stated.`,
+      'Automations with all integrations (Notion, HubSpot, Salesforce, Attio, webhooks) from Pro.',
+      'Unlimited free viewers on Business and Enterprise.',
+    ]}
+    cons={[
+      'Free keeps meeting and recording history for only 30 days.',
+      'Recording storage is time-limited on paid plans (1 year on Pro, 2 years on Business); unlimited only on Enterprise.',
+      'HIPAA, SSO and SCIM are Enterprise-only.',
+      'The pricing page states no trial length, meeting-length limit or language count.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most people, Fathom is the better pick.</strong> Every plan, including Free, records and stores without limit and has no meeting-length cap, and the Team plan ({faTeam.yearly.value} billed annually, {faTeam.minSeats}-user minimum) includes a standard HIPAA BAA. Circleback is only slightly cheaper for one person ({cbPro.monthly.value} vs {faPrem.monthly.value} monthly).</p>
+  <p><strong>For teams, Circleback is the better value.</strong> It states no seat minimum, Business is {cbBiz.monthly.value} billed monthly versus {faBiz.monthly.value} for Fathom Business, and Business adds unlimited free viewers, so people who only read notes don’t need a paid seat. Its automations push notes into Notion, HubSpot, Salesforce and Attio from Pro.</p>
+  <p><strong>Caveats.</strong> Circleback’s monthly prices come from its pricing page’s Monthly toggle (the page opens on yearly billing). Fathom’s 30-day Premium trial is an owner-verified detail (2026-12-06), not stated on the pricing page; Circleback’s trial length is not stated either.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Fathom if…</h3>
+  <p>you want the strongest free plan, unlimited storage, meetings of any length, or a HIPAA BAA for a small team.</p>
+  <h3>Pick Circleback if…</h3>
+  <p>you are buying for a team that includes people who only read notes, you want to avoid a 2-user minimum, or you want meeting notes to flow into Notion, HubSpot, Salesforce or Attio automatically.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="fathom">See Fathom plans</AffiliateLink>
+    <AffiliateLink tool="circleback">See Circleback plans</AffiliateLink>
+  </div>
+  <p>More on Fathom: <a href="/fathom-review/">Fathom review</a>, <a href="/best-fathom-alternatives-for-agencies/">Best Fathom alternatives &amp; competitors</a>, <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a> and <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Fathom pricing: <a href={fathom.pricingUrl} rel="nofollow noopener">{fathom.pricingUrl}</a> (fathom.video/pricing redirects there) — plan prices re-read {CHECKED_ON}; full check {fathom.checked}.</li>
+    <li>Circleback pricing: <a href={circleback.pricingUrl} rel="nofollow noopener">{circleback.pricingUrl}</a> — checked {circleback.checked}.</li>
+    <li>Prices are USD list prices. Some Fathom details (trial, languages, Ask Fathom limit) were confirmed by the site owner on 2026-12-06. Vendors can change prices at any time. “Verify” means not confirmed. We have not tested either tool for this page.</li>
+  </ul>
+</ArticleLayout>

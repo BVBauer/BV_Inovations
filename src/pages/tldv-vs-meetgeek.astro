@@ -1,0 +1,167 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const tldv = toolById('tldv');
+const meetgeek = toolById('meetgeek');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const tlCaps = tldv.freeCaps!;
+const mgPro = planOf(meetgeek, 'Pro');
+const mgBiz = planOf(meetgeek, 'Business');
+// Both official pricing pages were read on 2026-12-16. tl;dv showed only annual prices (they matched); its monthly prices were
+// not shown, so the page says "see official pricing" and gives the last confirmed figure with its date.
+const CHECKED_ON = '2026-12-16';
+const tlMonthly = (p: typeof tlPro) => `see official pricing (last confirmed ${p.monthly.value} on ${p.monthly.checked})`;
+const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+// Quick Verdict picks — must agree with "Our verdict" below (MeetGeek overall and for teams on price; tl;dv for the free plan).
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'meetgeek',
+    reason: `Much cheaper paid plans: Pro is ${mgPro.yearly.value} per month billed yearly (${mgPro.monthly.value} monthly) versus tl;dv Pro at ${tlPro.yearly.value} billed annually, with transcription in 100+ languages and CRM sync from Pro. Pro caps transcription at 20 hours a month.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `tl;dv Free records and transcribes without a monthly limit (${hourLimit(tlCaps.maxMeetingMinutes)} per recording, AI notes for ${tlCaps.aiNotesMeetings} meetings, retention up to ${tlCaps.retentionMonths} months). MeetGeek Basic stops at 3 hours of transcription a month.`,
+  },
+  teams: {
+    tool: 'meetgeek',
+    reason: `Business is ${mgBiz.yearly.value} per month billed yearly (${mgBiz.monthly.value} monthly) with unlimited transcription, team spaces and a 14-day free trial with no card; tl;dv Business is ${tlBiz.yearly.value} billed annually.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv instead if you want unlimited recording storage and uploads on Pro, CRM field mapping and playbooks on Business, or EU hosting.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is tl;dv or MeetGeek cheaper?',
+    a: `MeetGeek. Billed yearly, MeetGeek Pro is ${mgPro.yearly.value} per month and Business ${mgBiz.yearly.value}, versus tl;dv Pro at ${tlPro.yearly.value} and Business at ${tlBiz.yearly.value} billed annually. Billed monthly, MeetGeek Pro is ${mgPro.monthly.value} and Business ${mgBiz.monthly.value}; tl;dv’s pricing page did not show monthly prices when we checked on ${CHECKED_ON}, so see its official pricing. MeetGeek also showed a Black Friday promotion (30% off Pro and Business for 12 months for new subscriptions), which we do not use as a price.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `tl;dv. tl;dv — ${tldv.freeTier.value}. MeetGeek — ${meetgeek.freeTier.value}.`,
+  },
+  {
+    q: 'How long can meetings be?',
+    a: `tl;dv: ${tldv.maxMeetingLength.value}. MeetGeek: ${meetgeek.maxMeetingLength.value}.`,
+  },
+  {
+    q: 'Which one supports HIPAA and SSO?',
+    a: `MeetGeek: ${meetgeek.compliance.value}. tl;dv: ${tldv.compliance.value}; HIPAA is not listed on its pricing page.`,
+  },
+  {
+    q: 'Does either offer a free trial?',
+    a: `MeetGeek: ${meetgeek.trial.value}. tl;dv: ${tldv.trial.value}.`,
+  },
+];
+---
+<ArticleLayout
+  title="tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2026)"
+  description="tl;dv vs MeetGeek compared: plan prices, free-plan limits, transcription hours, recording caps, storage and HIPAA/SSO, from each official pricing page."
+  slug="tldv-vs-meetgeek"
+  type="comparison"
+  tools={['tldv', 'meetgeek']}
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>tl;dv and MeetGeek both record your online meetings, transcribe them in 100+ languages and write AI notes. This comparison uses figures read on each vendor’s official pricing page on <time datetime="2026-12-16">Dec 16, 2026</time>. tl;dv’s page showed annual prices only that day (they matched our earlier checks); where a figure could not be re-read, we say “see official pricing” and give the last confirmed figure with its date.</p>
+
+  <h2>tl;dv vs MeetGeek at a glance</h2>
+  <ComparisonMatrix tools={[tldv, meetgeek]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+  <p class="text-sm">tl;dv matrix cells carry tl;dv’s last full check date; its annual prices were re-read on {CHECKED_ON} and matched.</p>
+
+  <h2>Pricing breakdown</h2>
+  <p>Prices are USD per seat or user per month. Neither vendor states a seat minimum; on tl;dv, any workspace member on a paid plan is a seat. To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={tldv} />
+  <PricingTable tool={meetgeek} />
+  <h3>Plan-by-plan price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">tl;dv vs MeetGeek paid plans by tier (USD per seat or user per month), checked {CHECKED_ON}</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">tl;dv</th><th scope="col" class="px-3 py-2">MeetGeek</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Pro, monthly</th><td class="px-3 py-2">Pro: {tlMonthly(tlPro)}</td><td class="px-3 py-2">Pro {mgPro.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Pro, annual</th><td class="px-3 py-2">Pro {tlPro.yearly.value}</td><td class="px-3 py-2">Pro {mgPro.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Business, monthly</th><td class="px-3 py-2">Business: {tlMonthly(tlBiz)}</td><td class="px-3 py-2">Business {mgBiz.monthly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Business, annual</th><td class="px-3 py-2">Business {tlBiz.yearly.value}</td><td class="px-3 py-2">Business {mgBiz.yearly.value}</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">Custom pricing</td><td class="px-3 py-2">Custom pricing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>tl;dv labels its annual toggle “up to 40% off” and offers a nonprofit/NGO discount on request. MeetGeek labels yearly billing “save up to 40%” and offers a 30% lifetime discount for startups, non-profits and educational organizations. <strong>Promotion:</strong> on {CHECKED_ON} MeetGeek’s pricing page showed “Black Friday 30% off Pro &amp; Business — 12 months” (code BLACKFRIDAY2026, new monthly and annual subscriptions); the prices above are the regular prices.</p>
+
+  <h2>How the plans compare</h2>
+  <h3>Free plans</h3>
+  <p>tl;dv — {show(tldv.freeTier)}. MeetGeek — {show(meetgeek.freeTier)}. tl;dv’s free plan is far more generous on volume; MeetGeek’s 3 hours a month suits occasional meetings. Check your own meeting load with the <a href="/tools/free-tier-checker/">Free Tier Checker</a> (core five tools).</p>
+  <h3>Transcription, recording limits and storage</h3>
+  <p>tl;dv: {show(tldv.maxMeetingLength)}; {show(tldv.storage).toLowerCase()}. MeetGeek: {show(meetgeek.transcriptionLimits)}. {show(meetgeek.maxMeetingLength)}. Storage — {show(meetgeek.storage)}.</p>
+  <h3>CRM and integrations</h3>
+  <p>tl;dv: {show(tldv.integrations)}. MeetGeek: {show(meetgeek.integrations)}.</p>
+  <h3>Compliance, languages and trials</h3>
+  <p>tl;dv: {show(tldv.compliance)}. MeetGeek: {show(meetgeek.compliance)}. Languages — tl;dv: {show(tldv.languages)}. MeetGeek: {show(meetgeek.languages)}. Trials — tl;dv: {show(tldv.trial)}. MeetGeek: {show(meetgeek.trial)}.</p>
+
+  <ProsCons
+    title="tl;dv"
+    pros={[
+      'Free plan records and transcribes without a monthly limit, in 100+ languages.',
+      'Unlimited recording storage on every plan, and unlimited uploads from Pro.',
+      'Business adds CRM field mapping, playbooks, team integrations and no usage-based AI fees.',
+      'SOC 2, GDPR and EU AI Act compliant, EU-hosted, with SAML/OIDC SSO and SCIM on Enterprise.',
+    ]}
+    cons={[
+      `Higher annual prices: Pro ${tlPro.yearly.value} and Business ${tlBiz.yearly.value} per seat per month.`,
+      `Every plan caps recordings at ${hourLimit(tlCaps.maxMeetingMinutes)}, and weekly web-recording capacity is capped per plan.`,
+      `Free keeps recordings up to ${tlCaps.retentionMonths} months and limits AI notes to ${tlCaps.aiNotesMeetings} meetings.`,
+      'HIPAA is not listed, and the trial length was not shown on the latest check.',
+    ]}
+  />
+  <ProsCons
+    title="MeetGeek"
+    pros={[
+      `Low prices: Pro ${mgPro.yearly.value} and Business ${mgBiz.yearly.value} per user per month billed yearly.`,
+      'CRM sync with HubSpot, Salesforce and Pipedrive, plus Zapier, Make and n8n, from Pro.',
+      'Unlimited transcription and transcript storage on Business, with a 14-day free trial and no card.',
+      'SOC 2 Type II, ISO 9001 and GDPR on every plan, HIPAA with a BAA on annual plans.',
+    ]}
+    cons={[
+      'Basic (free) allows only 3 hours of transcription a month.',
+      'Pro caps transcription at 20 hours a month ($0.50 per extra hour) and recordings at 2 hours.',
+      'Audio and video storage are time-limited below Enterprise.',
+      'Current low prices sit next to a time-limited promotion banner; budget on the regular prices.',
+    ]}
+  />
+
+  <h2>Our verdict</h2>
+  <p><strong>For most paying users and teams, MeetGeek is the better value.</strong> Billed yearly, Pro is {mgPro.yearly.value} per month versus tl;dv Pro at {tlPro.yearly.value}, and Business is {mgBiz.yearly.value} versus {tlBiz.yearly.value}. Business includes unlimited transcription, team spaces and HIPAA with a BAA on annual plans. Watch Pro’s 20-hour monthly transcription cap if you meet a lot.</p>
+  <p><strong>For a free plan, tl;dv wins clearly.</strong> It records and transcribes without a monthly limit, while MeetGeek Basic stops at 3 hours a month. tl;dv also keeps recording storage unlimited on every plan and adds CRM field mapping and playbooks on Business.</p>
+  <p><strong>Caveats.</strong> tl;dv’s monthly prices were not shown on its pricing page on {CHECKED_ON}; we show the last confirmed figures with their dates — see tl;dv’s official pricing before you buy. tl;dv’s trial length is unconfirmed.</p>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick tl;dv if…</h3>
+  <p>you want to stay on a free plan, you record a lot and want unlimited storage and uploads, or you need EU hosting and CRM field mapping and playbooks on Business.</p>
+  <h3>Pick MeetGeek if…</h3>
+  <p>you want the lowest per-user price, CRM sync with HubSpot, Salesforce or Pipedrive on a cheaper plan, unlimited transcription for a team on Business, or HIPAA with a BAA on an annual plan.</p>
+  <p>Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="tldv">See tl;dv plans</AffiliateLink>
+    <AffiliateLink tool="meetgeek">See MeetGeek plans</AffiliateLink>
+  </div>
+  <p>More on tl;dv: <a href="/tldv-review/">tl;dv review</a>, <a href="/best-tldv-alternatives-for-customer-success/">Best tl;dv alternatives for customer success calls</a>, <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a> and <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — annual prices and free-plan limits re-read {CHECKED_ON}; full check {tldv.checked}.</li>
+    <li>MeetGeek pricing: <a href={meetgeek.pricingUrl} rel="nofollow noopener">{meetgeek.pricingUrl}</a> — checked {meetgeek.checked}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. “Verify” means not confirmed. We have not tested either tool for this page.</li>
+  </ul>
+</ArticleLayout>

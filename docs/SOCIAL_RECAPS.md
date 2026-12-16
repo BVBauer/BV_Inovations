@@ -423,3 +423,39 @@ Is Read.ai worth paying for? We read its official pricing page in a browser on D
 Always confirm prices on the vendor's page before buying.
 
 Full review, with sources and check dates: https://www.sightplainreviews.com/readai-review/
+
+## Fathom vs Circleback: Pricing, Features & Which Is Better (2026) — 2026-12-16
+
+Fathom or Circleback? We read both official pricing pages on December 16, 2026 and compared what you pay and where the limits are. No hands-on scoring: published plans and limits only.
+
+**Pricing.** For one person, Circleback Pro is $18 per user billed monthly or $15 billed yearly; Fathom Premium is $20 or $16. For teams the annual prices tie: Fathom Team is $15 per user (2-user minimum) and Circleback Pro $15; both Business plans are $25 billed annually. Billed monthly, Circleback Business is $29 versus $34 for Fathom Business. Both Enterprise plans are $35 per user, annual only.
+
+**Free plans.** Fathom Free keeps unlimited recordings, transcription and storage with no meeting-length cap. Circleback Free also has unlimited meetings, but keeps meeting and recording history for only 30 days.
+
+**Compliance.** Fathom includes HIPAA with a standard BAA from Team. Circleback lists HIPAA, SSO and SCIM on Enterprise only.
+
+**Teams.** Circleback states no seat minimum and adds unlimited free viewers on Business, so people who only read notes don't need a paid seat. Its automations push notes into Notion, HubSpot, Salesforce and Attio from Pro.
+
+**Who should pick which?** Fathom for the strongest free plan, unlimited storage, meetings of any length, or a HIPAA BAA on a small team. Circleback for teams with read-only colleagues, no 2-user minimum, and note automations.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/fathom-vs-circleback/
+
+## tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2026) — 2026-12-16
+
+tl;dv or MeetGeek? We read both official pricing pages on December 16, 2026 and compared what you pay and where the limits are. No hands-on scoring: published plans and limits only.
+
+**Pricing.** Billed yearly, MeetGeek Pro is $9.99 per user per month and Business $17; tl;dv Pro is $18 and Business $29 per seat billed annually. MeetGeek billed monthly is $15.99 (Pro) and $27 (Business). tl;dv's page showed only annual prices on our check, so see its official pricing for monthly billing. MeetGeek also showed a Black Friday promotion (30% off Pro and Business for 12 months, new subscriptions); we list regular prices.
+
+**Free plans.** tl;dv Free records and transcribes without a monthly limit in 100+ languages (3-hour recordings, AI notes for 10 meetings, retention up to 3 months). MeetGeek Basic allows 3 hours of transcription a month, with recordings up to 2 hours.
+
+**Limits.** MeetGeek Pro caps transcription at 20 hours a month ($0.50 per extra hour); Business is unlimited. tl;dv caps every recording at 3 hours but keeps storage unlimited on every plan.
+
+**Compliance.** MeetGeek lists SOC 2 Type II, ISO 9001 and GDPR on every plan and HIPAA with a BAA on annual plans. tl;dv is SOC 2, GDPR and EU AI Act compliant and EU-hosted; HIPAA isn't listed.
+
+**Who should pick which?** tl;dv to stay free, for unlimited storage, or for CRM field mapping and playbooks on Business. MeetGeek for the lowest per-user price, CRM sync from Pro, and unlimited team transcription on Business.
+
+Always confirm prices on the vendor's page before buying.
+
+Full comparison, with sources and check dates: https://www.sightplainreviews.com/tldv-vs-meetgeek/

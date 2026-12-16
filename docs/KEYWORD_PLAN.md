@@ -29,3 +29,5 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 20 | **LIVE** | Read.ai Review: Honest Pros, Cons & Real Pricing |
 
 **Extra (outside the 20-page plan):** Otter vs tl;dv: Pricing, Features & Which Is Better (2026) — **LIVE** 2026-12-09 (`/otter-vs-tldv/`). This was the only missing pairing among the five tools. It does not change the routine order above.
+
+**Extra (outside the 20-page plan, task #47):** Fathom vs Circleback: Pricing, Features & Which Is Better (2026) — **LIVE** 2026-12-16 (`/fathom-vs-circleback/`) and tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2026) — **LIVE** 2026-12-16 (`/tldv-vs-meetgeek/`). Circleback and MeetGeek are secondary tools (`EXTRA_TOOLS` in `src/data/tools.ts`): comparison pages only, not in the homepage matrix, picker or calculators. They do not change the routine order above.

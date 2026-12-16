@@ -59,6 +59,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['fathom', 'tldv'],
   },
   {
+    slug: 'fathom-vs-circleback',
+    title: 'Fathom vs Circleback: Pricing, Features & Which Is Better (2026)',
+    description: 'Fathom and Circleback compared with plan prices, free-plan limits, seat minimums, storage, automations and HIPAA/SSO, from each vendor’s official pricing page.',
+    date: '2026-12-16',
+    type: 'vs',
+    tools: ['fathom', 'circleback'],
+  },
+  {
+    slug: 'tldv-vs-meetgeek',
+    title: 'tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2026)',
+    description: 'tl;dv and MeetGeek compared with plan prices, free-plan limits, transcription hours, recording caps and HIPAA/SSO, from each vendor’s official pricing page.',
+    date: '2026-12-16',
+    type: 'vs',
+    tools: ['tldv', 'meetgeek'],
+  },
+  {
     slug: 'fathom-vs-readai',
     title: 'Fathom vs Read.ai: Pricing, Features & Which Is Better (2026)',
     description: 'Fathom and Read.ai compared with plan prices, free-plan limits, meeting-length caps, CRM sync and HIPAA/SSO, using figures read from each vendor’s pricing page.',
