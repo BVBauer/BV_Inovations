@@ -108,8 +108,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-fireflies-alternatives-for-small-teams',
-    title: 'Best Fireflies Alternatives for Small Teams (2026)',
-    description: 'Fathom, tl;dv, Otter.ai and Read.ai compared for small teams on cost per seat, seat minimums, free plans and storage caps.',
+    title: 'Best Fireflies Alternatives & Competitors (2026)',
+    description: 'The best Fireflies.ai alternatives and competitors (Fathom, tl;dv, Otter.ai, Read.ai) compared on price, free plans, storage and limits, plus small teams.',
     date: '2026-12-09',
     type: 'alt',
     tools: ['fireflies', 'fathom', 'tldv', 'otter', 'readai'],

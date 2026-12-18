@@ -17,7 +17,7 @@ Publishing rule: verify vendor pricing in a browser first; add each live page to
 | 8 | **LIVE** | tl;dv vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 9 | **LIVE** | Fireflies vs Read.ai: Pricing, Features & Which Is Better (2026) |
 | 10 | **LIVE** | Best Otter Alternatives for Sales Teams (2026) |
-| 11 | **LIVE** | Best Fireflies Alternatives for Small Teams (2026) |
+| 11 | **LIVE** | Best Fireflies Alternatives & Competitors (2026) — broadened 2026-12-17 from “Best Fireflies Alternatives for Small Teams (2026)” (task #53; same URL `/best-fireflies-alternatives-for-small-teams/`, small-teams section kept; targets “fireflies alternatives / fireflies ai alternatives / fireflies competitors”) |
 | 12 | **LIVE** | Best Fathom Alternatives & Competitors (2026) — broadened 2026-12-14 from “Best Fathom Alternatives for Agencies (2026)” (task #35; same URL `/best-fathom-alternatives-for-agencies/`, agencies section kept; targets “fathom alternatives / fathom competitors / fathom ai alternatives”) |
 | 13 | **LIVE** | Best tl;dv Alternatives for Customer Success Calls (2026) |
 | 14 | **LIVE** | Best Read.ai Alternatives for Remote Teams (2026) |

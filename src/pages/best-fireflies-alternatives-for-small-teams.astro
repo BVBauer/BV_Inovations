@@ -73,7 +73,20 @@ const quickVerdict: QuickVerdictPicks = {
   },
 };
 
+// Re-check 2026-12-17 (#53): Fireflies, Otter.ai, Fathom and Read.ai pricing pages re-read (no price changes).
+// tl;dv annual prices re-read from the rendered official page (Pro $18, Business $29 billed annually; no change).
+const RECHECK_LABEL = 'Dec 17, 2026';
+const langShort = (t: Tool) => (t.languages.value ?? 'Not confirmed').split(' (')[0];
+
 const faqs = [
+  {
+    q: 'What are the best Fireflies alternatives?',
+    a: `The main Fireflies.ai competitors are Fathom, tl;dv, Otter.ai and Read.ai. Fathom is our best overall pick for most teams because every plan has unlimited storage and no meeting-length cap (Team is ${price(faTeam.yearly.value)} per user billed annually, with a ${faTeam.minSeats}-user minimum). tl;dv has the most flexible free-and-paid team setup, Otter.ai Pro is the cheapest paid seat (${price(otPro.yearly.value)} per user billed annually, up to ${otPro.maxSeats} members) and Read.ai allows longer meetings (${hours(rdPro.maxMeetingMinutes)} on Pro). Prices checked ${CHECKED_ON}; re-checked ${RECHECK_LABEL}.`,
+  },
+  {
+    q: 'What is the best free Fireflies alternative?',
+    a: `Fathom Free: ${fathom.freeTier.value}, with unlimited storage and no meeting-length cap. tl;dv Free also records and transcribes without limit, but keeps data up to ${tlCaps.retentionMonths} months and writes AI notes for ${tlCaps.aiNotesMeetings} meetings. Fireflies Free stores ${ffCaps.storageMinutes} minutes per team in total.`,
+  },
   {
     q: 'What is the best Fireflies alternative for a small team?',
     a: `Fathom, for most teams of 2 to 10. Fathom Team is ${faTeam.yearly.value} per month billed annually or ${faTeam.monthly.value} monthly, with a ${faTeam.minSeats}-user minimum, unlimited storage, no meeting-length cap and a HIPAA BAA. Fireflies Pro is cheaper per seat (${price(ffPro.yearly.value)} annually) but caps storage at 8,000 minutes per seat and recordings at ${hours(ffPro.maxMeetingMinutes)}. Prices checked ${CHECKED_ON}.`,
@@ -101,19 +114,32 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Best Fireflies Alternatives for Small Teams (2026)"
-  description={`Fireflies’ free plan stores ${ffCaps.storageMinutes} minutes per team and Pro caps recordings at ${hours(ffPro.maxMeetingMinutes)}. We compare Fathom, tl;dv, Otter.ai and Read.ai for small teams on cost per seat, seat minimums, free plans and storage, from each vendor’s pricing page.`}
+  title="Best Fireflies Alternatives & Competitors (2026)"
+  description="The best Fireflies.ai alternatives and competitors (Fathom, tl;dv, Otter.ai, Read.ai) on price, free plans, storage and limits, plus small teams."
   slug="best-fireflies-alternatives-for-small-teams"
   type="alternatives"
   tools={['fathom', 'tldv', 'otter', 'readai', 'fireflies']}
   datePublished="2026-12-09"
-  dateModified="2026-12-09"
+  dateModified="2026-12-17"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Fireflies.ai is a strong, low-cost note-taker, but small teams tend to run into the same walls: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. This roundup compares four alternatives on what matters to a team of 2 to 10: what each seat costs, seat minimums, how far the free plan goes, and storage caps. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-09">{CHECKED_ON}</time>.</p>
+  <p>Looking for Fireflies alternatives? The main Fireflies.ai competitors are <strong>Fathom</strong>, <strong>tl;dv</strong>, <strong>Otter.ai</strong> and <strong>Read.ai</strong>. Fireflies.ai itself is a strong, low-cost note-taker, so this is not a “Fireflies is bad” list. People look for a Fireflies AI alternative for narrower reasons: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. Below we compare all four on price, free plans, storage and meeting limits, then go deeper for small teams. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-13">{CHECKED_ON}</time> and re-checked on {RECHECK_LABEL}.</p>
 
-  <h2>The short list</h2>
+  <h2>Best Fireflies alternatives at a glance</h2>
+  <ul>
+    <li><strong>Best overall: Fathom</strong> — unlimited storage and no meeting-length cap on every plan, including Free. Team is {price(faTeam.yearly.value)} per user billed annually ({faTeam.minSeats}-user minimum); Premium ({price(faPrem.yearly.value)} annually) is sold for individuals.</li>
+    <li><strong>Best when only some teammates need paid features: tl;dv</strong> — Free and paid members can share a workspace, Free records and transcribes without limit, and Pro is {price(tlPro.yearly.value)} billed annually.</li>
+    <li><strong>Cheapest paid seat: Otter.ai</strong> — Pro is {price(otPro.yearly.value)} per user billed annually, for workspaces of up to {otPro.maxSeats} members, with conversations up to {hours(otPro.maxMeetingMinutes)}.</li>
+    <li><strong>Best for longer meetings among the alternatives: Read.ai</strong> — {hours(rdPro.maxMeetingMinutes)} per meeting on Pro ({price(rdPro.yearly.value)} billed annually) with unlimited storage, but a thin free plan.</li>
+    <li><strong>Stay on Fireflies</strong> if Pro’s {hours(ffPro.maxMeetingMinutes)} recording limit and 8,000 minutes per seat are enough: at {price(ffPro.yearly.value)} per seat billed annually it is one of the cheapest options, with {langShort(fireflies)}.</li>
+  </ul>
+  <p>Head-to-head comparisons with Fireflies: <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a>, <a href="/fireflies-vs-tldv/">Fireflies vs tl;dv</a>, <a href="/fireflies-vs-otter/">Fireflies vs Otter</a> and <a href="/fireflies-vs-readai/">Fireflies vs Read.ai</a>.</p>
+
+  <h2>Fireflies alternatives for small teams</h2>
+  <p>Small teams tend to run into the same walls: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. The rest of this page compares the four alternatives on what matters to a team of 2 to 10: what each seat costs, seat minimums, how far the free plan goes, and storage caps.</p>
+
+  <h3>The short list for small teams</h3>
   <ul>
     <li><strong>Fathom</strong> — best overall for small teams: unlimited storage and no length cap on every plan; Team is {price(faTeam.yearly.value)} per user billed annually ({faTeam.minSeats}-user minimum).</li>
     <li><strong>tl;dv</strong> — best when only some teammates need paid features: Free and paid members share a workspace, and storage is unlimited on every plan.</li>
