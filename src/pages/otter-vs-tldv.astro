@@ -4,23 +4,41 @@ import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import { toolById, planOf, show } from '../data/tools';
 import type { QuickVerdictPicks } from '../data/verdict';
 
 const otter = toolById('otter');
 const tldv = toolById('tldv');
+const otBasic = planOf(otter, 'Basic');
 const otPro = planOf(otter, 'Pro');
 const otBiz = planOf(otter, 'Business');
 const otEnt = planOf(otter, 'Enterprise');
 const otStudent = planOf(otter, 'Student');
+const tlFree = planOf(tldv, 'Free');
 const tlPro = planOf(tldv, 'Pro');
 const tlBiz = planOf(tldv, 'Business');
 const otCaps = otter.freeCaps!;
 const tlCaps = tldv.freeCaps!;
-const CHECKED_ON = checkDatesText([otter, tldv]);
+
+// Official pricing pages re-checked 2026-12-17: Otter.ai and tl;dv annual prices unchanged; tl;dv monthly prices were not shown
+// on the latest check, so monthly cells say "See official pricing" with the last confirmed figure and date from tools.ts.
+const RECHECK = '2026-12-17';
+const RECHECK_LABEL = 'Dec 17, 2026';
 const price = (s: string | null) => s?.split(' (')[0] ?? 'Not confirmed';
+const perMo = (val: string | null | undefined) => (val && val.startsWith('$') ? `${val.split(' (')[0].replace(/ per (seat|user)$/, '')}/mo` : val ?? 'See official pricing');
+const tlMonthlyNote = (p: typeof tlPro) => `Last confirmed ${p.monthly.value} on ${p.monthly.checked}`;
 const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
 const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
+
+const sideBySide = [
+  { level: 'Free plan', ot: `Basic: ${otBasic.monthly.value}`, otNote: '300 mins a month, 30 mins per conversation, 25 conversations kept', tl: `Free: ${tlFree.monthly.value}`, tlNote: 'Unlimited recordings, 3-hour limit, up to 3-month retention, AI notes for 10 meetings' },
+  { level: 'Entry paid (billed monthly)', ot: `Pro: ${perMo(otPro.monthly.value)} per user`, otNote: '', tl: 'Pro: See official pricing', tlNote: tlMonthlyNote(tlPro) },
+  { level: 'Entry paid (billed annually)', ot: `Pro: ${perMo(otPro.yearly.value)} per user`, otNote: 'Regular annual price ($99.96 a year)', tl: `Pro: ${perMo(tlPro.yearly.value)} per seat`, tlNote: 'Billed annually' },
+  { level: 'Business (billed monthly)', ot: `${perMo(otBiz.monthly.value)} per user`, otNote: 'Promotion: $24 for the first 3 months (20% off)', tl: 'See official pricing', tlNote: tlMonthlyNote(tlBiz) },
+  { level: 'Business (billed annually)', ot: `${perMo(otBiz.yearly.value)} per user`, otNote: 'Regular annual price', tl: `${perMo(tlBiz.yearly.value)} per seat`, tlNote: 'Billed annually' },
+  { level: 'Enterprise', ot: 'Custom pricing (see official pricing)', otNote: `${otEnt.minSeats}-user minimum for SSO/SCIM`, tl: 'Custom pricing (see official pricing)', tlNote: 'Organization CRM scope, custom terms' },
+  { level: 'Student / teacher', ot: `${perMo(otStudent.monthly.value)} monthly`, otNote: `or ${otStudent.yearly.value}`, tl: 'Not listed', tlNote: 'Nonprofit/NGO discount on request' },
+];
 
 // Non-pricing details read on official vendor pages on 2026-12-09 (desktop-app and security/privacy pages, cited in Sources).
 const OT_DESKTOP = 'https://otter.ai/desktop';
@@ -33,7 +51,7 @@ const TL_PRIVACY = 'https://tldv.io/privacy/';
 const quickVerdict: QuickVerdictPicks = {
   overall: {
     tool: 'otter',
-    reason: `Cheaper at every published paid tier: Pro is ${price(otPro.yearly.value)} billed annually or ${otPro.monthly.value} monthly, versus tl;dv Pro at ${tlPro.yearly.value} or ${tlPro.monthly.value} per seat, and Business is ${otBiz.yearly.value} annually versus ${tlBiz.yearly.value}.`,
+    reason: `Cheaper at every published annual paid tier: Pro is ${price(otPro.yearly.value)} billed annually (${otPro.monthly.value} monthly) versus tl;dv Pro at ${tlPro.yearly.value} billed annually, and Business is ${otBiz.yearly.value} annually versus ${tlBiz.yearly.value}.`,
   },
   free: {
     tool: 'tldv',
@@ -52,7 +70,7 @@ const quickVerdict: QuickVerdictPicks = {
 const faqs = [
   {
     q: 'Is Otter or tl;dv cheaper?',
-    a: `Otter is cheaper at every published paid tier. For one person, Otter Pro is ${otPro.monthly.value} monthly or ${price(otPro.yearly.value)} billed annually (a regular price), versus tl;dv Pro at ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually. For teams, Otter Business is ${otBiz.monthly.value} monthly (list price; a 3-month promotion has been shown) or ${otBiz.yearly.value} annually, versus tl;dv Business at ${tlBiz.monthly.value} or ${tlBiz.yearly.value}. Both Enterprise plans are custom-priced, and Otter also sells student/teacher Pro at ${otStudent.yearly.value}. Checked ${CHECKED_ON}.`,
+    a: `Otter is cheaper at every published annual paid tier. Billed annually, Otter Pro is ${price(otPro.yearly.value)} per user (regular price) versus tl;dv Pro at ${tlPro.yearly.value} per seat, and Otter Business is ${otBiz.yearly.value} per user versus tl;dv Business at ${tlBiz.yearly.value} per seat. Billed monthly, Otter Pro is ${otPro.monthly.value} and Business is ${otBiz.monthly.value} (with a 3-month $24 promotion); tl;dv monthly prices were not shown on our latest check, so see tl;dv’s official pricing (last confirmed ${tlPro.monthly.value} Pro on ${tlPro.monthly.checked}, ${tlBiz.monthly.value} Business on ${tlBiz.monthly.checked}). Both Enterprise plans are custom-priced, and Otter offers student/teacher Pro at ${otStudent.yearly.value}. Official pricing pages re-checked ${RECHECK_LABEL}.`,
   },
   {
     q: 'Which has the better free plan?',
@@ -78,16 +96,37 @@ const faqs = [
 ---
 <ArticleLayout
   title="Otter vs tl;dv: Pricing, Features & Which Is Better (2026)"
-  description="Otter.ai and tl;dv compared on plan prices, free-plan limits, recording caps, languages, bot-free recording and AI training."
+  description="Otter.ai and tl;dv compared on dated plan prices, free-plan limits, recording caps, languages, bot-free recording and AI training."
   slug="otter-vs-tldv"
   type="comparison"
   tools={['otter', 'tldv']}
   datePublished="2026-12-09"
-  dateModified="2026-12-10"
+  dateModified="2026-12-18"
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Otter.ai and tl;dv both record and transcribe your online meetings and turn them into AI notes. This comparison uses figures read on each vendor’s pricing page on <time datetime="2026-12-09">{CHECKED_ON}</time>, plus recording and privacy details from each vendor’s official desktop-app and security or privacy pages. Otter’s only promotion on the latest check was a 3-month offer on monthly Business, which we label as a promo; where a page didn’t show something, we say so.</p>
+  <p>Otter.ai and tl;dv both record and transcribe your online meetings and turn them into AI notes. We re-checked Otter.ai and tl;dv’s official pricing pages on <time datetime={RECHECK}>{RECHECK_LABEL}</time> (no price changes on Otter.ai or tl;dv’s annual plans; tl;dv’s monthly view was not shown, so monthly cells point to official pricing with the last confirmed date). Recording and privacy details come from each vendor’s desktop-app and security or privacy pages.</p>
+
+  <h2>Side-by-side pricing</h2>
+  <p>Otter.ai and tl;dv plan prices lined up level by level. Prices are USD, per user (Otter) or per seat (tl;dv), re-checked <time datetime={RECHECK}>{RECHECK_LABEL}</time>.</p>
+  <div class="no-prose overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Otter.ai and tl;dv prices side by side, checked {RECHECK}</caption>
+      <thead class="bg-brand-900 text-white">
+        <tr><th scope="col" class="px-3 py-2">Plan level</th><th scope="col" class="px-3 py-2">Otter.ai</th><th scope="col" class="px-3 py-2">tl;dv</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {sideBySide.map((r) => (
+          <tr class="even:bg-slate-50">
+            <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{r.level}</th>
+            <td class="px-3 py-2">{r.ot}{r.otNote && <p class="mt-0.5 text-xs text-slate-500">{r.otNote}</p>}</td>
+            <td class="px-3 py-2">{r.tl}{r.tlNote && <p class="mt-0.5 text-xs text-slate-500">{r.tlNote}</p>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Sources: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> and <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a>, re-checked {RECHECK_LABEL}. Otter’s “2027 Head Start Sale” banner (40% off Pro and Business annual, subject to Otter’s promotional offer terms) is a limited-time promotion and is not reflected above; plan cards still showed the regular annual prices. tl;dv’s monthly prices were not shown on the latest check, so confirm monthly rates on tl;dv’s pricing page.</p>
 
   <h2>Otter vs tl;dv at a glance</h2>
   <ComparisonMatrix tools={[otter, tldv]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
@@ -96,26 +135,11 @@ const faqs = [
   <p>Prices are USD per user or seat per month. Otter Basic and Pro workspaces hold up to 5 members and Business up to {otBiz.maxSeats}; tl;dv lists no seat minimum, and you pay only for workspace members on a paid plan (Free and paid members can share a workspace). To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
   <PricingTable tool={otter} />
   <PricingTable tool={tldv} />
-  <h3>Plan-by-plan price match-up</h3>
-  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
-    <table class="w-full min-w-[36rem] text-left text-sm">
-      <caption class="sr-only">Otter vs tl;dv paid plans by tier (USD per user or seat per month)</caption>
-      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Otter.ai</th><th scope="col" class="px-3 py-2">tl;dv</th></tr></thead>
-      <tbody class="divide-y divide-slate-200">
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, monthly</th><td class="px-3 py-2">Pro {otPro.monthly.value}</td><td class="px-3 py-2">Pro {tlPro.monthly.value}</td></tr>
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid, annual</th><td class="px-3 py-2">Pro {price(otPro.yearly.value)}</td><td class="px-3 py-2">Pro {tlPro.yearly.value}</td></tr>
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, monthly</th><td class="px-3 py-2">Business {otBiz.monthly.value}</td><td class="px-3 py-2">Business {tlBiz.monthly.value}</td></tr>
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team tier, annual</th><td class="px-3 py-2">Business {otBiz.yearly.value}</td><td class="px-3 py-2">Business {tlBiz.yearly.value}</td></tr>
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">Custom pricing</td><td class="px-3 py-2">Custom pricing</td></tr>
-        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Student / teacher</th><td class="px-3 py-2">Student {otStudent.yearly.value}</td><td class="px-3 py-2">Not listed</td></tr>
-      </tbody>
-    </table>
-  </div>
   <h3>Reading the prices correctly</h3>
   <ul>
-    <li><strong>Otter’s annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, both billed annually (confirmed {otter.checked}).</li>
+    <li><strong>Otter’s annual prices are regular prices.</strong> {price(otPro.yearly.value)} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, both billed annually, are Otter’s regular annual prices. Otter has also displayed a “2027 Head Start Sale: 40% off Pro annual and Business annual” banner; because plan cards still list {price(otPro.yearly.value)} and {otBiz.yearly.value}, we list those regular prices and do not compute a sale price.</li>
     <li><strong>Otter Business monthly:</strong> {otBiz.monthly.value} list price, with a “20% off for 3 months” promotion ($24 per user) shown next to it. A footnote says “Offer valid for first-time subscribers only” without tying it to a specific price, so budget on {otBiz.monthly.value}.</li>
-    <li><strong>tl;dv</strong> labels its annual toggle “up to 40% off” and offers a nonprofit/NGO discount on request.</li>
+    <li><strong>tl;dv annual vs monthly:</strong> tl;dv labels its annual toggle “up to 40% off” (Pro {tlPro.yearly.value}, Business {tlBiz.yearly.value}, re-confirmed {RECHECK_LABEL}) and offers a nonprofit/NGO discount on request. Monthly prices were not displayed in the latest check (last confirmed {tlPro.monthly.value} Pro on {tlPro.monthly.checked} and {tlBiz.monthly.value} Business on {tlBiz.monthly.checked}), so check tl;dv’s pricing page if you plan to pay month to month.</li>
   </ul>
 
   <h2>How the plans compare</h2>
@@ -135,7 +159,7 @@ const faqs = [
   <ProsCons
     title="Otter.ai"
     pros={[
-      `Cheaper at every published paid tier: Pro ${price(otPro.yearly.value)} and Business ${otBiz.yearly.value} billed annually.`,
+      `Cheaper at every published annual paid tier: Pro ${price(otPro.yearly.value)} and Business ${otBiz.yearly.value} billed annually.`,
       `${hours(otBiz.maxMeetingMinutes)} per conversation on Business, longer than tl;dv’s ${hourLimit(tlCaps.maxMeetingMinutes)} limit.`,
       `Student/teacher Pro at ${otStudent.yearly.value}.`,
       'Salesforce, HubSpot and Zapier from Pro, and a desktop app that records without a bot.',
@@ -156,7 +180,7 @@ const faqs = [
       'Desktop app for bot-free recording, and Free and paid members can share a workspace.',
     ]}
     cons={[
-      `More expensive: Pro is ${tlPro.monthly.value} monthly or ${tlPro.yearly.value} annually, Business ${tlBiz.monthly.value} or ${tlBiz.yearly.value}.`,
+      `More expensive on annual paid tiers: Pro is ${tlPro.yearly.value} and Business ${tlBiz.yearly.value} billed annually (monthly rates unconfirmed on latest check — see official pricing).`,
       `Every plan has a ${hourLimit(tlCaps.maxMeetingMinutes)} recording limit, and weekly web-recording capacity is capped per plan.`,
       `Free keeps recordings up to ${tlCaps.retentionMonths} months and limits AI notes to ${tlCaps.aiNotesMeetings} meetings.`,
       'HIPAA is not listed, Enterprise is custom-priced, and the trial length was not shown.',
@@ -164,9 +188,9 @@ const faqs = [
   />
 
   <h2>Our verdict</h2>
-  <p><strong>For most people who pay for a notetaker, Otter is the better value.</strong> It is cheaper at every published paid tier — Pro is {otPro.monthly.value} monthly or {price(otPro.yearly.value)} billed annually versus tl;dv Pro at {tlPro.monthly.value} or {tlPro.yearly.value}, and Business is {otBiz.yearly.value} annually versus {tlBiz.yearly.value} — and Otter Business allows {hours(otBiz.maxMeetingMinutes)} per conversation versus tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} recording limit on every plan.</p>
+  <p><strong>For most people who pay for a notetaker, Otter is the better value.</strong> It is cheaper at every published annual paid tier — Pro is {price(otPro.yearly.value)} billed annually ({otPro.monthly.value} monthly) versus tl;dv Pro at {tlPro.yearly.value} annually, and Business is {otBiz.yearly.value} annually versus {tlBiz.yearly.value} — and Otter Business allows {hours(otBiz.maxMeetingMinutes)} per conversation versus tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} recording limit on every plan.</p>
   <p><strong>Choose tl;dv if you stay on a free plan, or if languages and privacy matter most.</strong> tl;dv Free records and transcribes without limit in {tldv.languages.value}, where Otter Basic stops at {otCaps.monthlyMinutes} minutes a month and 30 minutes per conversation. tl;dv is EU-hosted, and its privacy policy says customer content isn’t used to train AI.</p>
-  <p><strong>Caveats.</strong> Otter Pro caps conversations at 90 minutes, shorter than tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} limit, and Otter Business tops out at {otBiz.maxSeats} members. tl;dv Free keeps recordings for up to {tlCaps.retentionMonths} months, and its trial length was not shown on the pricing page, so we mark it unconfirmed.</p>
+  <p><strong>Caveats.</strong> Otter Pro caps conversations at 90 minutes, shorter than tl;dv’s {hourLimit(tlCaps.maxMeetingMinutes)} limit, and Otter Business tops out at {otBiz.maxSeats} members. tl;dv Free keeps recordings for up to {tlCaps.retentionMonths} months, its monthly pricing was not shown on the latest check, and its trial length was not shown on the pricing page, so we mark it unconfirmed.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick Otter.ai if…</h3>
@@ -182,10 +206,10 @@ const faqs = [
 
   <h2>Sources and methodology</h2>
   <ul>
-    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — checked {otter.checked}.</li>
-    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — checked {tldv.checked}.</li>
+    <li>Otter.ai pricing: <a href={otter.pricingUrl} rel="nofollow noopener">{otter.pricingUrl}</a> — full check {otter.checked}, re-checked {RECHECK} (no list-price changes).</li>
+    <li>tl;dv pricing: <a href={tldv.pricingUrl} rel="nofollow noopener">{tldv.pricingUrl}</a> — full check {tldv.checked}, annual plans re-checked {RECHECK} (no changes; monthly prices not shown on latest check, last confirmed {tlPro.monthly.checked} for Pro and {tlBiz.monthly.checked} for Business).</li>
     <li>Bot-free recording — Otter: <a href={OT_DESKTOP} rel="nofollow noopener">{OT_DESKTOP}</a>; tl;dv: <a href={TL_DESKTOP} rel="nofollow noopener">{TL_DESKTOP}</a> and <a href={TL_DESKTOP_HELP} rel="nofollow noopener">{TL_DESKTOP_HELP}</a> — read 2026-12-09.</li>
     <li>AI training and privacy — Otter: <a href={OT_SECURITY} rel="nofollow noopener">{OT_SECURITY}</a>; tl;dv: <a href={TL_PRIVACY} rel="nofollow noopener">{TL_PRIVACY}</a> — read 2026-12-09.</li>
-    <li>Prices are USD list prices read in a browser; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. Promotional prices are labelled. “Verify” means not confirmed.</li>
   </ul>
 </ArticleLayout>
