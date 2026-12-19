@@ -1,0 +1,245 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { TOOLS, toolById, planOf } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const otter = toolById('otter');
+const tldv = toolById('tldv');
+const fathom = toolById('fathom');
+const readai = toolById('readai');
+
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const ffEnt = planOf(fireflies, 'Enterprise');
+
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const otEnt = planOf(otter, 'Enterprise');
+const otStudent = planOf(otter, 'Student');
+
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+
+const rdPro = planOf(readai, 'Pro');
+const rdEnt = planOf(readai, 'Enterprise');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+
+const RECHECK = '2026-12-17';
+const RECHECK_LABEL = 'Dec 17, 2026';
+
+// Worked 5-seat annual cost per month (effective monthly, billed annually) from verified regular prices
+const seats = 5;
+const annual5 = {
+  otterPro: (8.33 * seats).toFixed(2),
+  firefliesPro: (10 * seats).toFixed(0),
+  fathomTeam: (15 * seats).toFixed(0),
+  readaiPro: (15 * seats).toFixed(0),
+  tldvPro: (18 * seats).toFixed(0),
+  firefliesBiz: (19 * seats).toFixed(0),
+  otterBiz: (19.99 * seats).toFixed(2),
+};
+
+const rows = [
+  {
+    tool: fireflies,
+    reviewHref: '/fireflies-review/',
+    free: 'Unlimited transcription with Auto-Join (3 manual uploads + sign-up credits), 400 mins team storage, 20 AI credits, 2-hr cap',
+    entryMo: `${ffPro.monthly.value} (Pro)`,
+    entryYr: `${ffPro.yearly.value} (Pro)`,
+    mid: `Business: ${ffBiz.monthly.value} mo / ${ffBiz.yearly.value} yr`,
+    top: `Enterprise: ${ffEnt.yearly.value} (annual only; SSO, SCIM, HIPAA BAA)`,
+    promo: 'None shown (7-day Business free trial; card required)',
+  },
+  {
+    tool: otter,
+    reviewHref: '/otter-review/',
+    free: 'Basic: 300 mins/user/mo, 30 mins/conversation, 3 lifetime imports, 25 most recent conversations, 20 AI Chat queries/mo',
+    entryMo: `${otPro.monthly.value} (Pro)`,
+    entryYr: `${otPro.yearly.value} (Pro)`,
+    mid: `Business: ${otBiz.monthly.value} mo / ${otBiz.yearly.value} yr`,
+    top: `Enterprise: Custom (${otEnt.minSeats}-user min for SSO/SCIM; HIPAA add-on)`,
+    promo: 'Promo banners: "2027 Head Start Sale: 40% off Pro/Business annual" (Dec 15–17; cards still show regular $8.33 / $19.99); Business monthly $24/user for first 3 mos (20% off $30 list)',
+  },
+  {
+    tool: tldv,
+    reviewHref: '/tldv-review/',
+    free: 'Unlimited recordings & transcription (100+ languages), up to 3-mo retention, AI notes for 10 meetings, 5 uploads, 3-hr cap',
+    entryMo: `See official pricing (Pro last confirmed ${tlPro.monthly.value} on ${tlPro.monthly.checked})`,
+    entryYr: `${tlPro.yearly.value} per seat (Pro)`,
+    mid: `Business: See official pricing (last confirmed ${tlBiz.monthly.value} on ${tlBiz.monthly.checked}) / ${tlBiz.yearly.value} yr`,
+    top: 'Enterprise: Custom pricing (SSO, SCIM)',
+    promo: 'Annual billing labelled "up to 40% off"; nonprofit/NGO discount on request',
+  },
+  {
+    tool: fathom,
+    reviewHref: '/fathom-review/',
+    free: 'Unlimited recordings, transcription, length & storage; custom summary templates on first 5 calls/mo; 10 Ask Fathom queries/mo; CRM sync up to 3 users/domain',
+    entryMo: `${faPrem.monthly.value} (Premium); Team ${faTeam.monthly.value} (2-user min)`,
+    entryYr: `${faPrem.yearly.value} (Premium); Team ${faTeam.yearly.value} (2-user min)`,
+    mid: `Business: ${faBiz.monthly.value} mo / ${faBiz.yearly.value} yr (2-user min)`,
+    top: `Enterprise: ${faEnt.yearly.value} (annual only; SSO, Okta SCIM, custom BAA)`,
+    promo: 'None shown (30-day Premium trial; 90-day money-back guarantee on paid plans)',
+  },
+  {
+    tool: readai,
+    reviewHref: '/readai-review/',
+    free: '5 meeting transcripts & reports/mo, 1-hr max per meeting, no file uploads',
+    entryMo: `${rdPro.monthly.value} (Pro)`,
+    entryYr: `${rdPro.yearly.value} (Pro)`,
+    mid: `Enterprise: ${rdEnt.monthly.value} mo / ${rdEnt.yearly.value} yr`,
+    top: `Enterprise+: ${rdEntPlus.monthly.value} mo / ${rdEntPlus.yearly.value} yr (${rdEntPlus.minSeats}-license min; HIPAA, SAML/SCIM)`,
+    promo: 'None shown',
+  },
+];
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: { tool: 'fireflies', reason: `Lowest regular paid entry for teams at $10/seat/mo annual ($18 monthly) with 100+ languages and a published $39/seat Enterprise tier.` },
+  free: { tool: 'fathom', reason: 'Unlimited free recordings, transcription, meeting length and storage—no monthly minute cap.' },
+  teams: { tool: 'fathom', reason: `Team starts at $15/user/mo annual (2-user min) and includes HIPAA with a standard BAA.` },
+};
+
+const faqs = [
+  {
+    q: 'Which AI note-taker has the cheapest paid plan in December 2026?',
+    a: `On regular annual billing, Otter.ai Pro is lowest at $8.33/user/month ($99.96/year), followed by Fireflies.ai Pro at $10/seat/month. On monthly billing, Otter.ai Pro is $16.99/user/month and Fireflies.ai Pro is $18/seat/month. Otter.ai also offers a Student/Teacher Pro plan at ${otStudent.yearly.value} (${otStudent.monthly.value} monthly).`,
+  },
+  {
+    q: 'Which AI note-taker has the best free plan?',
+    a: 'Fathom has the most generous free tier for recording volume: unlimited recordings, transcription, meeting length and storage (with custom summary templates capped at 5 calls/month and 10 Ask Fathom queries/month). tl;dv also offers unlimited recordings and transcription on Free, with up to 3-month retention and AI notes for 10 meetings.',
+  },
+  {
+    q: 'Are Otter.ai’s promo banners the regular price?',
+    a: 'No. On Dec 15–17, 2026 Otter.ai showed a "2027 Head Start Sale: 40% off Pro annual and Business annual" banner while the annual plan cards still displayed the regular $8.33 (Pro) and $19.99 (Business) prices. Business monthly ($30/user list) has also been shown with a 3-month $24/user first-time promo. Budget on the regular list prices.',
+  },
+  {
+    q: 'Why do tl;dv monthly prices say "See official pricing"?',
+    a: 'During our Dec 16–17, 2026 re-checks of tldv.io/app/pricing/, the monthly toggle prices were not displayed in the captured view (annual prices $18 Pro and $29 Business were confirmed). Rather than guess, we show the last confirmed monthly figures ($29 Pro on Dec 13, $39 Business on Dec 12) and link to the official pricing page.',
+  },
+  {
+    q: 'Which AI note-takers include HIPAA compliance and a BAA?',
+    a: 'Fathom includes HIPAA with a standard BAA starting on Team ($15/user/mo annual, 2-user min). Fireflies.ai includes HIPAA with a BAA on Enterprise ($39/seat/mo, annual only). Read.ai includes HIPAA on Enterprise+ ($29.75/mo annual, 5-license min). Otter.ai offers HIPAA as an Enterprise add-on (custom pricing).',
+  },
+];
+---
+<ArticleLayout
+  title="AI Note-Taker Pricing Compared (Dec 2026)"
+  description="Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai pricing compared side by side: monthly vs annual plans, free-tier limits, seat minimums and promos, verified Dec 2026."
+  slug="ai-notetaker-pricing"
+  type="guide"
+  tools={['fireflies', 'otter', 'tldv', 'fathom', 'readai']}
+  datePublished="2026-12-19"
+  dateModified="2026-12-19"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>
+    Every AI meeting assistant advertises a low starting price, but the real cost depends on monthly vs. annual billing, seat minimums, free-plan storage caps and whether promo banners are temporary. Below is a single side-by-side table covering all five major note-takers—<strong>Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai</strong>—using regular USD list prices verified from each vendor’s official pricing page (all five re-checked {RECHECK_LABEL}; promotions are labelled separately as promotions, never substituted for list prices).
+  </p>
+
+  <h2>All 5 AI note-takers compared (Dec 2026)</h2>
+  <p class="text-sm text-slate-600">
+    Annual figures are the effective per-month price when billed annually. All five tools bill per seat/user on paid tiers.
+  </p>
+  <div class="not-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="border-b border-slate-200 px-3 py-3">Tool</th>
+          <th class="border-b border-slate-200 px-3 py-3">Free plan limits</th>
+          <th class="border-b border-slate-200 px-3 py-3">Entry paid (monthly)</th>
+          <th class="border-b border-slate-200 px-3 py-3">Entry paid (annual / mo)</th>
+          <th class="border-b border-slate-200 px-3 py-3">Mid-tier / Business</th>
+          <th class="border-b border-slate-200 px-3 py-3">Top / Enterprise</th>
+          <th class="border-b border-slate-200 px-3 py-3">Promos &amp; trials</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">
+              <a href={r.reviewHref} class="text-brand-700 hover:underline">{r.tool.name}</a>
+            </th>
+            <td class="px-3 py-3 text-slate-700">{r.free}</td>
+            <td class="px-3 py-3 text-slate-900">{r.entryMo}</td>
+            <td class="px-3 py-3 font-medium text-slate-900">{r.entryYr}</td>
+            <td class="px-3 py-3 text-slate-700">{r.mid}</td>
+            <td class="px-3 py-3 text-slate-700">{r.top}</td>
+            <td class="px-3 py-3 text-xs text-slate-600">{r.promo}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Worked example: 5-person team on annual billing</h2>
+  <p>
+    Using regular annual per-seat prices (excluding temporary promotions), here is what a {seats}-seat team pays per month billed annually:
+  </p>
+  <ul>
+    <li><strong>Otter.ai Pro:</strong> ${annual5.otterPro}/month (${(8.33 * seats * 12).toFixed(2)}/year) — note Pro caps workspaces at 5 members; a 6th seat requires Business (${annual5.otterBiz}/month for 5 seats).</li>
+    <li><strong>Fireflies.ai Pro:</strong> ${annual5.firefliesPro}/month (${10 * seats * 12}/year) — Business is ${annual5.firefliesBiz}/month for unlimited storage and team analytics.</li>
+    <li><strong>Fathom Team:</strong> ${annual5.fathomTeam}/month (${15 * seats * 12}/year) — clears the 2-user minimum and adds a standard HIPAA BAA.</li>
+    <li><strong>Read.ai Pro:</strong> ${annual5.readaiPro}/month (${15 * seats * 12}/year) — all workspace seats must be on the same plan.</li>
+    <li><strong>tl;dv Pro:</strong> ${annual5.tldvPro}/month (${18 * seats * 12}/year) — unlimited AI notes and storage.</li>
+  </ul>
+  <p>
+    Want to plug in your exact seat count and monthly meeting hours? Use our <a href="/tools/meeting-roi-calculator/">Meeting ROI &amp; Cost Calculator</a> or check whether a free plan fits your team in the <a href="/tools/free-tier-checker/">Free-Tier Checker</a>.
+  </p>
+
+  <h2>Promotions vs. regular list prices</h2>
+  <p>
+    We never treat a temporary sale banner as the standard price. As of {RECHECK_LABEL}:
+  </p>
+  <ul>
+    <li><strong>Otter.ai (promo):</strong> A site banner advertised a “2027 Head Start Sale: 40% off Pro annual and Business annual” (no end date shown), while the annual cards continued showing regular $8.33 (Pro) and $19.99 (Business). Monthly Business ($30 list) has also appeared with a 3-month $24 first-time promo (“20% off for 3 months”). Always budget on $8.33 / $19.99 annual or $16.99 / $30 monthly after any intro period.</li>
+    <li><strong>tl;dv (annual discount &amp; monthly check):</strong> Annual billing is labelled “up to 40% off” relative to monthly billing. Because the monthly toggle did not render on our Dec 16–17 capture, check <a href={tldv.pricingUrl} rel="nofollow noopener">tldv.io/app/pricing/</a> directly before paying month-to-month.</li>
+    <li><strong>Fireflies.ai, Fathom, Read.ai:</strong> No temporary discount banners were shown on {RECHECK_LABEL}; all listed figures are regular prices.</li>
+  </ul>
+
+  <h2>Full plan ladders by tool</h2>
+  <PricingTable tool={fireflies} />
+  <div class="not-prose my-3 flex flex-wrap items-center gap-3 text-sm">
+    <AffiliateLink tool="fireflies" variant="secondary">Check Fireflies.ai official pricing</AffiliateLink>
+    <a href="/fireflies-review/" class="font-semibold text-brand-600 hover:underline">Read our Fireflies.ai review →</a>
+  </div>
+
+  <PricingTable tool={otter} />
+  <div class="not-prose my-3 flex flex-wrap items-center gap-3 text-sm">
+    <AffiliateLink tool="otter" variant="secondary">Check Otter.ai official pricing</AffiliateLink>
+    <a href="/otter-review/" class="font-semibold text-brand-600 hover:underline">Read our Otter.ai review →</a>
+  </div>
+
+  <PricingTable tool={tldv} />
+  <div class="not-prose my-3 flex flex-wrap items-center gap-3 text-sm">
+    <AffiliateLink tool="tldv" variant="secondary">Check tl;dv official pricing</AffiliateLink>
+    <a href="/tldv-review/" class="font-semibold text-brand-600 hover:underline">Read our tl;dv review →</a>
+  </div>
+
+  <PricingTable tool={fathom} />
+  <div class="not-prose my-3 flex flex-wrap items-center gap-3 text-sm">
+    <AffiliateLink tool="fathom" variant="secondary">Check Fathom official pricing</AffiliateLink>
+    <a href="/fathom-review/" class="font-semibold text-brand-600 hover:underline">Read our Fathom review →</a>
+  </div>
+
+  <PricingTable tool={readai} />
+  <div class="not-prose my-3 flex flex-wrap items-center gap-3 text-sm">
+    <AffiliateLink tool="readai" variant="secondary">Check Read.ai official pricing</AffiliateLink>
+    <a href="/readai-review/" class="font-semibold text-brand-600 hover:underline">Read our Read.ai review →</a>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {TOOLS.map((t) => (
+      <li>{t.name}: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — verified {t.checked}, re-checked {RECHECK}.</li>
+    ))}
+    <li>All prices are USD list prices. Annual prices are effective monthly rates billed yearly. Track historical shifts on our <a href="/pricing-changes/">price change log</a>.</li>
+  </ul>
+</ArticleLayout>

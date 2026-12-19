@@ -119,6 +119,7 @@ const faqs = [
 
   <h2>Real pricing: every plan</h2>
   <PricingTable tool={tldv} />
+  <p class="text-sm text-slate-600">Comparing prices across all five note-takers? See <a href="/ai-notetaker-pricing/">AI note-taker pricing compared (Dec 2026)</a>.</p>
   <p>Annual billing cuts Pro by about {proSave}% ({price(tlPro.yearly.value)} instead of {price(tlPro.monthly.value)} per seat a month) and Business by about {bizSave}% ({price(tlBiz.yearly.value)} instead of {price(tlBiz.monthly.value)}). The only badge on the page is “up to 40% off” for annual billing; no time-limited promotion was shown. {pricierThanAll && <>Billed annually, Pro at {price(tlPro.yearly.value)} costs more than the entry paid plan of every other tool we track (Otter Pro {price(otPro.yearly.value)}, Fireflies Pro {price(ffPro.yearly.value)}, Read.ai Pro {price(rdPro.yearly.value)}, Fathom Premium {price(faPrem.yearly.value)}).</>}</p>
 
   <h2>What a team actually pays</h2>
