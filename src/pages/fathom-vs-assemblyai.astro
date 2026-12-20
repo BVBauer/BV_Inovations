@@ -1,0 +1,146 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const assemblyai = toolById('assemblyai');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const faEnt = planOf(fathom, 'Enterprise');
+const CHECKED_ON = '2026-12-20';
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Fathom is a ready-to-use AI meeting note-taker for Zoom, Google Meet and Microsoft Teams (unlimited free recordings and storage; paid from ${faPrem.yearly.value} annual). AssemblyAI is a developer Speech-to-Text API billed per audio hour, not a meeting app.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `For end users, Fathom Free gives unlimited recordings, transcripts and storage with no meeting-length cap. For developers, AssemblyAI's free tier includes up to 185 hours of pre-recorded and 333 hours of streaming API transcription with no credit card.`,
+  },
+  teams: {
+    tool: 'fathom',
+    reason: `Business teams get instant meeting capture, CRM sync, shared playlists and a standard HIPAA BAA from Team (${faTeam.yearly.value} annual, ${faTeam.minSeats}-user minimum) without writing code.`,
+  },
+  note: {
+    tool: 'assemblyai',
+    text: `Pick AssemblyAI if you are an engineering team building your own transcription app, notetaker or voice agent and want pay-as-you-go API pricing ($0.15–$0.21/hr pre-recorded; $0.30/hr realtime) instead of per-seat SaaS.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Are Fathom and AssemblyAI the same kind of product?',
+    a: `No. Fathom is a turnkey AI meeting assistant that joins Zoom, Google Meet and Microsoft Teams calls, records them and generates notes and CRM updates out of the box. AssemblyAI is a developer Speech-to-Text and Voice AI API: you send audio files or streams to its API and build your own interface, storage and workflows.`,
+  },
+  {
+    q: 'Is Fathom or AssemblyAI cheaper?',
+    a: `It depends on whether you want a finished app or raw API transcription. Fathom charges per user per month: Free ($0), Premium (${faPrem.monthly.value} monthly / ${faPrem.yearly.value} annual), Team (${faTeam.monthly.value} / ${faTeam.yearly.value}, ${faTeam.minSeats}-user min), Business (${faBiz.monthly.value} / ${faBiz.yearly.value}) and Enterprise (${faEnt.yearly.value} annual only). AssemblyAI charges per audio hour with no seat fees: $0.15/hr (Universal-2) or $0.21/hr (STT-3.7) for pre-recorded audio, and $0.30/hr for Realtime, plus optional add-ons like speaker diarization ($0.02/hr pre-recorded; $0.12/hr realtime) and summarization ($0.02–$0.07/hr). Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free tier?',
+    a: `For individuals joining video calls, Fathom Free offers unlimited recordings, transcription and storage with no meeting-length cap (custom summary templates cover the first 5 calls/month and Ask Fathom is capped at 10 queries/month). For developers testing an API, AssemblyAI's free tier requires no credit card and includes up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription.`,
+  },
+  {
+    q: 'Can AssemblyAI join Zoom or Google Meet calls automatically?',
+    a: `No. AssemblyAI does not ship a calendar-connected meeting bot or end-user workspace. To record Zoom, Meet or Teams calls with AssemblyAI, your engineering team has to capture or stream the audio via a bot service, desktop client or SDK and send it to AssemblyAI's Pre-recorded, Sync or Realtime API.`,
+  },
+  {
+    q: 'Which supports more languages?',
+    a: `AssemblyAI's Universal-2 model ($0.15/hr) supports 99 languages, while AssemblyAI-STT-3.7 ($0.21/hr) and STT-3.7-Realtime ($0.30/hr) support 32 languages. Fathom supports ${fathom.languages.value}.`,
+  },
+];
+---
+<ArticleLayout
+  title="Fathom vs AssemblyAI: Turnkey Meeting App vs Speech-to-Text API (2026)"
+  description="Fathom vs AssemblyAI compared on what each actually does, official pricing (per-seat SaaS vs per-hour API), free tiers, languages and when to buy vs build."
+  slug="fathom-vs-assemblyai"
+  type="comparison"
+  tools={['fathom', 'assemblyai']}
+  datePublished="2026-12-20"
+  dateModified="2026-12-20"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p>People compare <strong>Fathom</strong> and <strong>AssemblyAI</strong> because both turn meeting audio into accurate transcripts and summaries — yet they solve different jobs. Fathom is a ready-to-use AI meeting note-taker for Zoom, Google Meet and Microsoft Teams. AssemblyAI is a developer Speech-to-Text and Voice AI API billed per audio hour. This comparison uses AssemblyAI’s official pricing page read on <time datetime="2026-12-20">Dec 20, 2026</time> and Fathom’s verified pricing page figures.</p>
+
+  <h2>Fathom vs AssemblyAI at a glance</h2>
+  <ComparisonMatrix tools={[fathom, assemblyai]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Turnkey App' }]} />
+
+  <h2>Pricing breakdown: per-seat SaaS vs per-hour API</h2>
+  <p>Fathom prices per user seat (Team and Business require at least {faTeam.minSeats} users). AssemblyAI has no seat fees and no monthly minimum on pay-as-you-go — you pay only for the audio hours and add-ons your code sends to the API. To model Fathom seat costs for your team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
+  <PricingTable tool={fathom} />
+  <PricingTable tool={assemblyai} />
+
+  <h3>Cost math: 20 hours of meetings per user per month</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fathom vs AssemblyAI monthly cost model at 20 meeting hours per month, checked {CHECKED_ON}</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Workload</th><th scope="col" class="px-3 py-2">Fathom</th><th scope="col" class="px-3 py-2">AssemblyAI (API only)</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">1 person, 20 hrs/mo (basic notes)</th><td class="px-3 py-2">Free ($0) or Premium {faPrem.yearly.value} annual</td><td class="px-3 py-2">$3.00–$4.20/mo pre-recorded ($0.15–$0.21/hr) + $0.40 diarization + $0.40–$1.40 summary (plus your own app/capture)</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">10-person team, 200 hrs/mo</th><td class="px-3 py-2">Team {faTeam.yearly.value} × 10 = $140/mo annual (or Business {faBiz.yearly.value} × 10 = $250/mo)</td><td class="px-3 py-2">$30–$42/mo pre-recorded ($60/mo Realtime at $0.30/hr) — API compute only, before engineering &amp; hosting</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>AssemblyAI’s raw API bill is far lower at scale, but it does not include calendar sync, a meeting bot, a searchable team library, CRM field mapping or user support. If you would have to build and maintain that wrapper yourself, Fathom is cheaper for almost any non-engineering team.</p>
+
+  <h2>Where each tool wins</h2>
+  <h3>Choose Fathom when you want a finished meeting assistant</h3>
+  <ul>
+    <li><strong>Zero engineering:</strong> connects to Zoom, Google Meet and Teams in minutes with no code.</li>
+    <li><strong>Generous free tier:</strong> {show(fathom.freeTier)} with no meeting-length cap.</li>
+    <li><strong>Published HIPAA BAA:</strong> {show(fathom.compliance)}.</li>
+  </ul>
+
+  <h3>Choose AssemblyAI when you are building a product or custom pipeline</h3>
+  <ul>
+    <li><strong>Usage-based pricing:</strong> pay $0.15/hr (Universal-2, 99 languages), $0.21/hr (STT-3.7, 32 languages) or $0.30/hr (STT-3.7-Realtime) with no per-seat licensing.</li>
+    <li><strong>Specialized modes &amp; guardrails:</strong> Medical Mode ($0.15/hr), Vet Mode ($0.15/hr), PII text redaction ($0.12/hr realtime), Keyterms Prompting and LLM Gateway.</li>
+    <li><strong>High-scale streaming:</strong> automatic scaling from 100 sessions/minute on pay-as-you-go with no concurrency ceiling.</li>
+  </ul>
+
+  <h2>Pros and cons</h2>
+  <div class="grid gap-4 md:grid-cols-2">
+    <ProsCons
+      title="Fathom"
+      pros={[
+        'Turnkey Zoom, Google Meet and Microsoft Teams app — ready in minutes.',
+        'Unlimited recordings, transcripts and storage on Free with no length cap.',
+        `Standard HIPAA BAA included from Team (${faTeam.yearly.value} annual, ${faTeam.minSeats}-user min).`,
+      ]}
+      cons={[
+        'Per-seat SaaS pricing scales with headcount.',
+        'Not a developer Speech-to-Text API for embedding into your own product.',
+        'CRM sync capped at 2 users per domain on Team (unlimited on Business).',
+      ]}
+    />
+    <ProsCons
+      title="AssemblyAI"
+      pros={[
+        'Transparent per-audio-hour pricing ($0.15–$0.30/hr) with no seat fees or commitments.',
+        'Free tier with up to 185 hrs pre-recorded + 333 hrs streaming, no credit card.',
+        '99 languages on Universal-2, plus Realtime, Medical/Vet modes and PII redaction.',
+      ]}
+      cons={[
+        'Developer API only — no meeting bot, web workspace or built-in CRM sync.',
+        'Requires engineering time to capture audio, store transcripts and build UI.',
+        'Add-ons (diarization, summarization, PII redaction) add to the per-hour base rate.',
+      ]}
+    />
+  </div>
+
+  <h2>Our verdict</h2>
+  <p><strong>Buy Fathom</strong> if you want a meeting note-taker your team can use today. <strong>Build with AssemblyAI</strong> if you are shipping your own transcription software, voice agent or custom audio pipeline and want pay-as-you-go API pricing. For a deeper look at Fathom’s plans, read our <a href="/fathom-review/">Fathom review</a>, or compare all five turnkey note-takers in <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared</a>.</p>
+
+  <div class="not-prose mt-6 flex flex-wrap gap-3">
+    <AffiliateLink tool="fathom" label="Visit Fathom" />
+    <AffiliateLink tool="assemblyai" label="Visit AssemblyAI" variant="secondary" />
+  </div>
+</ArticleLayout>

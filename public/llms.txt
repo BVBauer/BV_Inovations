@@ -35,3 +35,6 @@
 - [Price change log](https://www.sightplainreviews.com/pricing-changes/)
 - [Affiliate disclosure](https://www.sightplainreviews.com/affiliate-disclosure/)
 - [AI Note-Taker Pricing Compared (Dec 2026)](https://www.sightplainreviews.com/ai-notetaker-pricing/): Single side-by-side pricing table for Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai.
+- [Fathom vs AssemblyAI](https://www.sightplainreviews.com/fathom-vs-assemblyai/)
+- [tl;dv vs Sembly AI](https://www.sightplainreviews.com/tldv-vs-sembly/)
+- [Best Avoma Alternatives & Competitors (2026)](https://www.sightplainreviews.com/best-avoma-alternatives/)

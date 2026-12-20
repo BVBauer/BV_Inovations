@@ -1,0 +1,142 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const tldv = toolById('tldv');
+const sembly = toolById('sembly');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const sbBasic = planOf(sembly, 'Basic');
+const sbPro = planOf(sembly, 'Pro');
+const sbMax = planOf(sembly, 'MAX');
+const CHECKED_ON = '2026-12-20';
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'tldv',
+    reason: `tl;dv’s free plan gives unlimited recordings and transcription (up to 3 hrs/meeting, 10 AI notes, 3-month retention) and lets Free and paid users share one workspace. Sembly AI starts cheaper on annual individual billing (Basic ${sbBasic.yearly.value}) and adds Webex support plus published HIPAA/SSO on MAX (${sbMax.yearly.value} annual).`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `tl;dv Free includes unlimited recordings and transcription (10 AI notes, 3-month retention). Sembly Free caps at 5 meeting hours and 1 month of meeting/video history.`,
+  },
+  teams: {
+    tool: 'sembly',
+    reason: `Sembly Pro (${sbPro.yearly.value} annual) matches tl;dv Pro (${tlPro.yearly.value} annual) while adding Webex support and consent tracking; Sembly MAX (${sbMax.yearly.value} annual) adds HIPAA, custom SSO and audit logs at a published price.`,
+  },
+  note: {
+    tool: 'sembly',
+    text: `Pick Sembly AI if you use Webex, want a $10/mo annual individual plan, or need HIPAA + custom SSO + audit logs on a published tier (MAX, $30/user/mo billed annually). Pick tl;dv for EU hosting, mixed free/paid seats or unlimited free recordings.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Is tl;dv or Sembly AI cheaper?',
+    a: `For one person paying annually, Sembly AI Basic is ${sbBasic.yearly.value} billed annually, versus tl;dv Pro at ${tlPro.yearly.value} billed annually. At the team tier, Sembly Pro (${sbPro.yearly.value} annual) and tl;dv Pro (${tlPro.yearly.value} annual) are nearly identical; Sembly MAX is ${sbMax.yearly.value} annual (with HIPAA and SSO), while tl;dv Business is ${tlBiz.yearly.value} annual. Both pricing pages default to annual rates; check each vendor’s pricing page for current month-to-month billing. Checked ${CHECKED_ON}.`,
+  },
+  {
+    q: 'Which has the better free plan?',
+    a: `tl;dv. tl;dv Free includes unlimited recordings and transcription (up to 3 hours per meeting, 10 AI notes, 5 uploads, 3-month retention). Sembly AI Free caps at 5 meeting hours and keeps meeting, video and artifact history for 1 month.`,
+  },
+  {
+    q: 'Which one supports Webex?',
+    a: `Sembly AI lists Google Meet, Microsoft Teams, Zoom and Webex across all plans including Free. tl;dv focuses on Zoom, Google Meet and Microsoft Teams.`,
+  },
+  {
+    q: 'Which one offers HIPAA compliance and SSO?',
+    a: `Sembly AI lists HIPAA compliance, custom SSO and audit logs on its published MAX plan (${sbMax.yearly.value} billed annually) and custom contracts/DPAs on Enterprise. tl;dv is EU-hosted and GDPR, SOC 2 and EU AI Act compliant, but HIPAA is not listed on its pricing page.`,
+  },
+  {
+    q: 'Do both offer a free trial?',
+    a: `Sembly AI lists a 7-day free trial on Basic, Pro and MAX. tl;dv’s pricing page does not state a paid-plan trial length (you can start on its Free plan).`,
+  },
+];
+---
+<ArticleLayout
+  title="tl;dv vs Sembly AI: Pricing, Free Plans & Compliance (2026)"
+  description="tl;dv vs Sembly AI compared on official annual pricing, free-plan limits, retention windows, Webex support, EU hosting vs HIPAA/SSO and who should pick each."
+  slug="tldv-vs-sembly"
+  type="comparison"
+  tools={['tldv', 'sembly']}
+  datePublished="2026-12-20"
+  dateModified="2026-12-20"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p><strong>tl;dv</strong> and <strong>Sembly AI</strong> both record and transcribe online meetings, write AI summaries and support multi-meeting AI chat. The real differences show up in their free plans, meeting-platform coverage (Sembly includes Webex), retention windows and compliance (EU hosting/EU AI Act on tl;dv vs published HIPAA + custom SSO on Sembly MAX). Sembly AI’s figures were read on its official pricing page on <time datetime="2026-12-20">Dec 20, 2026</time>.</p>
+
+  <h2>tl;dv vs Sembly AI at a glance</h2>
+  <ComparisonMatrix tools={[tldv, sembly]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Free Plan & EU Hosting' }]} />
+
+  <h2>Pricing breakdown</h2>
+  <p>Both vendors display annual billing by default. Sembly’s Basic plan ($10/mo billed annually) undercuts tl;dv Pro ($18/user/mo billed annually) for solo users, while Sembly Pro ($20/user/mo annual) and tl;dv Pro ($18/user/mo annual) sit right next to each other for teams. Check each vendor’s pricing toggle if you plan to pay monthly.</p>
+  <PricingTable tool={tldv} />
+  <PricingTable tool={sembly} />
+
+  <h3>Plan-by-plan annual price match-up</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">tl;dv vs Sembly AI annual plans (USD per user per month), checked {CHECKED_ON}</caption>
+      <thead class="bg-brand-900 text-white"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">tl;dv (annual)</th><th scope="col" class="px-3 py-2">Sembly AI (annual)</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Free</th><td class="px-3 py-2">$0 — unlimited recordings/transcripts, 10 AI notes, 3-mo retention</td><td class="px-3 py-2">$0 — 5 meeting hours, 1-mo history, 0 Studio credits</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Entry paid</th><td class="px-3 py-2">Pro {tlPro.yearly.value}</td><td class="px-3 py-2">Basic {sbBasic.yearly.value} (individual, 12-mo history, 1,500 credits)</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Team / Pro</th><td class="px-3 py-2">Pro {tlPro.yearly.value} (unlimited AI notes, Zapier, MCP, API)</td><td class="px-3 py-2">Pro {sbPro.yearly.value} (24-mo history, multi-meeting chat, MCP, consent tracking)</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Upper tier</th><td class="px-3 py-2">Business {tlBiz.yearly.value} (CRM field mapping, AI coaching)</td><td class="px-3 py-2">MAX {sbMax.yearly.value} (unlimited history, HIPAA, custom SSO, audit log)</td></tr>
+        <tr class="odd:bg-white even:bg-slate-50"><th scope="row" class="px-3 py-2 font-semibold">Enterprise</th><td class="px-3 py-2">Custom pricing</td><td class="px-3 py-2">Custom pricing (500+ users, DPAs)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Key differences that decide the pick</h2>
+  <ul>
+    <li><strong>Mixed free &amp; paid workspaces:</strong> tl;dv lets Free and paid members share one workspace, so occasional users do not need a paid seat.</li>
+    <li><strong>Video &amp; history retention:</strong> Sembly gates retention by tier — 1 / 12 / 24 months / unlimited for meeting &amp; artifact history, and 1 / 3 / 6 / 12 months for video retention across Free / Basic / Pro / MAX. tl;dv keeps Free data up to 3 months and removes that cap on paid plans.</li>
+    <li><strong>Compliance &amp; hosting:</strong> tl;dv is EU-hosted with GDPR, SOC 2 and EU AI Act compliance (no HIPAA listed). Sembly MAX ($30/user/mo annual) publishes HIPAA compliance, custom SSO and audit logs without requiring an Enterprise sales call.</li>
+    <li><strong>Meeting platforms:</strong> Sembly explicitly lists Zoom, Google Meet, Microsoft Teams and Webex on every tier.</li>
+  </ul>
+
+  <h2>Pros and cons</h2>
+  <div class="grid gap-4 md:grid-cols-2">
+    <ProsCons
+      title="tl;dv"
+      pros={[
+        'Unlimited recordings and transcription on Free (3-hour cap per call, 10 AI notes).',
+        'Free and paid members can share one workspace.',
+        'EU-hosted with GDPR, SOC 2 and EU AI Act compliance.',
+      ]}
+      cons={[
+        '3-hour recording limit applies on every plan, Enterprise included.',
+        'No $10 individual tier — paid starts at Pro ($18/user/mo annual).',
+        'HIPAA is not listed on the pricing page.',
+      ]}
+    />
+    <ProsCons
+      title="Sembly AI"
+      pros={[
+        'Lower solo entry price ($10/mo billed annually on Basic, 7-day free trial).',
+        'Supports Zoom, Google Meet, Microsoft Teams and Webex.',
+        'Published HIPAA compliance, custom SSO and audit log on MAX ($30/user/mo annual).',
+      ]}
+      cons={[
+        'Free plan caps at 5 meeting hours and 1 month of history.',
+        'Video retention is capped at 3–12 months even on Basic, Pro and MAX.',
+        'Monthly billing rates are not shown in the default pricing view.',
+      ]}
+    />
+  </div>
+
+  <h2>Our verdict</h2>
+  <p><strong>Pick tl;dv</strong> if you want the stronger free plan, mixed free/paid seats or EU hosting and EU AI Act compliance. <strong>Pick Sembly AI</strong> if you need Webex support, a $10/mo annual individual plan or published HIPAA + custom SSO + audit logs on MAX ($30/user/mo annual). Read our full <a href="/tldv-review/">tl;dv review</a> or compare all five core tools in <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared</a>.</p>
+
+  <div class="not-prose mt-6 flex flex-wrap gap-3">
+    <AffiliateLink tool="tldv" label="Visit tl;dv" />
+    <AffiliateLink tool="sembly" label="Visit Sembly AI" variant="secondary" />
+  </div>
+</ArticleLayout>

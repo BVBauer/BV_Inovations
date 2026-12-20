@@ -218,6 +218,30 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'guide',
     tools: ['fireflies', 'otter', 'tldv', 'fathom', 'readai'],
   },
+  {
+    slug: 'fathom-vs-assemblyai',
+    title: 'Fathom vs AssemblyAI: Turnkey Meeting App vs Speech-to-Text API (2026)',
+    description: 'Fathom vs AssemblyAI compared on what each actually does, official pricing (per-seat SaaS vs per-hour API), free tiers, languages and when to buy vs build.',
+    date: '2026-12-20',
+    type: 'vs',
+    tools: ['fathom', 'assemblyai'],
+  },
+  {
+    slug: 'tldv-vs-sembly',
+    title: 'tl;dv vs Sembly AI: Pricing, Free Plans & Compliance (2026)',
+    description: 'tl;dv vs Sembly AI compared on official annual pricing, free-plan limits, retention windows, Webex support, EU hosting vs HIPAA/SSO and who should pick each.',
+    date: '2026-12-20',
+    type: 'vs',
+    tools: ['tldv', 'sembly'],
+  },
+  {
+    slug: 'best-avoma-alternatives',
+    title: 'Best Avoma Alternatives & Competitors (2026): Pricing & Picks',
+    description: 'Fathom, Fireflies.ai, tl;dv, Otter.ai and Read.ai compared against Avoma on real Dec 2026 pricing, free plans, CRM sync, add-on costs and HIPAA/SSO.',
+    date: '2026-12-20',
+    type: 'alt',
+    tools: ['avoma', 'fathom', 'fireflies', 'tldv', 'otter', 'readai'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>

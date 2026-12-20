@@ -52,6 +52,24 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'Circleback Affiliates',
     applyUrl: null,
   },
+  assemblyai: {
+    url: 'https://www.assemblyai.com/', // plain homepage (untracked); developer API (2026-12-20)
+    placeholder: true,
+    program: 'none',
+    applyUrl: null,
+  },
+  sembly: {
+    url: 'https://www.sembly.ai/', // plain homepage (untracked); check affiliate program separately (2026-12-20)
+    placeholder: true,
+    program: 'unknown',
+    applyUrl: null,
+  },
+  avoma: {
+    url: 'https://www.avoma.com/', // plain homepage (untracked); check affiliate program separately (2026-12-20)
+    placeholder: true,
+    program: 'unknown',
+    applyUrl: null,
+  },
   meetgeek: {
     url: 'https://meetgeek.ai/', // plain homepage (untracked); MeetGeek lists an affiliate program in its menu — not applied (2026-12-16)
     placeholder: true,

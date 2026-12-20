@@ -129,6 +129,9 @@ const RD = 'https://www.read.ai/plans-pricing';
 /** Secondary tools (comparison pages only; not in the homepage matrix, picker or calculators). */
 const CB = 'https://circleback.ai/pricing';
 const MG = 'https://meetgeek.ai/pricing';
+const AA = 'https://www.assemblyai.com/pricing';
+const SB = 'https://www.sembly.ai/pricing/';
+const AV = 'https://www.avoma.com/pricing';
 const CHECKED_BY_SOURCE: Record<string, string> = {
   [FF]: CHECKED_BY_TOOL.fireflies,
   [OT]: CHECKED_BY_TOOL.otter,
@@ -137,6 +140,9 @@ const CHECKED_BY_SOURCE: Record<string, string> = {
   [RD]: CHECKED_BY_TOOL.readai,
   [CB]: '2026-12-16',
   [MG]: '2026-12-16',
+  [AA]: '2026-12-20',
+  [SB]: '2026-12-20',
+  [AV]: '2026-12-20',
 };
 
 /** Vendor details Bryan verified on 2026-12-06 (kept verbatim for the audit trail; the figures below are merged into TOOLS). */
@@ -567,6 +573,98 @@ export const EXTRA_TOOLS: Tool[] = [
     pricingNotes: [
       'Promotion seen 2026-12-16: “BLACK FRIDAY 30% OFF Pro & Business — 12 Months” with code BLACKFRIDAY2026 for new monthly and annual subscriptions (a countdown was shown). No sale price is calculated here; the listed prices are the regular plan prices.',
       'Startups, non-profits and educational organizations get a 30% lifetime discount (contact MeetGeek). HIPAA with a BAA is on annual plans only.',
+    ],
+  },
+  {
+    id: 'assemblyai',
+    name: 'AssemblyAI',
+    url: 'https://www.assemblyai.com',
+    pricingUrl: AA,
+    checked: '2026-12-20',
+    tagline: 'Developer Speech-to-Text and Voice AI API billed per audio hour (not a turnkey meeting bot).',
+    freeTier: v(AA, 'Free tier (no credit card required): up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription, up to 5 new streaming connections per minute'),
+    entryMonthly: v(AA, 'Pay-as-you-go: $0.15/hr (Universal-2) or $0.21/hr (STT-3.7) pre-recorded; $0.30/hr Realtime'),
+    entryYearly: v(AA, 'Pay-as-you-go per audio hour (custom volume discounts on Enterprise)'),
+    perSeat: v(AA, 'Usage-based per audio hour (not per user seat); no minimum monthly commitment on pay-as-you-go'),
+    transcriptionLimits: v(AA, 'Free: up to 185 hrs pre-recorded / 333 hrs streaming. Pay-as-you-go: billed monthly on actual audio hours; starting streaming limit 100 sessions/min with automatic scaling'),
+    maxMeetingLength: v(AA, 'Sync API: up to 20 minutes per request; async pre-recorded and streaming APIs have no published meeting-length cap on the pricing page'),
+    storage: u(AA, 'API-first (developers store outputs in their own app); retention windows are not stated on the pricing page'),
+    languages: v(AA, '99 languages on Universal-2 ($0.15/hr); 32 languages on AssemblyAI-STT-3.7 ($0.21/hr) and STT-3.7-Realtime ($0.30/hr)'),
+    integrations: v(AA, 'Developer APIs (Pre-recorded, Streaming, Sync, Speech Understanding, Guardrails, LLM Gateway); no built-in Zoom/Teams/Meet bot or native CRM sync'),
+    compliance: v(AA, 'PII text redaction add-on ($0.12/hr realtime) and enterprise security/SLAs via custom contracts; HIPAA/SSO specifics are not priced on the self-serve table'),
+    trial: v(AA, 'Free tier with no credit card required (up to 185 hrs pre-recorded + 333 hrs streaming)'),
+    bestFor: v(AA, 'Engineering teams building custom transcription, voice agents or meeting apps that need per-hour API pricing instead of per-seat SaaS', 'Editorial summary of the verified figures above.'),
+    plans: [
+      { name: 'Free', monthly: v(AA, '$0'), yearly: v(AA, '$0'), includes: ['Up to 185 hours pre-recorded transcription', 'Up to 333 hours streaming transcription', 'No credit card required', 'Up to 5 new streaming connections/min'] },
+      { name: 'Pre-recorded API', monthly: v(AA, '$0.15–$0.21 /hr'), yearly: v(AA, '$0.15–$0.21 /hr'), includes: ['Universal-2: $0.15/hr (99 languages)', 'AssemblyAI-STT-3.7: $0.21/hr (32 languages)', 'Speaker diarization add-on: $0.02/hr', 'Summarization add-on: $0.02–$0.07/hr'] },
+      { name: 'Realtime / Sync API', monthly: v(AA, '$0.30–$0.45 /hr'), yearly: v(AA, '$0.30–$0.45 /hr'), includes: ['STT-3.7-Realtime: $0.30/hr (32 languages, notetakers/ambient)', 'STT-3.7-Realtime-Agent: $0.45/hr (voice agents)', 'Sync API: $0.30/hr (up to 20 min/request)', 'Realtime diarization / PII redaction: $0.12/hr each'] },
+      { name: 'Enterprise', monthly: v(AA, 'Custom pricing'), yearly: v(AA, 'Custom pricing'), includes: ['Custom volume pricing', 'Custom rate limits & enhanced concurrency', 'Enterprise SLAs & security review'] },
+    ],
+    pricingNotes: [
+      'AssemblyAI is a developer API billed per audio hour, not a seat-based meeting app. You build or connect your own audio capture, UI and CRM workflows.',
+      'Optional add-ons on the pricing page: Speaker Diarization ($0.02/hr pre-recorded; $0.12/hr realtime), Keyterms Prompting ($0.05/hr on STT-3.7; included on Universal-2 and Realtime), Summarization ($0.02/hr low effort; $0.07/hr medium effort), Medical Mode ($0.15/hr), Vet Mode ($0.15/hr).',
+    ],
+  },
+  {
+    id: 'sembly',
+    name: 'Sembly AI',
+    url: 'https://www.sembly.ai',
+    pricingUrl: SB,
+    checked: '2026-12-20',
+    tagline: 'AI meeting assistant for Zoom, Google Meet, Microsoft Teams and Webex with multi-meeting chat, consent tracking and HIPAA on MAX.',
+    schemaPrice: 10,
+    freeTier: v(SB, 'Free ($0): 5 meeting hours, 1 month of meeting/video/artifact history, 0 monthly Studio credits, Zoom/Google Meet/Teams/Webex'),
+    entryMonthly: u(SB, 'See official pricing (default page shows annual prices: $10/mo Basic, $20/user/mo Pro, $30/user/mo MAX)'),
+    entryYearly: v(SB, '$10 per month (Basic, billed annually); Pro is $20 per user per month billed annually'),
+    perSeat: v(SB, 'Basic is $10/mo for individuals; Pro ($20) and MAX ($30) are per user per month billed annually'),
+    transcriptionLimits: v(SB, 'Meeting hours: 5 hours on Free; unlimited online meetings on Basic, Pro, MAX and Enterprise'),
+    maxMeetingLength: u(SB, 'Not stated on the pricing page we read'),
+    storage: v(SB, 'Meeting & artifact history: 1 month (Free), 12 months (Basic), 24 months (Pro), unlimited (MAX, Enterprise). Video retention: 1, 3, 6, 12 months (Custom on Enterprise)'),
+    languages: v(SB, 'Multi-lingual transcription listed on Basic and above (exact language count is not stated on the pricing page)'),
+    integrations: v(SB, 'Workspace integrations and MCP listed from Pro ($20/user/mo billed annually)'),
+    compliance: v(SB, 'Pro adds consent tracking. MAX ($30/user/mo billed annually) adds HIPAA compliance, custom SSO and audit log. Enterprise adds custom contracts and DPAs'),
+    trial: v(SB, '7-day free trial on Basic, Pro and MAX'),
+    bestFor: v(SB, 'Teams on Zoom, Meet, Teams or Webex that want multi-meeting AI chat, MCP/workspace integrations (Pro) or HIPAA + SSO + audit logs at a published price (MAX)', 'Editorial summary of the verified figures above.'),
+    plans: [
+      { name: 'Free', monthly: v(SB, '$0'), yearly: v(SB, '$0'), includes: ['5 meeting hours', '1 month meeting, video & artifact history', '0 monthly Studio credits', 'Zoom, Google Meet, Teams & Webex'] },
+      { name: 'Basic', monthly: u(SB, 'See official pricing'), yearly: v(SB, '$10 per month'), includes: ['Unlimited online meetings', 'Audio & video recordings, multi-lingual transcription', '12-month meeting/artifact history, 3-month video retention', '1,500 monthly Studio credits', '7-day free trial'] },
+      { name: 'Pro', monthly: u(SB, 'See official pricing'), yearly: v(SB, '$20 per user'), includes: ['Custom meeting notes templates & multi-meeting AI chat', 'Workspace integrations and MCP', 'Consent tracking', '24-month meeting/artifact history, 6-month video retention', '2,500 monthly Studio credits'] },
+      { name: 'MAX', monthly: u(SB, 'See official pricing'), yearly: v(SB, '$30 per user'), includes: ['Unlimited meeting & artifact history', '12-month video retention & HD video recording', 'HIPAA compliance, custom SSO & audit log', '3,500 monthly Studio credits'] },
+      { name: 'Enterprise', monthly: v(SB, 'Custom pricing'), yearly: v(SB, 'Custom pricing'), includes: ['500+ users per workspace', 'Custom contracts and DPAs', 'Dedicated Success Manager', 'Personalized onboarding & workshops'] },
+    ],
+    pricingNotes: [
+      'Checked 2026-12-20 on sembly.ai/pricing/: the default view displays annual billing ($10/mo Basic, $20/user/mo Pro, $30/user/mo MAX). Monthly billing rates were not shown in the static fetch, so check Sembly’s pricing page if you plan to pay month-to-month.',
+      'Studio credits scale by tier: 0 (Free), 1,500 (Basic), 2,500 (Pro), 3,500 (MAX and Enterprise) per user per month.',
+    ],
+  },
+  {
+    id: 'avoma',
+    name: 'Avoma',
+    url: 'https://www.avoma.com',
+    pricingUrl: AV,
+    checked: '2026-12-20',
+    tagline: 'AI meeting assistant plus optional conversation intelligence, revenue intelligence and lead routing add-ons.',
+    schemaPrice: 29,
+    freeTier: v(AV, 'No permanent free recorder tier; 14-day unrestricted free trial of Organization (all add-ons enabled). Viewers and Collaborators are always free'),
+    entryMonthly: v(AV, '$29 per recorder seat (Startup)'),
+    entryYearly: v(AV, '$19 per recorder seat per month (Startup, billed annually)'),
+    perSeat: v(AV, 'Per recorder seat; Viewers and Collaborators are always free. Startup caps at 25 paid seats, Organization at 100 paid seats, Enterprise requires a minimum of 10 paid seats'),
+    transcriptionLimits: v(AV, 'Unlimited real-time transcription, automatic video recording and unlimited AI summary notes on Startup and above'),
+    maxMeetingLength: u(AV, 'Not stated on the pricing page we read'),
+    storage: v(AV, 'Data retention policies listed on Enterprise ($39/recorder seat/mo billed annually); storage caps are not listed on Startup or Organization'),
+    languages: v(AV, 'Translation of transcription and notes listed from Organization ($29/seat/mo annual); exact language count not stated on the pricing page'),
+    integrations: v(AV, 'Startup: auto-save notes to CRM records, dialer integration, 1:1 scheduling. Organization: API & webhooks, group/round-robin scheduling, smart playlists & AI automations'),
+    compliance: v(AV, 'Enterprise ($39/seat/mo billed annually, 10-seat min): SAML/OIDC SSO, HIPAA compliance, mutually signed DPAs, team-specific access controls'),
+    trial: v(AV, '14-day unrestricted free trial of Organization with all add-ons enabled'),
+    bestFor: v(AV, 'Sales and revenue teams that want meeting notes, scheduling, CRM sync and optional call-scoring/forecasting add-ons in one platform with free viewer seats', 'Editorial summary of the verified figures above.'),
+    plans: [
+      { name: 'Startup', monthly: v(AV, '$29 per seat'), yearly: v(AV, '$19 per seat'), includes: ['Up to 25 paid recorder seats; unlimited free viewers', 'Unlimited AI meeting assistant, video recording & transcription', '1:1 scheduling, AI email follow-ups', 'Auto-save notes to CRM & dialer integration'] },
+      { name: 'Organization', monthly: v(AV, '$39 per seat'), yearly: v(AV, '$29 per seat'), includes: ['Up to 100 paid seats; unlimited free viewers', 'Custom AI topics/templates & translated transcripts/notes', 'Group & round-robin scheduling', 'Limited conversation intelligence, API & webhooks'] },
+      { name: 'Enterprise', monthly: v(AV, 'Annual billing only'), yearly: v(AV, '$39 per seat', 'Minimum 10 paid seats.'), includes: ['Minimum 10 paid seats', 'Global Ask Avoma & team-specific access controls', 'SAML/OIDC SSO, HIPAA compliance & mutually signed DPAs', 'Data retention policies & concierge onboarding'] },
+    ],
+    pricingNotes: [
+      'Avoma charges per “recorder” seat; Viewers and Collaborators are always free.',
+      'Optional per-seat add-ons on the pricing page (checked 2026-12-20): Conversation Intelligence ($29/seat/mo annual, $35 monthly), Revenue Intelligence ($29/seat/mo annual, $35 monthly) and Lead Router ($19/seat/mo annual, $25 monthly).',
     ],
   },
 ];

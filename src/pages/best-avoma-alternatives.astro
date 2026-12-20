@@ -1,0 +1,126 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const avoma = toolById('avoma');
+const fathom = toolById('fathom');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const otter = toolById('otter');
+const readai = toolById('readai');
+
+const avStart = planOf(avoma, 'Startup');
+const avOrg = planOf(avoma, 'Organization');
+const avEnt = planOf(avoma, 'Enterprise');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const rdPro = planOf(readai, 'Pro');
+
+const CHECKED_ON = '2026-12-20';
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Fathom has a permanent free plan with unlimited recordings and no meeting-length cap (Avoma has no free recorder tier), and paid team plans start lower (Team ${faTeam.yearly.value} annual vs Avoma Startup ${avStart.yearly.value} annual) with a standard HIPAA BAA included on Team.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Avoma offers only a 14-day trial for recorders. Fathom Free gives unlimited recordings, transcripts and storage with no length cap.`,
+  },
+  teams: {
+    tool: 'fireflies',
+    reason: `Fireflies Pro (${ffPro.yearly.value} annual) and Business (${ffBiz.yearly.value} annual) cost less per seat than Avoma Organization (${avOrg.yearly.value} annual) and skip Avoma’s $29/seat add-ons for basic conversation analytics.`,
+  },
+  note: {
+    tool: 'tldv',
+    text: `Pick tl;dv Business (${tlBiz.yearly.value} annual) if you want sales coaching and CRM field mapping without paying Avoma’s base plan + Conversation Intelligence ($29/seat) + Revenue Intelligence ($29/seat) add-ons.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Why do teams look for Avoma alternatives?',
+    a: `Two reasons show up directly on Avoma’s pricing page (checked ${CHECKED_ON}): there is no permanent free recorder tier (only a 14-day trial), and sales intelligence features are billed as separate per-seat add-ons — Conversation Intelligence ($29/seat/mo annual, $35 monthly), Revenue Intelligence ($29/seat/mo annual, $35 monthly) and Lead Router ($19/seat/mo annual, $25 monthly) on top of Startup (${avStart.yearly.value} annual), Organization (${avOrg.yearly.value} annual) or Enterprise (${avEnt.yearly.value} annual, 10-seat min).`,
+  },
+  {
+    q: 'What is the best free alternative to Avoma?',
+    a: `Fathom for unlimited recordings, transcription and storage with no meeting-length cap, or tl;dv if you want unlimited recordings and transcription in 30+ languages (up to 3 hours per call, 10 AI notes on Free).`,
+  },
+  {
+    q: 'What is the best Avoma alternative for sales teams?',
+    a: `tl;dv Business (${tlBiz.yearly.value} annual) for CRM field mapping and AI coaching without per-seat add-on stacking, or Fathom Business (${faBiz.yearly.value} annual) for unlimited CRM sync and HubSpot/Salesforce workflows.`,
+  },
+  {
+    q: 'Which Avoma alternative is cheapest for small teams?',
+    a: `Otter Pro (${otPro.yearly.value} annual) and Fireflies Pro (${ffPro.yearly.value} annual) are the lowest published per-seat annual rates — both roughly half of Avoma Startup (${avStart.yearly.value} annual, ${avStart.monthly.value} monthly).`,
+  },
+  {
+    q: 'Which Avoma alternative includes HIPAA without a 10-seat Enterprise contract?',
+    a: `Fathom includes a standard HIPAA BAA on Team (${faTeam.yearly.value} annual, ${faTeam.minSeats}-user minimum). Avoma requires Enterprise (${avEnt.yearly.value} annual only, 10-seat minimum) for HIPAA and SSO.`,
+  },
+];
+---
+<ArticleLayout
+  title="Best Avoma Alternatives & Competitors (2026): Pricing & Picks"
+  description="Fathom, Fireflies.ai, tl;dv, Otter.ai and Read.ai compared against Avoma on real Dec 2026 pricing, free plans, CRM sync, add-on costs and HIPAA/SSO."
+  slug="best-avoma-alternatives"
+  type="alternatives"
+  tools={['avoma', 'fathom', 'fireflies', 'tldv', 'otter', 'readai']}
+  datePublished="2026-12-20"
+  dateModified="2026-12-20"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p><strong>Avoma</strong> combines an AI meeting assistant, scheduling, CRM note sync and optional revenue-intelligence add-ons — with free viewer seats. That all-in-one bundle fits revenue orgs that want call scoring and forecasting under one roof, but it can get expensive fast if you only need meeting notes or want a permanent free plan. Below is how <strong>Fathom</strong>, <strong>Fireflies.ai</strong>, <strong>tl;dv</strong>, <strong>Otter.ai</strong> and <strong>Read.ai</strong> stack up against Avoma’s official pricing checked on <time datetime="2026-12-20">Dec 20, 2026</time>.</p>
+
+  <h2>At-a-glance picks</h2>
+  <ul>
+    <li><strong>Best overall &amp; best free plan:</strong> <a href="/fathom-review/">Fathom</a> — permanent Free plan with unlimited recordings/storage, and Team ({faTeam.yearly.value} annual, {faTeam.minSeats}-user min) includes a standard HIPAA BAA.</li>
+    <li><strong>Best budget team pick:</strong> <a href="/fireflies-review/">Fireflies.ai</a> — Pro ({ffPro.yearly.value} annual) and Business ({ffBiz.yearly.value} annual) undercut Avoma Organization ({avOrg.yearly.value} annual) with 240+ integrations.</li>
+    <li><strong>Best for sales coaching &amp; CRM without add-on stacking:</strong> <a href="/tldv-review/">tl;dv</a> — mixed free/paid workspaces, EU hosting and CRM field mapping on Business ({tlBiz.yearly.value} annual).</li>
+    <li><strong>Best for live English transcription on a budget:</strong> <a href="/otter-review/">Otter.ai</a> — Pro ({otPro.yearly.value} annual) and Business ({otBiz.yearly.value} annual).</li>
+    <li><strong>Best for cross-channel recaps (meetings + email + messaging):</strong> <a href="/readai-review/">Read.ai</a> — Pro ({rdPro.yearly.value} annual).</li>
+  </ul>
+
+  <h2>Where Avoma’s pricing adds up</h2>
+  <p>Avoma’s base plans are billed per “recorder” seat (Viewers and Collaborators are free), with a 14-day free trial of Organization and no permanent free recorder plan. What catches many buyers off guard is the add-on layer: adding Conversation Intelligence ($29/seat/mo annual; $35 monthly) and Revenue Intelligence ($29/seat/mo annual; $35 monthly) on top of Organization ($29/seat/mo annual) brings a single revenue seat to $87/user/month billed annually before Lead Router ($19/seat/mo annual).</p>
+  <PricingTable tool={avoma} />
+
+  <h2>Side-by-side comparison: Avoma vs 5 alternatives</h2>
+  <ComparisonMatrix tools={[avoma, fathom, fireflies, tldv, otter, readai]} id="side-by-side" heading="Avoma vs alternatives" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>1. Fathom — best overall Avoma alternative</h2>
+  <p>If you like Avoma’s unlimited AI meeting notes and CRM sync but don’t want to pay $19–$29+/seat/month from day one, <a href="/fathom-review/">Fathom</a> is the cleanest switch. Its Free plan gives unlimited recordings, transcripts and storage with no meeting-length cap. Team ({faTeam.yearly.value} annual, {faTeam.minSeats}-user min) undercuts Avoma Startup ({avStart.yearly.value} annual) and includes a standard HIPAA BAA — something Avoma gates behind Enterprise ({avEnt.yearly.value} annual, 10-seat minimum). See <a href="/fathom-vs-fireflies/">Fathom vs Fireflies</a> or <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>.</p>
+
+  <h2>2. Fireflies.ai — best lower-cost team alternative</h2>
+  <p><a href="/fireflies-review/">Fireflies.ai</a> starts at {ffPro.yearly.value} annual (Pro) and {ffBiz.yearly.value} annual (Business) — roughly half of Avoma Startup and Organization on annual billing — and connects to 240+ apps including major CRMs and ATS platforms. It is a strong fit for teams that want searchable transcripts, conversation analytics and integrations without paying $29/seat add-ons. Compare <a href="/fireflies-vs-otter/">Fireflies vs Otter</a>.</p>
+
+  <h2>3. tl;dv — best for sales &amp; customer success teams</h2>
+  <p><a href="/tldv-review/">tl;dv</a> lets Free and paid members share a single workspace (similar in spirit to Avoma’s free viewers), adds EU hosting and EU AI Act compliance, and bundles CRM field mapping and AI coaching on Business ({tlBiz.yearly.value} annual) without separate Conversation Intelligence add-ons. Note its 3-hour per-meeting recording cap on every tier. Compare <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>.</p>
+
+  <h2>4. Otter.ai — best for budget live English transcription</h2>
+  <p><a href="/otter-review/">Otter.ai</a> Pro ({otPro.yearly.value} annual) is the lowest-cost annual entry plan in this group, though its minute caps (1,200 min/mo on Pro, 6,000 min/mo on Business) and limited language support make it a better fit for English-first teams than global sales orgs.</p>
+
+  <h2>5. Read.ai — best for meeting metrics + email/chat recaps</h2>
+  <p><a href="/readai-review/">Read.ai</a> Pro ({rdPro.yearly.value} annual) adds meeting engagement metrics and cross-channel search alongside transcription, though its Free plan caps at 5 meetings/month (60 min each) and HIPAA requires Enterprise+ (10+ licenses).</p>
+
+  <h2>When to stay on Avoma</h2>
+  <p>Stay on Avoma if your sales team actively uses its built-in 1:1 and round-robin scheduling, dialer integration, Lead Router and Revenue Intelligence forecasting in one tool — replacing all four pieces with separate apps can wipe out the savings. For everyone else, compare all five core note-takers side by side in <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared (Dec 2026)</a>.</p>
+
+  <div class="not-prose mt-6 flex flex-wrap gap-3">
+    <AffiliateLink tool="fathom" label="Try Fathom" />
+    <AffiliateLink tool="fireflies" label="Try Fireflies.ai" variant="secondary" />
+    <AffiliateLink tool="tldv" label="Try tl;dv" variant="secondary" />
+    <AffiliateLink tool="avoma" label="Visit Avoma" variant="secondary" />
+  </div>
+</ArticleLayout>
