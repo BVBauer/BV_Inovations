@@ -1,0 +1,232 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fireflies = toolById('fireflies');
+const otter = toolById('otter');
+const tldv = toolById('tldv');
+const fathom = toolById('fathom');
+const readai = toolById('readai');
+
+const CHECKED = '2026-12-21';
+const CHECKED_LABEL = 'Dec 21, 2026';
+
+const verdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: 'SOC 2 Type II, ISO 42001, GDPR, zero AI training on customer meeting data, and Enterprise Private Storage + signed HIPAA BAA.',
+  },
+  free: {
+    tool: 'tldv',
+    reason: 'Built-in customizable participant consent screen on every plan (including Free), EU/Germany data hosting, and zero AI model training.',
+  },
+  teams: {
+    tool: 'fathom',
+    reason: 'SOC 2 Type II, GDPR, and a blanket HIPAA BAA linked in Terms & Conditions (or signed BAA on request), with org-wide AI-training opt-out on Team plans.',
+  },
+};
+
+const rows = [
+  {
+    tool: fireflies,
+    reviewHref: '/fireflies-review/',
+    certs: 'SOC 2 Type II, ISO 42001, GDPR, OWASP alignment',
+    hipaa: 'Enterprise with Private Storage + signed BAA (also FERPA DSA)',
+    training: 'No AI training on meeting data; AI vendors do not retain data after processing',
+    hosting: 'Cloud storage; dedicated Private Storage in your preferred location on Enterprise',
+    consent: 'Explicit user consent controls; Super Admin & Rules Engine on Enterprise',
+    retention: 'Custom Data Retention available on Enterprise; AES-256 at rest, TLS in transit',
+    sourceUrl: 'https://fireflies.ai/security',
+  },
+  {
+    tool: otter,
+    reviewHref: '/otter-review/',
+    certs: 'SOC 2 Type 2, GDPR standards incorporated, policies based on ISO 27001/2',
+    hipaa: 'Lists HIPAA administrative & technical safeguards (Enterprise HIPAA add-on)',
+    training: 'Uses a proprietary method to de-identify user data before training models',
+    hosting: 'AWS S3 with AWS Server-Side Encryption (AES-256) and rotated root keys',
+    consent: 'Policy requires users to comply with local laws and ask participants for consent',
+    retention: 'Deleted conversations stay in Trash and auto-delete after 30 days (or immediately if cleared)',
+    sourceUrl: 'https://otter.ai/privacy-security',
+  },
+  {
+    tool: tldv,
+    reviewHref: '/tldv-review/',
+    certs: 'SOC 2 report & DPA in Trust Center (trust.tldv.io), GDPR, DPF / SCCs',
+    hipaa: 'Not listed on official security commitment page (EU/GDPR-first focus)',
+    training: 'Never uses customer meetings to train AI models',
+    hosting: 'Stored in Germany (Wasabi & Google Cloud); AI processing in EU by default (US optional)',
+    consent: 'On-screen participant consent prompt + calendar-invite consent link on every plan (incl. Free)',
+    retention: 'Custom data retention, Custom SSO & audit logs on Enterprise; full workspace deletion on request',
+    sourceUrl: 'https://tldv.io/features/security-commitment/',
+  },
+  {
+    tool: fathom,
+    reviewHref: '/fathom-review/',
+    certs: 'SOC 2 Type II, GDPR-compliant, passed Zoom security reviews (no ISO 27001)',
+    hipaa: 'Fully HIPAA compliant; blanket BAA in Terms & Conditions (signed BAA on request)',
+    training: 'AI sub-processors (Anthropic, OpenAI, Google) cannot train; Fathom uses de-identified data by default with user & org opt-out',
+    hosting: 'Stored in the United States; GDPR DPA available for EU/UK users',
+    consent: 'Meeting bot disclosure & host controls; check local recording-consent laws',
+    retention: 'Account deletion removes recording data & metadata; purged from backups after 7 days',
+    sourceUrl: 'https://help.fathom.video/en/articles/296512',
+  },
+  {
+    tool: readai,
+    reviewHref: '/readai-review/',
+    certs: 'Independent third-party audited access controls; Trust Center at trust.read.ai',
+    hipaa: 'Annual Enterprise+ (5-license min) with signed BAA & hardened workspace defaults',
+    training: 'No AI training unless you explicitly opt in (Read Customer Experience Program); personalization stays inside your account',
+    hosting: 'Encrypted at rest in AWS us-east-1 (Northern Virginia, USA)',
+    consent: 'HIPAA mode enforces host-only auto-join by default; report sharing & transcript storage configurable',
+    retention: 'Free: report text up to 2 yrs, recordings deleted after 180 days; Paid: until deleted or Enterprise+ custom retention',
+    sourceUrl: 'https://support.read.ai/hc/en-us/articles/52055801266579-What-does-Read-AI-do-with-my-data',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Which AI meeting note-taker is HIPAA compliant with a BAA?',
+    a: 'Fathom offers a blanket HIPAA Business Associate Agreement (BAA) linked in its Terms & Conditions and will also execute a signed BAA on request. Fireflies.ai offers a signed HIPAA BAA on Enterprise plans with Private Storage. Read.ai supports HIPAA with a signed BAA on annual Enterprise+ plans (5-license minimum) with hardened workspace settings. Otter.ai documents HIPAA safeguards with an Enterprise HIPAA add-on, while tl;dv focuses on EU GDPR and does not list HIPAA on its security commitment page.',
+  },
+  {
+    q: 'Which AI note-takers do not train AI models on my meetings?',
+    a: 'Fireflies.ai and tl;dv state on their official security pages that customer meetings are never used to train AI models. Read.ai does not use meetings to train its models unless you explicitly opt in to the voluntary Read Customer Experience Program. Fathom contractually bars AI sub-processors (Anthropic, OpenAI, Google) from training on user data, and lets individuals or Team Edition orgs opt out of Fathom’s own de-identified model-improvement program. Otter.ai states it de-identifies user data before training its models.',
+  },
+  {
+    q: 'Which AI note-taker hosts data in the EU for GDPR?',
+    a: 'tl;dv stores recordings, transcripts and notes in Germany (Wasabi and Google Cloud) and runs AI processing in the EU by default for new accounts. Fireflies.ai offers Enterprise Private Storage in your preferred location. Fathom stores data in the United States (with a GDPR DPA for EU/UK customers), Read.ai stores data in AWS us-east-1 (Northern Virginia, USA), and Otter.ai uses AWS S3 with GDPR standards incorporated.',
+  },
+  {
+    q: 'Which tool has built-in recording consent prompts for participants?',
+    a: 'tl;dv includes an on-screen participant consent prompt and customizable message on every plan, including Free, plus a pre-call consent link you can add to calendar invites. Regardless of which tool you pick, you are still responsible for following one-party or two-party/all-party recording consent laws where you and your meeting participants are located.',
+  },
+  {
+    q: 'How long do AI note-takers keep recordings and transcripts?',
+    a: 'Retention varies by vendor and plan. On Read.ai’s Free plan, report text is kept up to 2 years and recordings are deleted after 180 days, while paid plans keep reports until deleted or per an Enterprise+ custom retention policy (and you can disable transcript storage altogether). Otter.ai keeps deleted conversations in Trash for 30 days before automatic deletion. Fathom removes recording data on account deletion and purges backups after 7 additional days. Fireflies.ai and tl;dv offer custom data retention on Enterprise plans.',
+  },
+  {
+    q: 'How do I verify a vendor’s latest SOC 2 or security documentation?',
+    a: 'Check each vendor’s live security page or Trust Center before signing: Fireflies.ai (/security), Otter.ai (/privacy-security), tl;dv (trust.tldv.io), Fathom (trust.fathom.video), and Read.ai (trust.read.ai). Security certifications, sub-processors and BAA terms can change, so confirm directly with the vendor for regulated workloads.',
+  },
+];
+---
+
+<ArticleLayout
+  title="AI Note-Taker Privacy, Recording Consent & Security Compared (2026)"
+  seoTitle="AI Note-Taker Privacy & Security Compared (2026)"
+  description="Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai compared on HIPAA/BAA, SOC 2, AI model training, EU hosting, recording consent and data retention (Dec 2026)."
+  slug="ai-notetaker-privacy-security"
+  type="guide"
+  tools={['fireflies', 'otter', 'tldv', 'fathom', 'readai']}
+  datePublished={CHECKED}
+  dateModified={CHECKED}
+  verdict={verdict}
+  verdictChecked={CHECKED}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm">
+    <strong>Verified {CHECKED_LABEL}</strong> directly from each vendor’s official security, privacy and help-center documentation. This guide is an informational comparison—not legal advice. Confirm BAA terms, sub-processors and local recording-consent laws before deploying in regulated industries. Looking for plan prices? See our <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared (Dec 2026)</a> table.
+  </p>
+
+  <p>
+    Recording every customer call, interview or internal sync creates a permanent archive of sensitive conversations. Before rolling out an AI meeting assistant, IT, legal and compliance teams usually ask five questions: <em>Is there a HIPAA BAA? Are our meetings used to train AI models? Where is data hosted? How is participant consent handled? And how fast can we delete data?</em> Here is how Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai compare side by side.
+  </p>
+
+  <h2>Side-by-side privacy &amp; security comparison ({CHECKED_LABEL})</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[54rem] text-left text-sm">
+      <caption class="sr-only">AI note-taker privacy, recording consent and security comparison, checked {CHECKED}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="px-3 py-2">Tool</th>
+          <th scope="col" class="px-3 py-2">Certifications &amp; compliance</th>
+          <th scope="col" class="px-3 py-2">HIPAA &amp; BAA</th>
+          <th scope="col" class="px-3 py-2">AI model training</th>
+          <th scope="col" class="px-3 py-2">Data hosting / residency</th>
+          <th scope="col" class="px-3 py-2">Recording consent &amp; controls</th>
+          <th scope="col" class="px-3 py-2">Retention &amp; deletion</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-2 align-top font-semibold">
+              <a href={r.reviewHref}>{r.tool.name}</a>
+            </th>
+            <td class="px-3 py-2 align-top">{r.certs}</td>
+            <td class="px-3 py-2 align-top">{r.hipaa}</td>
+            <td class="px-3 py-2 align-top">{r.training}</td>
+            <td class="px-3 py-2 align-top">{r.hosting}</td>
+            <td class="px-3 py-2 align-top">{r.consent}</td>
+            <td class="px-3 py-2 align-top">{r.retention}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. HIPAA compliance &amp; Business Associate Agreements (BAA)</h2>
+  <p>
+    Healthcare clinics, therapists, telehealth teams and benefits advisors cannot use a meeting note-taker for Protected Health Information (PHI) without a Business Associate Agreement (BAA) and hardened workspace settings:
+  </p>
+  <ul>
+    <li><strong>Fathom</strong> stands out for smaller healthcare teams: its help center states Fathom is fully HIPAA compliant with a <strong>blanket BAA</strong> linked directly in its Terms &amp; Conditions (<code>fathom.ai/baa</code>), and you can email <code>help@fathom.video</code> if you need a separately signed BAA.</li>
+    <li><strong>Fireflies.ai</strong> offers a signed HIPAA BAA (and FERPA DSA for education) on <strong>Enterprise plans with Private Storage</strong>.</li>
+    <li><strong>Read.ai</strong> supports HIPAA on <strong>annual Enterprise+ plans (5-license minimum)</strong> with a signed BAA and mandatory workspace hardening—including Domain Capture, SAML SSO, host-only auto-join by default, disabled downloads/public links, and push integrations turned off by default.</li>
+    <li><strong>Otter.ai</strong> documents HIPAA administrative and technical safeguards on its privacy &amp; security page, with HIPAA available as an Enterprise add-on.</li>
+    <li><strong>tl;dv</strong> focuses on EU GDPR compliance and German data hosting; it does not list HIPAA or a BAA on its official security commitment page.</li>
+  </ul>
+
+  <h2>2. AI model training &amp; opt-out rules</h2>
+  <p>
+    If your legal team requires a strict “no training on our conversations” rule, check both the vendor’s own models and its third-party LLM sub-processors:
+  </p>
+  <ul>
+    <li><strong>Zero training by default:</strong> <strong>Fireflies.ai</strong> (“does not use your meeting data to train AI models, and our AI vendors don’t retain it after processing”) and <strong>tl;dv</strong> (“your meetings are never used to train AI models”).</li>
+    <li><strong>Opt-in only:</strong> <strong>Read.ai</strong> does not train its models on your meetings unless you explicitly opt in to the voluntary Read Customer Experience Program (Account Settings &gt; Advanced). Account-level personalization stays inside your own account and is deleted if you delete your account.</li>
+    <li><strong>De-identified training with opt-out:</strong> <strong>Fathom</strong> contractually prohibits Anthropic, OpenAI and Google from training on user data, while using de-identified data to improve Fathom’s own models by default—with a self-serve opt-out in My Settings and an org-wide opt-out on Team Edition.</li>
+    <li><strong>De-identified training:</strong> <strong>Otter.ai</strong> states it uses a proprietary method to de-identify user data before training its models so an individual user cannot be identified.</li>
+  </ul>
+
+  <h2>3. EU data residency &amp; GDPR</h2>
+  <p>
+    European teams and companies with strict GDPR data-residency requirements have one clear default winner:
+  </p>
+  <ul>
+    <li><strong>tl;dv</strong> stores recordings, transcripts and notes in <strong>Germany</strong> (Wasabi and Google Cloud) and runs AI processing in the <strong>EU by default</strong> for new accounts (US optional), with a DPA and SOC 2 report in its Trust Center.</li>
+    <li><strong>Fireflies.ai</strong> offers <strong>Private Storage</strong> on Enterprise so organizations can store meeting data in their preferred location, alongside GDPR compliance and ISO 42001 AI-governance certification.</li>
+    <li><strong>Fathom</strong> (US storage, GDPR DPA available via <code>trust@fathom.video</code>), <strong>Read.ai</strong> (AWS <code>us-east-1</code> in Northern Virginia, USA) and <strong>Otter.ai</strong> (AWS S3 with AES-256 encryption and GDPR standards) all store data in the US by default.</li>
+  </ul>
+
+  <h2>4. Recording consent &amp; bot disclosure</h2>
+  <p>
+    Many U.S. states (including California, Florida, Illinois, Massachusetts, Pennsylvania and Washington) and EU jurisdictions require all-party or informed consent before recording conversations. Tools handle this differently:
+  </p>
+  <ul>
+    <li><strong>tl;dv</strong> builds consent directly into the product on <strong>every plan, including Free</strong>: it can show a customizable on-screen consent prompt before recording starts and lets you add a pre-call consent link to calendar invites.</li>
+    <li><strong>Read.ai</strong> enforces <strong>host-only auto-join</strong> by default when HIPAA mode is enabled and lets admins restrict report distribution and disable transcript storage while still generating summaries and action items.</li>
+    <li><strong>Fireflies.ai, Otter.ai and Fathom</strong> join via visible meeting bots (or native platform recording notices) and place responsibility on the user to obtain participant consent under local law.</li>
+  </ul>
+
+  <h2>5. Data retention, deletion &amp; admin controls</h2>
+  <ul>
+    <li><strong>Read.ai:</strong> Free plans retain report text for up to 2 years and delete recordings after 180 days; paid plans retain until deleted unless an Enterprise+ custom Data Retention Policy is set. Users can also turn off transcript storage completely.</li>
+    <li><strong>Fathom:</strong> Deleting your account removes all recording data and metadata, and purges it from backups after an additional 7 days.</li>
+    <li><strong>Otter.ai:</strong> Deleted conversations move to Trash and are automatically purged after 30 days (or immediately when manually cleared).</li>
+    <li><strong>Fireflies.ai &amp; tl;dv:</strong> Both offer custom data retention policies on Enterprise plans (plus Super Admin/Rules Engine on Fireflies and Custom SSO/audit logs on tl;dv).</li>
+  </ul>
+
+  <h2>Official vendor security &amp; privacy sources</h2>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <strong>{r.tool.name}:</strong>{' '}
+        <a href={r.sourceUrl} rel="nofollow noopener">{r.sourceUrl}</a>{' '}
+        — <a href={r.reviewHref}>Read our {r.tool.name} review</a> · <AffiliateLink tool={r.tool.id}>Visit {r.tool.name}</AffiliateLink>
+      </li>
+    ))}
+  </ul>
+</ArticleLayout>

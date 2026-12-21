@@ -211,6 +211,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['readai'],
   },
   {
+    slug: 'ai-notetaker-privacy-security',
+    title: 'AI Note-Taker Privacy, Recording Consent & Security Compared (2026)',
+    description: 'Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai compared on HIPAA/BAA, SOC 2, AI model training, EU hosting, recording consent and data retention (Dec 2026).',
+    date: '2026-12-21',
+    type: 'guide',
+    tools: ['fireflies', 'otter', 'tldv', 'fathom', 'readai'],
+  },
+  {
     slug: 'ai-notetaker-pricing',
     title: 'AI Note-Taker Pricing Compared (Dec 2026)',
     description: 'Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai pricing compared side by side: monthly vs annual plans, free-tier limits, seat minimums and promos.',
