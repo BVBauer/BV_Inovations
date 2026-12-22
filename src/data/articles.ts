@@ -204,8 +204,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'readai-review',
-    title: 'Read.ai Review: Honest Pros, Cons & Real Pricing',
-    description: 'Read.ai reviewed on real pricing: every plan, the 5-meeting free plan, the same-plan workspace rule, team costs, Enterprise+ for HIPAA and SAML with 5+ licenses, and 8-hour meetings.',
+    title: 'Read.ai Meeting Assistant Review: Pros, Cons & Pricing',
+    description: 'Read.ai meeting assistant review (Dec 2026): Pro $15/user/mo annual, the strict 5-meeting free cap, same-plan workspace rule, pros, cons and alternatives.',
     date: '2026-12-13',
     type: 'review',
     tools: ['readai'],

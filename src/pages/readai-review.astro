@@ -100,18 +100,43 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Read.ai Review: Honest Pros, Cons & Real Pricing"
-  description={`Read.ai reviewed on real pricing: Pro ${price(rdPro.yearly.value)} per user billed annually, the ${caps.meetingsPerMonth}-meeting free plan, the same-plan workspace rule, Enterprise+ with ${rdEntPlus.minSeats}+ licenses for HIPAA and SAML, and 8-hour meetings.`}
+  title="Read.ai Meeting Assistant Review: Pros, Cons & Pricing"
+  description={`Read.ai meeting assistant review (Dec 2026): Pro ${price(rdPro.yearly.value)}/user/mo annual, the strict ${caps.meetingsPerMonth}-meeting free cap, same-plan workspace rule, pros, cons and alternatives.`}
   slug="readai-review"
   type="review"
   tools={['readai']}
   datePublished="2026-12-13"
-  dateModified="2026-12-13"
+  dateModified="2026-12-22"
   faqs={faqs}
   quickVerdict={quickVerdict}
   review={{ toolId: 'readai', summary: `Read.ai Pro (${price(rdPro.yearly.value)} per user billed annually) gives unlimited transcripts, ${dur(rdPro.maxMeetingMinutes)} per meeting and named premium integrations, and Enterprise+ adds HIPAA, SAML/SCIM and ${dur(rdEntPlus.maxMeetingMinutes)} meetings with ${rdEntPlus.minSeats}+ licenses. The free plan allows only ${caps.meetingsPerMonth} meetings a month, every license in a workspace must be on the same plan, no trial is listed and the pricing FAQ says there are no refunds.` }}
 >
   <p>Read.ai records meetings and writes AI summaries, reports and meeting analytics. This review focuses on what you pay and where the limits are: the small free plan, the rule that a whole workspace shares one plan, meeting-length caps, and what you need to buy for HIPAA and SAML. Every price comes from Read.ai’s official pricing page, checked <time datetime={readai.checked}>{CHECKED_ON}</time>. We have not given it a star rating: we compare published plans and limits rather than running a scored hands-on test.</p>
+
+  <div class="not-prose my-6 rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-warm">
+    <p class="text-xs font-bold uppercase tracking-wide text-brand-700">Read.ai Meeting Assistant: Quick Summary</p>
+    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+      <div>
+        <p class="text-sm font-semibold text-slate-900">Pros</p>
+        <ul class="mt-1.5 list-disc space-y-1 pl-4 text-sm text-slate-700">
+          <li><strong>Long meetings covered:</strong> Pro allows up to {dur(rdPro.maxMeetingMinutes)} per meeting; Enterprise+ reaches {dur(rdEntPlus.maxMeetingMinutes)}.</li>
+          <li><strong>Named CRM integrations from Pro:</strong> Salesforce, HubSpot, Notion, Jira and Zapier at {price(rdPro.yearly.value)}/user/mo billed annually.</li>
+          <li><strong>Published SSO &amp; EU/CA hosting:</strong> Enterprise+ ({price(rdEntPlus.yearly.value)}/user/mo, {rdEntPlus.minSeats}+ licenses) undercuts Fathom Enterprise on SAML/SCIM.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-slate-900">Cons &amp; Free-Tier Cap</p>
+        <ul class="mt-1.5 list-disc space-y-1 pl-4 text-sm text-slate-700">
+          <li><strong>Strict {caps.meetingsPerMonth}-meeting Free cap:</strong> Free allows only {caps.meetingsPerMonth} transcripts/month ({dur(caps.maxMeetingMinutes as number)} max each, {freeHours} hrs/mo total) with no file uploads.</li>
+          <li><strong>Same-plan workspace rule:</strong> Free and paid users cannot share a workspace; one Enterprise+ need upgrades every seat.</li>
+          <li><strong>No free trial &amp; no refunds:</strong> No paid-tier trial is listed, and the pricing FAQ states Read does not offer refunds.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-4 border-t border-slate-200 pt-3 text-sm text-slate-700">
+      Comparing options? See <a href="/ai-notetaker-pricing/" class="font-semibold text-brand-600 hover:underline">AI note-taker pricing compared (Dec 2026) →</a> or <a href="/best-readai-alternatives-for-remote-teams/" class="font-semibold text-brand-600 hover:underline">Best Read.ai alternatives for remote teams →</a>.
+    </p>
+  </div>
 
   <h2>Read.ai at a glance</h2>
   <ul>
