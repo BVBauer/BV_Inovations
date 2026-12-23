@@ -250,6 +250,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'alt',
     tools: ['avoma', 'fathom', 'fireflies', 'tldv', 'otter', 'readai'],
   },
+  {
+    slug: 'best-fathom-alternatives',
+    title: 'Best Fathom Alternatives & Competitors (2026)',
+    description: 'Compare the best Fathom alternatives in 2026: Fireflies.ai, tl;dv, Otter.ai and Read.ai on official pricing, free plans, meeting limits, languages and HIPAA/SSO.',
+    date: '2026-12-23',
+    type: 'alt',
+    tools: ['fathom', 'fireflies', 'tldv', 'otter', 'readai'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>

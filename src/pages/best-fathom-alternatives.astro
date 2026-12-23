@@ -1,0 +1,114 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show, checkDatesText } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const fathom = toolById('fathom');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const otter = toolById('otter');
+const readai = toolById('readai');
+
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const rdPro = planOf(readai, 'Pro');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+
+const ALL = [fathom, fireflies, tldv, otter, readai];
+const CHECKED_ON = checkDatesText(ALL);
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fireflies',
+    reason: `Fireflies.ai Pro (${ffPro.yearly.value} annual) starts lower than Fathom Premium (${faPrem.yearly.value} annual) and Fathom Team (${faTeam.yearly.value} annual) with no 2-seat minimum, adds audio/video file uploads and 100+ languages, and scales to Business (${ffBiz.yearly.value} annual) for unlimited storage.`,
+  },
+  free: {
+    tool: 'tldv',
+    reason: `tl;dv Free gives unlimited recordings and transcription in 30+ languages (3-hour per-meeting cap, 10 AI notes) and lets free and paid users share one workspace.`,
+  },
+  teams: {
+    tool: 'tldv',
+    reason: `tl;dv Pro (${tlPro.yearly.value} annual) and Business (${tlBiz.yearly.value} annual) add EU hosting, EU AI Act compliance, and CRM field mapping without forcing every viewer onto a paid seat.`,
+  },
+  note: {
+    tool: 'otter',
+    text: `Pick Otter.ai Pro (${otPro.yearly.value} annual) if you want the lowest annual price for live English transcription and mobile recording, or Read.ai Pro (${rdPro.yearly.value} annual) if you want meeting engagement metrics and cross-channel email/chat recaps.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Why do people look for Fathom alternatives?',
+    a: `Common reasons from official plan details (${CHECKED_ON}): Fathom Team (${faTeam.yearly.value} annual) has a 2-seat minimum, Fathom focuses on live calls rather than pre-recorded audio/video file uploads, and teams wanting 100+ languages, EU-hosted storage, or cross-channel email/Slack recaps often compare Fireflies.ai, tl;dv, Otter.ai and Read.ai.`,
+  },
+  {
+    q: 'What is the best overall alternative to Fathom?',
+    a: `Fireflies.ai is the broadest general-purpose Fathom alternative: Pro is ${ffPro.yearly.value} annual (1-seat minimum, 8,000 minutes storage per seat, file uploads, 100+ languages) and Business is ${ffBiz.yearly.value} annual for unlimited storage.`,
+  },
+  {
+    q: 'What is the best free Fathom alternative?',
+    a: `Fathom’s own Free plan is hard to beat for unlimited recordings with no length cap, so the closest free alternative is tl;dv Free (unlimited recordings and transcripts up to 3 hours per meeting, 30+ languages, 10 AI notes). Otter.ai Free caps at 300 minutes/month (30 min/call) and Read.ai Free caps at 5 meetings/month.`,
+  },
+  {
+    q: 'Which Fathom alternative is best for agencies or mixed-seat teams?',
+    a: `tl;dv lets free and paid members share a single workspace so occasional attendees do not need paid seats. For a full agency cost breakdown (5-seat and 12-seat math), see our dedicated Best Fathom Alternatives for Agencies guide.`,
+  },
+  {
+    q: 'Which Fathom alternative supports HIPAA or EU hosting?',
+    a: `Fathom includes a standard HIPAA BAA on Team (${faTeam.yearly.value} annual) and Business (${faBiz.yearly.value} annual). Among alternatives, Fireflies.ai lists HIPAA on Enterprise, Read.ai lists HIPAA on Enterprise+ (${rdEntPlus.yearly.value} annual, 10+ licenses), and tl;dv highlights EU hosting and EU AI Act compliance.`,
+  },
+];
+---
+<ArticleLayout
+  title="Best Fathom Alternatives & Competitors (2026)"
+  seoTitle="Best Fathom Alternatives (2026): Pricing & Top 4 Picks"
+  description="Compare the best Fathom alternatives in 2026: Fireflies.ai, tl;dv, Otter.ai and Read.ai on official pricing, free plans, meeting limits, languages and HIPAA/SSO."
+  slug="best-fathom-alternatives"
+  type="alternatives"
+  tools={['fathom', 'fireflies', 'tldv', 'otter', 'readai']}
+  datePublished="2026-12-23"
+  dateModified="2026-12-23"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p><a href="/fathom-review/">Fathom</a> is one of the strongest free AI meeting recorders thanks to unlimited recordings and no meeting-length cap. Teams still look for a Fathom alternative when they need pre-recorded file uploads, 100+ transcription languages, mixed free-and-paid seats without a 2-seat team minimum, EU hosting, or meeting engagement analytics. Every price and limit below comes from each vendor’s official pricing page ({CHECKED_ON}).</p>
+
+  <h2>Fathom vs top 4 alternatives at a glance</h2>
+  <ComparisonMatrix tools={[fathom, fireflies, tldv, otter, readai]} id="side-by-side" heading="Fathom vs alternatives" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>1. Fireflies.ai — best overall Fathom alternative</h2>
+  <p><a href="/fireflies-review/">Fireflies.ai</a> Pro ({ffPro.yearly.value} annual, {ffPro.monthly.value} monthly) starts below Fathom Premium ({faPrem.yearly.value} annual) and Fathom Team ({faTeam.yearly.value} annual) with a 1-seat minimum. It adds pre-recorded audio and video uploads, 100+ languages, and scales to Business ({ffBiz.yearly.value} annual) for unlimited storage. Note its Free plan’s 800-minute storage cap and paid recording limits compared with Fathom’s uncapped live recordings. Read our head-to-head <a href="/fireflies-vs-fathom/">Fireflies vs Fathom</a> comparison.</p>
+  <PricingTable tool={fireflies} />
+
+  <h2>2. tl;dv — best Fathom alternative for free plans, EU hosting &amp; sales coaching</h2>
+  <p><a href="/tldv-review/">tl;dv</a> Free gives unlimited recordings and transcription in 30+ languages (3-hour per-meeting cap, 10 AI notes) and lets free and paid users collaborate in the same workspace. Paid tiers start at Pro ({tlPro.yearly.value} annual) and Business ({tlBiz.yearly.value} annual), adding CRM field mapping, AI coaching, EU hosting and EU AI Act compliance. Compare them directly in <a href="/fathom-vs-tldv/">Fathom vs tl;dv</a>, or see <a href="/best-fathom-alternatives-for-agencies/">Best Fathom Alternatives for Agencies</a> for 5-seat and 12-seat cost math.</p>
+  <PricingTable tool={tldv} />
+
+  <h2>3. Otter.ai — best low-cost alternative for live English notes</h2>
+  <p><a href="/otter-review/">Otter.ai</a> Pro ({otPro.yearly.value} annual) is the lowest annual paid tier in this group and works well for live in-person and mobile English note-taking. The trade-off is strict minute caps (300 min/mo on Free, 1,200 min/mo on Pro, 6,000 min/mo on Business at {otBiz.yearly.value} annual) and narrower language support. See <a href="/otter-vs-fathom/">Otter.ai vs Fathom</a>.</p>
+  <PricingTable tool={otter} />
+
+  <h2>4. Read.ai — best for meeting analytics &amp; email/chat recaps</h2>
+  <p><a href="/readai-review/">Read.ai</a> Pro ({rdPro.yearly.value} annual) goes beyond call transcripts with engagement metrics, talk-time coaching, and cross-channel search across email and chat. Its Free tier is capped at 5 meetings per month (60 minutes each), and HIPAA requires Enterprise+ ({rdEntPlus.yearly.value} annual, 10+ licenses). Read <a href="/fathom-vs-readai/">Fathom vs Read.ai</a>.</p>
+  <PricingTable tool={readai} />
+
+  <h2>When to stay on Fathom</h2>
+  <p>Stay on <a href="/fathom-review/">Fathom</a> if your team wants unlimited free live recordings with no meeting-length cap, or needs a standard HIPAA BAA at Team pricing ({faTeam.yearly.value} annual, 2-seat minimum) without upgrading to an enterprise contract. Want every note-taker’s official tiers side by side? Check <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared (Dec 2026)</a> or our <a href="/ai-notetaker-privacy-security/">AI Note-Taker Privacy &amp; Security Guide</a>.</p>
+
+  <div class="not-prose mt-6 flex flex-wrap gap-3">
+    <AffiliateLink tool="fireflies" label="Try Fireflies.ai" />
+    <AffiliateLink tool="tldv" label="Try tl;dv" variant="secondary" />
+    <AffiliateLink tool="otter" label="Try Otter.ai" variant="secondary" />
+    <AffiliateLink tool="fathom" label="Visit Fathom" variant="secondary" />
+  </div>
+</ArticleLayout>
