@@ -258,6 +258,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'alt',
     tools: ['fathom', 'fireflies', 'tldv', 'otter', 'readai'],
   },
+  {
+    slug: 'best-fireflies-alternatives',
+    title: 'Best Fireflies.ai Alternatives & Competitors (2026)',
+    description: 'Compare the best Fireflies.ai alternatives in 2026: Fathom, tl;dv, Otter.ai and Read.ai on official pricing, free storage caps, languages, EU hosting and HIPAA.',
+    date: '2026-12-25',
+    type: 'alt',
+    tools: ['fireflies', 'fathom', 'tldv', 'otter', 'readai'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>
