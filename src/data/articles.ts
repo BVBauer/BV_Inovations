@@ -220,8 +220,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'ai-notetaker-pricing',
-    title: 'AI Note-Taker Pricing Compared (Dec 2026)',
-    description: 'Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai pricing compared side by side: monthly vs annual plans, free-tier limits, seat minimums and promos.',
+    title: 'AI Meeting Assistant Pricing Compared (Dec 2026)',
+    description: 'AI meeting assistant pricing compared (Dec 2026): Fireflies.ai, Otter.ai, tl;dv, Fathom and Read.ai monthly vs annual plans, free-tier limits and team costs.',
     date: '2026-12-19',
     type: 'guide',
     tools: ['fireflies', 'otter', 'tldv', 'fathom', 'readai'],
