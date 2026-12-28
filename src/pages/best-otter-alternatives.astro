@@ -1,0 +1,124 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ComparisonMatrix from '../components/ComparisonMatrix.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, planOf, show } from '../data/tools';
+import type { QuickVerdictPicks } from '../data/verdict';
+
+const otter = toolById('otter');
+const fathom = toolById('fathom');
+const fireflies = toolById('fireflies');
+const tldv = toolById('tldv');
+const readai = toolById('readai');
+
+const otPro = planOf(otter, 'Pro');
+const otBiz = planOf(otter, 'Business');
+const faPrem = planOf(fathom, 'Premium');
+const faTeam = planOf(fathom, 'Team');
+const faBiz = planOf(fathom, 'Business');
+const ffPro = planOf(fireflies, 'Pro');
+const ffBiz = planOf(fireflies, 'Business');
+const tlPro = planOf(tldv, 'Pro');
+const tlBiz = planOf(tldv, 'Business');
+const rdPro = planOf(readai, 'Pro');
+const rdEntPlus = planOf(readai, 'Enterprise+');
+
+const CHECKED_ON = '2026-12-28';
+
+const quickVerdict: QuickVerdictPicks = {
+  overall: {
+    tool: 'fathom',
+    reason: `Fathom Free offers unlimited live recordings and transcripts with no meeting-length cap, while Otter.ai Basic stops at 300 minutes per user a month and 30 minutes per conversation. Fathom Team (${faTeam.yearly.value} annual) adds a standard HIPAA BAA.`,
+  },
+  free: {
+    tool: 'fathom',
+    reason: `Fathom Free includes unlimited recordings, transcription and storage, compared with Otter.ai Basic, which keeps only the 25 most recent conversations.`,
+  },
+  teams: {
+    tool: 'tldv',
+    reason: `tl;dv lets free and paid users share one workspace, lists unlimited workspace members, and offers EU hosting. Pro is ${tlPro.yearly.value} annual and Business is ${tlBiz.yearly.value} annual.`,
+  },
+  note: {
+    tool: 'fireflies',
+    text: `Pick Fireflies.ai Pro (${ffPro.yearly.value} annual) if you want the lowest-priced paid alternative here and regularly upload audio or video files, or Read.ai Pro (${rdPro.yearly.value} annual) for meeting coaching and summaries across email and messaging.`,
+  },
+};
+
+const faqs = [
+  {
+    q: 'Why do people look for Otter.ai alternatives?',
+    a: `Common reasons from official plan details (re-checked ${CHECKED_ON}): Otter.ai Basic is limited to 300 minutes per user a month and 30 minutes per conversation, Otter.ai Pro (${otPro.yearly.value} annual) allows 1,200 minutes per user a month and 90 minutes per conversation, and Otter.ai transcribes 17 languages. Fathom, Fireflies.ai, tl;dv and Read.ai offer different free-plan limits, broader language support or team features.`,
+  },
+  {
+    q: 'What is the best overall alternative to Otter.ai?',
+    a: `Fathom is the best overall Otter.ai alternative for live video calls. Its Free plan includes unlimited recordings and transcription with no meeting-length cap, Premium is ${faPrem.yearly.value} annual, and Team (${faTeam.yearly.value} annual, 2-seat minimum) includes a standard HIPAA BAA.`,
+  },
+  {
+    q: 'What is the best free Otter.ai alternative?',
+    a: `Fathom Free offers unlimited live recordings and storage with no meeting-length cap. tl;dv Free also offers unlimited recordings and transcription in 100+ languages, with a 3-hour limit per recording, AI notes for 10 meetings and data retention of up to 3 months.`,
+  },
+  {
+    q: 'Fathom vs Otter.ai: which should I choose?',
+    a: `Choose Fathom if most of your notes come from video meetings and you want unlimited free recordings. Choose Otter.ai if you record on mobile or in person and want a lower paid annual price: Otter.ai Pro is ${otPro.yearly.value} annual, while Fathom Premium is ${faPrem.yearly.value} annual.`,
+  },
+  {
+    q: 'Fireflies vs Otter.ai: which is better for multiple languages?',
+    a: `Fireflies.ai lists 100+ transcription languages (English primary; most others in beta), while Otter.ai lists 17. Otter.ai Pro (${otPro.yearly.value} annual) costs less on annual billing than Fireflies.ai Pro (${ffPro.yearly.value} annual). Fireflies.ai Pro includes unlimited transcription and 8,000 minutes of storage per seat; Otter.ai Pro includes 1,200 minutes per user a month.`,
+  },
+  {
+    q: 'Which Otter.ai alternative includes HIPAA without an Enterprise contract?',
+    a: `Fathom includes a standard HIPAA BAA on Team (${faTeam.yearly.value} annual) and Business (${faBiz.yearly.value} annual). Read.ai requires Enterprise+ (${rdEntPlus.yearly.value} annual, ${rdEntPlus.minSeats}+ licenses), Fireflies.ai lists HIPAA on Enterprise, and Otter.ai offers HIPAA as an Enterprise add-on.`,
+  },
+];
+---
+<ArticleLayout
+  title="Best Otter.ai Alternatives & Competitors (2026)"
+  seoTitle="Best Otter.ai Alternatives (2026): Top 4 Picks"
+  description="Compare the best Otter.ai alternatives in 2026: Fathom, Fireflies.ai, tl;dv and Read.ai on official pricing, free plans, meeting limits, languages and HIPAA."
+  slug="best-otter-alternatives"
+  type="alternatives"
+  tools={['otter', 'fathom', 'fireflies', 'tldv', 'readai']}
+  datePublished="2026-12-28"
+  dateModified="2026-12-28"
+  faqs={faqs}
+  quickVerdict={quickVerdict}
+>
+  <p><a href="/otter-review/">Otter.ai</a> is a capable AI note-taker for live transcription on the web and mobile, and Otter.ai Pro ({otPro.yearly.value} annual) is the lowest-priced paid plan in this comparison. Its limits are why many people look elsewhere: Otter.ai Basic allows 300 minutes per user a month and 30 minutes per conversation, Pro allows 1,200 minutes per user a month, and transcription covers 17 languages. Every price and plan limit below comes from each vendor’s official pricing page, re-checked on {CHECKED_ON}.</p>
+
+  <h2>Otter.ai vs top 4 alternatives at a glance</h2>
+  <ComparisonMatrix tools={[otter, fathom, fireflies, tldv, readai]} id="side-by-side" heading="Otter.ai vs alternatives" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
+
+  <h2>1. Fathom — best overall Otter.ai alternative</h2>
+  <p><a href="/fathom-review/">Fathom</a> removes Otter.ai’s monthly minute caps for live video calls with unlimited free recordings, transcripts and storage across Zoom, Google Meet and Microsoft Teams. Paid plans start at Premium ({faPrem.yearly.value} annual) and Team ({faTeam.yearly.value} annual, 2-seat minimum), with a standard HIPAA BAA included on Team and Business ({faBiz.yearly.value} annual). The trade-off: Fathom focuses on live meetings rather than pre-recorded file uploads, and its paid plans cost more than Otter.ai Pro. Read our head-to-head <a href="/otter-vs-fathom/">Otter vs Fathom</a> comparison.</p>
+  <PricingTable tool={fathom} checked={CHECKED_ON} />
+
+  <h2>2. Fireflies.ai — best lower-cost Otter.ai alternative for uploads &amp; languages</h2>
+  <p><a href="/fireflies-review/">Fireflies.ai</a> Pro ({ffPro.yearly.value} annual, {ffPro.monthly.value} monthly) includes unlimited transcription, 8,000 minutes of storage per seat and audio/video file uploads, with transcription in 100+ languages. Free includes unlimited transcription with Auto-Join enabled but caps storage at 400 minutes per team; unlimited storage requires Business ({ffBiz.yearly.value} annual). Compare them directly in <a href="/fireflies-vs-otter/">Fireflies vs Otter.ai</a>.</p>
+  <PricingTable tool={fireflies} checked={CHECKED_ON} />
+
+  <h2>3. tl;dv — best Otter.ai alternative for larger teams &amp; EU hosting</h2>
+  <p><a href="/tldv-review/">tl;dv</a> Free gives unlimited recordings and transcription in 100+ languages (3-hour recording limit, AI notes for 10 meetings, retention up to 3 months) and lets free and paid teammates work inside one shared workspace. Its pricing table lists unlimited workspace members on every plan, whereas Otter.ai allows up to 5 members on Basic and Pro and up to 25 on Business. Paid tiers start at Pro ({tlPro.yearly.value} annual) and Business ({tlBiz.yearly.value} annual), and tl;dv highlights EU hosting and EU AI Act compliance. See <a href="/otter-vs-tldv/">Otter.ai vs tl;dv</a>.</p>
+  <PricingTable tool={tldv} checked={CHECKED_ON} />
+
+  <h2>4. Read.ai — best for meeting coaching &amp; email/messaging summaries</h2>
+  <p><a href="/readai-review/">Read.ai</a> Pro ({rdPro.yearly.value} annual) includes unlimited meeting transcripts and reports, meetings up to 4 hours, and premium integrations with Notion, Salesforce, HubSpot and others. Read.ai also summarizes email and messaging and includes a meeting coach. Its Free tier: {show(readai.freeTier)}. HIPAA requires Enterprise+ ({rdEntPlus.yearly.value} annual, {rdEntPlus.minSeats}+ licenses). Read <a href="/otter-vs-readai/">Otter.ai vs Read.ai</a>.</p>
+  <PricingTable tool={readai} checked={CHECKED_ON} />
+
+  <h2>Otter.ai pricing for comparison</h2>
+  <p>Otter.ai’s pricing page shows a promotion, “2027 Head Start Sale: 40% off Pro annual and Business annual”, while the plan cards still show the regular annual prices below. Otter.ai Business billed monthly is {otBiz.monthly.value} at the regular price; a separate promotion offers $24 per user per month (“20% off for 3 months”) for first-time subscribers. The table lists regular prices.</p>
+  <PricingTable tool={otter} checked={CHECKED_ON} />
+
+  <h2>More Otter.ai alternatives &amp; use-case guides</h2>
+  <p>Choosing a note-taker for a sales team? Read <a href="/best-otter-alternatives-for-sales-teams/">Best Otter Alternatives for Sales Teams</a>. We also cover other tools in <a href="/best-avoma-alternatives/">Best Avoma Alternatives</a>, <a href="/fathom-vs-circleback/">Fathom vs Circleback</a>, <a href="/tldv-vs-meetgeek/">tl;dv vs MeetGeek</a>, <a href="/tldv-vs-sembly/">tl;dv vs Sembly AI</a> and <a href="/fathom-vs-assemblyai/">Fathom vs AssemblyAI</a>. Compare every main note-taker on <a href="/ai-notetaker-pricing/">AI Note-Taker Pricing Compared (Dec 2026)</a>.</p>
+
+  <h2>When to stay on Otter.ai</h2>
+  <p>Stay on <a href="/otter-review/">Otter.ai</a> if you want the lowest paid annual price here, record live conversations on mobile or in person, and stay within its minute limits. Otter.ai Business ({otBiz.yearly.value} annual) includes unlimited meetings of up to 4 hours, and students and teachers can get a discounted Pro plan. Check our <a href="/ai-notetaker-privacy-security/">AI Note-Taker Privacy &amp; Security Guide</a> if compliance is your deciding factor.</p>
+
+  <div class="not-prose mt-6 flex flex-wrap gap-3">
+    <AffiliateLink tool="fathom" label="Try Fathom" />
+    <AffiliateLink tool="fireflies" label="Try Fireflies.ai" variant="secondary" />
+    <AffiliateLink tool="tldv" label="Try tl;dv" variant="secondary" />
+    <AffiliateLink tool="otter" label="Visit Otter.ai" variant="secondary" />
+  </div>
+</ArticleLayout>
