@@ -274,6 +274,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     type: 'alt',
     tools: ['otter', 'fathom', 'fireflies', 'tldv', 'readai'],
   },
+  {
+    slug: 'best-readai-alternatives',
+    title: 'Best Read.ai Alternatives & Competitors (2026)',
+    description: 'Compare the best Read.ai alternatives in 2026: Fathom, Fireflies.ai, Otter.ai and tl;dv on official pricing, free plans, meeting limits, languages and HIPAA.',
+    date: '2026-12-29',
+    type: 'alt',
+    tools: ['readai', 'fathom', 'fireflies', 'otter', 'tldv'],
+  },
 ];
 
 export const articlesOfType = (...types: ArticleType[]) =>
