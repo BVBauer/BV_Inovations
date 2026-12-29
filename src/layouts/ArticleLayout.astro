@@ -21,6 +21,7 @@ import ToolBadge from '../components/ToolBadge.astro';
 
 interface Props {
   title: string;          // also the <h1> — use one of the three approved title formats
+  seoTitle?: string;      // optional search-result title
   description: string;
   slug: string;           // e.g. "fireflies-vs-otter"
   type: 'comparison' | 'alternatives' | 'review' | 'guide';
@@ -31,7 +32,7 @@ interface Props {
   quickVerdict?: QuickVerdictPicks; // REQUIRED for type 'comparison' (build fails without it)
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
 }
-const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review, quickVerdict } = Astro.props;
+const { title, seoTitle, description, slug, type, tools, datePublished, dateModified, faqs = [], review, quickVerdict } = Astro.props;
 if (type === 'comparison' && !quickVerdict) throw new Error(`Comparison article "${slug}" needs a quickVerdict prop (Best Overall / Best Free-Starter Value / Best for Teams).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
@@ -125,7 +126,7 @@ if (faqs.length) toc.push({ id: 'faq-h', text: 'FAQ' });
 const calcs = articlesOfType('tool');
 const verifiedOn = checkDatesText(toolObjs);
 ---
-<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
+<BaseLayout title={seoTitle ?? title} description={description} ogType="article" jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
   <Disclosure slot="top" />
   <main id="main" class="mx-auto grid max-w-5xl gap-8 px-4 py-6 pb-24 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-6">
     <article class="min-w-0">

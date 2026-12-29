@@ -100,7 +100,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-otter-alternatives-for-sales-teams',
-    title: 'Best Otter Alternatives for Sales Teams (2026)',
+    title: 'Best Otter Alternatives for Sales Teams',
     description: 'Fathom, Read.ai, Fireflies.ai and tl;dv compared for sales teams on CRM sync limits, Salesforce/HubSpot support, seat rules and real per-rep cost.',
     date: '2026-12-09',
     type: 'alt',
