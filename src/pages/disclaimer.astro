@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout title={SITE.name + ' Disclaimer'} description="This site provides general information and opinion, not professional advice. Read about pricing changes, results, and affiliate relationships.">
+  <Disclosure slot="top" />
+  <main id="main" class="prose-article mx-auto max-w-3xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-slate-900">Disclaimer</h1>
+    <p class="text-sm text-slate-500">Last updated: December 28, 2026</p>
+
+    <h2>General information only</h2>
+    <p>The content on {SITE.name}, part of {SITE.network}, including reviews, comparisons, guides, pricing information, and calculators, is general information and editorial opinion. It is not legal, financial, tax, medical, or other professional advice. Reading this site does not create a professional relationship between you and {SITE.name}.</p>
+
+    <h2>Consult a qualified professional</h2>
+    <p>Consult a qualified attorney, tax professional, financial advisor, or other appropriate professional, such as an accredited representative, about your specific situation before acting on anything you read here. You are responsible for your own decisions and for determining whether any product or service is suitable for you. AI-generated meeting transcripts, summaries, and notes can contain errors or omit information. Check important details before relying on them, and consider the privacy and recording-consent requirements that apply to your meetings.</p>
+
+    <h2>Pricing and features change</h2>
+    <p>We try to keep our information accurate and date our pricing checks, but we cannot guarantee that every detail is complete, current, or free of errors. Vendors can change prices, features, limits, free plans, trials, and contract terms at any time. Verify the details on the vendor’s official website and read the vendor’s terms before you buy or sign up.</p>
+
+    <h2>No guarantee of results</h2>
+    <p>We do not guarantee any particular result from using this site or any product mentioned on it. Results, savings, and calculator estimates are illustrative only and will vary depending on your circumstances. Recommendations are our editorial opinions, not a promise that a product will work for you.</p>
+    <p>To the fullest extent permitted by law, {SITE.name} and {SITE.network} are not liable for losses or damages arising from your use of, or reliance on, this site’s content or any third-party product or website. Nothing on this page limits any rights you have that cannot be limited under applicable law.</p>
+
+    <h2>Affiliate relationships</h2>
+    <p>{SITE.name} may earn a commission if you click some links and buy a product or start a paid plan, at no extra cost to you. We do not accept payment for favorable ratings. See our <a href="/affiliate-disclosure/">full affiliate disclosure</a> for details.</p>
+
+    <h2>Third-party websites and trademarks</h2>
+    <p>We link to third-party websites for your convenience. We do not control those websites or their content, products, or policies. All product names and trademarks belong to their respective owners. Mentioning a product does not mean that its owner endorses {SITE.name} or that the owner is affiliated with us.</p>
+
+    <p>Found an error or have a question? Email {SITE.contactEmail}.</p>
+  </main>
+</BaseLayout>

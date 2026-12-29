@@ -6,6 +6,7 @@
  * "Prices verified" badge, automatic table of contents built from the slot's <h2>s (ids added when missing),
  * "Run your own numbers" calculator callout, Related block.
  */
+import DisclaimerNote from '../components/DisclaimerNote.astro';
 import BaseLayout from './BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -168,6 +169,7 @@ const verifiedOn = checkDatesText(toolObjs);
         {faqs.length > 0 && <FAQ items={faqs} />}
         <RelatedArticles slug={slug} type={section.meta} tools={tools} />
       </div>
+      <DisclaimerNote />
     </article>
     <div class="hidden lg:block">
       <div class="sticky top-20 space-y-4">

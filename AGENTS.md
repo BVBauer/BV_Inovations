@@ -17,6 +17,7 @@ Full documentation: https://docs.astro.build
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 
 ## Project conventions
+- Disclaimer: every page must use `BaseLayout`, whose shared `Footer` carries the general-information disclaimer and links to `/disclaimer/`. Articles (reviews, comparisons, pricing) and tools must use the shared article and tool layouts, which automatically add a brief disclaimer note. Daily publishing inherits all of this; do not duplicate, remove, or bypass it. `/disclaimer/` is a legal page, not an article, so it is not listed in `articles.ts`.
 - Every new page must be added to `src/data/articles.ts` (with `type` and `tools`); the homepage list, /comparisons/, /alternatives/, /reviews/, /guides/ and the Related Comparisons & Reviews block update automatically. Only add pages that are live. Plan lives in `docs/KEYWORD_PLAN.md` (mark pages LIVE when published).
 - All CTA links go through `AffiliateLink.astro` / `affiliateUrl()` in `src/config/affiliate.ts`. Never hard-code vendor URLs in pages.
 - Never invent a figure. Every price/limit is a `Fig` in `src/data/tools.ts` with `status` ('verified' | 'verify'), `source` URL and `checked` date. Unconfirmed = `value: null` + `'verify'`. Promotional prices must be labelled as promotions. Note per-seat pricing and minimum seats.

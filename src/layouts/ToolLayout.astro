@@ -1,5 +1,6 @@
 ---
 /** Layout for free calculator pages: BaseLayout + top FTC disclosure, breadcrumbs, WebApplication + FAQPage + BreadcrumbList JSON-LD, FAQ. */
+import DisclaimerNote from '../components/DisclaimerNote.astro';
 import BaseLayout from './BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -57,6 +58,7 @@ const jsonLd = [
       <slot />
       <FAQ items={faqs} />
     </div>
+    <DisclaimerNote />
     <section aria-labelledby="next-h" class="mt-12 border-t border-slate-200 pt-6">
       <h2 id="next-h" class="text-2xl font-bold text-slate-900">Compare the tools head to head</h2>
       <p class="mt-1 text-slate-600">Every comparison uses the same verified prices as this tool.{otherTools.map((a) => <> Also try the <a class="font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-700" href={`/${a.slug}/`}>{a.title.replace(/ \(Free( Tool)?\)$/, '').split(':')[0]}</a>.</>)}</p>
