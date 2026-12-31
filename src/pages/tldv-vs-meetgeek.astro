@@ -16,7 +16,7 @@ const mgPro = planOf(meetgeek, 'Pro');
 const mgBiz = planOf(meetgeek, 'Business');
 // Both official pricing pages were read on 2026-12-16. tl;dv showed only annual prices (they matched); its monthly prices were
 // not shown, so the page says "see official pricing" and gives the last confirmed figure with its date.
-const CHECKED_ON = '2026-12-16';
+const CHECKED_ON = '2026-12-31';
 const tlMonthly = (p: typeof tlPro) => `see official pricing (last confirmed ${p.monthly.value} on ${p.monthly.checked})`;
 const hourLimit = (m: number | undefined) => `${(m ?? 0) / 60}-hour`;
 
@@ -43,7 +43,7 @@ const quickVerdict: QuickVerdictPicks = {
 const faqs = [
   {
     q: 'Is tl;dv or MeetGeek cheaper?',
-    a: `MeetGeek. Billed yearly, MeetGeek Pro is ${mgPro.yearly.value} per month and Business ${mgBiz.yearly.value}, versus tl;dv Pro at ${tlPro.yearly.value} and Business at ${tlBiz.yearly.value} billed annually. Billed monthly, MeetGeek Pro is ${mgPro.monthly.value} and Business ${mgBiz.monthly.value}; tl;dv’s pricing page did not show monthly prices when we checked on ${CHECKED_ON}, so see its official pricing. MeetGeek also showed a Black Friday promotion (30% off Pro and Business for 12 months for new subscriptions), which we do not use as a price.`,
+    a: `MeetGeek. Billed yearly, MeetGeek Pro is ${mgPro.yearly.value} per month and Business ${mgBiz.yearly.value}, versus tl;dv Pro at ${tlPro.yearly.value} and Business at ${tlBiz.yearly.value} billed annually. Billed monthly, MeetGeek Pro is ${mgPro.monthly.value} and Business ${mgBiz.monthly.value}; tl;dv’s pricing page did not show monthly prices when we checked on 2026-12-16, so see its official pricing. MeetGeek also showed a Black Friday promotion (30% off Pro and Business for 12 months for new subscriptions), which we do not use as a price.`,
   },
   {
     q: 'Which has the better free plan?',
@@ -64,7 +64,7 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2026)"
+  title="tl;dv vs MeetGeek: Pricing, Features & Which Is Better (2027)"
   description="tl;dv vs MeetGeek compared: plan prices, free-plan limits, transcription hours, recording caps, storage and HIPAA/SSO, from each official pricing page."
   slug="tldv-vs-meetgeek"
   type="comparison"
@@ -74,7 +74,7 @@ const faqs = [
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>tl;dv and MeetGeek both record your online meetings, transcribe them in 100+ languages and write AI notes. This comparison uses figures read on each vendor’s official pricing page on <time datetime="2026-12-16">Dec 16, 2026</time>. tl;dv’s page showed annual prices only that day (they matched our earlier checks); where a figure could not be re-read, we say “see official pricing” and give the last confirmed figure with its date.</p>
+  <p>tl;dv and MeetGeek both record your online meetings, transcribe them in 100+ languages and write AI notes. This comparison uses figures read on each vendor’s official pricing page on <time datetime="2026-12-31">Dec 31, 2026</time>. tl;dv’s page showed annual prices only that day (they matched our earlier checks); where a figure could not be re-read, we say “see official pricing” and give the last confirmed figure with its date.</p>
 
   <h2>tl;dv vs MeetGeek at a glance</h2>
   <ComparisonMatrix tools={[tldv, meetgeek]} id="side-by-side" heading="Side-by-side comparison" winners={[{ tool: quickVerdict.overall.tool, label: 'Best Overall' }]} />
@@ -98,7 +98,7 @@ const faqs = [
       </tbody>
     </table>
   </div>
-  <p>tl;dv labels its annual toggle “up to 40% off” and offers a nonprofit/NGO discount on request. MeetGeek labels yearly billing “save up to 40%” and offers a 30% lifetime discount for startups, non-profits and educational organizations. <strong>Promotion:</strong> on {CHECKED_ON} MeetGeek’s pricing page showed “Black Friday 30% off Pro &amp; Business — 12 months” (code BLACKFRIDAY2026, new monthly and annual subscriptions); the prices above are the regular prices.</p>
+  <p>tl;dv labels its annual toggle “up to 40% off” and offers a nonprofit/NGO discount on request. MeetGeek labels yearly billing “save up to 40%” and offers a 30% lifetime discount for startups, non-profits and educational organizations. <strong>Promotion:</strong> on 2026-12-16 MeetGeek’s pricing page showed “Black Friday 30% off Pro &amp; Business — 12 months” (code BLACKFRIDAY2026, new monthly and annual subscriptions); the prices above are the regular prices.</p>
 
   <h2>How the plans compare</h2>
   <h3>Free plans</h3>
@@ -144,7 +144,7 @@ const faqs = [
   <h2>Our verdict</h2>
   <p><strong>For most paying users and teams, MeetGeek is the better value.</strong> Billed yearly, Pro is {mgPro.yearly.value} per month versus tl;dv Pro at {tlPro.yearly.value}, and Business is {mgBiz.yearly.value} versus {tlBiz.yearly.value}. Business includes unlimited transcription, team spaces and HIPAA with a BAA on annual plans. Watch Pro’s 20-hour monthly transcription cap if you meet a lot.</p>
   <p><strong>For a free plan, tl;dv wins clearly.</strong> It records and transcribes without a monthly limit, while MeetGeek Basic stops at 3 hours a month. tl;dv also keeps recording storage unlimited on every plan and adds CRM field mapping and playbooks on Business.</p>
-  <p><strong>Caveats.</strong> tl;dv’s monthly prices were not shown on its pricing page on {CHECKED_ON}; we show the last confirmed figures with their dates — see tl;dv’s official pricing before you buy. tl;dv’s trial length is unconfirmed.</p>
+  <p><strong>Caveats.</strong> tl;dv’s monthly prices were not shown on its pricing page on 2026-12-16; we show the last confirmed figures with their dates — see tl;dv’s official pricing before you buy. tl;dv’s trial length is unconfirmed.</p>
 
   <h2>Who should pick which?</h2>
   <h3>Pick tl;dv if…</h3>

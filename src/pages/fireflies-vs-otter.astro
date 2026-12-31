@@ -25,8 +25,8 @@ const hours = (m: number | undefined) => `${(m ?? 0) / 60} hours`;
 const ffSrc = fireflies.pricingUrl;
 const otSrc = otter.pricingUrl;
 // Both official pricing pages were re-read on 2026-12-15 (VERIFIED_UPDATES_DEC15 in tools.ts): no price changed.
-const RECHECK = '2026-12-15';
-const RECHECK_LABEL = 'Dec 15, 2026';
+const RECHECK = '2026-12-31';
+const RECHECK_LABEL = 'Dec 31, 2026';
 const perMo = (val: string | null | undefined) => (val && val.startsWith('$') ? `${val.split(' (')[0].replace(/ per (seat|user)$/, '')}/mo` : val ?? 'See official pricing');
 const sideBySide = [
   { level: 'Free plan', ff: `Free: ${ffFree.monthly.value}`, ffNote: '400 mins storage per team, 2-hour recordings', ot: `Basic: ${otter.plans[0].monthly.value}`, otNote: '300 mins a month, 30 mins per conversation' },
@@ -82,7 +82,7 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Fireflies vs Otter: Pricing, Features & Which Is Better (2026)"
+  title="Fireflies vs Otter: Pricing, Features & Which Is Better (2027)"
   description="Fireflies.ai and Otter.ai compared side by side with plan prices, free-tier limits, meeting-length caps and compliance — using only figures read from each vendor’s pricing page."
   slug="fireflies-vs-otter"
   type="comparison"
@@ -125,7 +125,7 @@ const faqs = [
   <h3>Reading Otter’s prices correctly</h3>
   <ul>
     <li><strong>The annual prices are regular prices.</strong> {otPro.yearly.value?.split(' (')[0]} for Pro ($99.96 a year) and {otBiz.yearly.value} for Business, billed annually, are Otter’s regular annual prices (confirmed {otter.checked}).</li>
-    <li><strong>A new annual sale banner appeared on {RECHECK_LABEL}.</strong> Otter’s site showed “2027 Head Start Sale: 40% off Pro annual and Business annual” (subject to its promotional offer terms, no end date shown). The plan cards still list {otPro.yearly.value?.split(' (')[0]} and {otBiz.yearly.value} with “save 51%” and “save 33%”, so we list those regular prices and don’t calculate a sale price. Lower asterisked Pro prices on the page apply only with an India-issued credit card.</li>
+    <li><strong>A new annual sale banner appeared on Dec 15, 2026.</strong> Otter’s site showed “2027 Head Start Sale: 40% off Pro annual and Business annual” (subject to its promotional offer terms, no end date shown). The plan cards still list {otPro.yearly.value?.split(' (')[0]} and {otBiz.yearly.value} with “save 51%” and “save 33%”, so we list those regular prices and don’t calculate a sale price. Lower asterisked Pro prices on the page apply only with an India-issued credit card.</li>
     <li><strong>Business monthly:</strong> {otBiz.monthly.value} regularly; promotion: “20% off for 3 months” ($24 per user) on monthly billing. The page’s footnote “Offer valid for first-time subscribers only” isn’t tied to a specific price, so expect it may apply to new subscribers only.</li>
   </ul>
 

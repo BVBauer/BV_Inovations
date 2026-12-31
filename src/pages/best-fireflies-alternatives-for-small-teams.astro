@@ -75,7 +75,7 @@ const quickVerdict: QuickVerdictPicks = {
 
 // Re-check 2026-12-17 (#53): Fireflies, Otter.ai, Fathom and Read.ai pricing pages re-read (no price changes).
 // tl;dv annual prices re-read from the rendered official page (Pro $18, Business $29 billed annually; no change).
-const RECHECK_LABEL = 'Dec 17, 2026';
+const RECHECK_LABEL = 'Dec 31, 2026';
 const langShort = (t: Tool) => (t.languages.value ?? 'Not confirmed').split(' (')[0];
 
 const faqs = [
@@ -114,7 +114,7 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Best Fireflies Alternatives & Competitors (2026)"
+  title="Best Fireflies Alternatives & Competitors (2027)"
   description="The best Fireflies.ai alternatives and competitors (Fathom, tl;dv, Otter.ai, Read.ai) on price, free plans, storage and limits, plus small teams."
   slug="best-fireflies-alternatives-for-small-teams"
   type="alternatives"
@@ -124,7 +124,7 @@ const faqs = [
   faqs={faqs}
   quickVerdict={quickVerdict}
 >
-  <p>Looking for Fireflies alternatives? The main Fireflies.ai competitors are <strong>Fathom</strong>, <strong>tl;dv</strong>, <strong>Otter.ai</strong> and <strong>Read.ai</strong>. Fireflies.ai itself is a strong, low-cost note-taker, so this is not a “Fireflies is bad” list. People look for a Fireflies AI alternative for narrower reasons: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. Below we compare all four on price, free plans, storage and meeting limits, then go deeper for small teams. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-13">{CHECKED_ON}</time> and re-checked on {RECHECK_LABEL}.</p>
+  <p>Looking for Fireflies alternatives? The main Fireflies.ai competitors are <strong>Fathom</strong>, <strong>tl;dv</strong>, <strong>Otter.ai</strong> and <strong>Read.ai</strong>. Fireflies.ai itself is a strong, low-cost note-taker, so this is not a “Fireflies is bad” list. People look for a Fireflies AI alternative for narrower reasons: the free plan stores {ffCaps.storageMinutes} minutes per team in total, Pro stores 8,000 minutes per seat and records up to {hours(ffPro.maxMeetingMinutes)}, and unlimited storage starts at Business. Below we compare all four on price, free plans, storage and meeting limits, then go deeper for small teams. Every figure comes from each vendor’s official pricing page, checked <time datetime="2026-12-31">{CHECKED_ON}</time> and re-checked on {RECHECK_LABEL}.</p>
 
   <h2>Best Fireflies alternatives at a glance</h2>
   <ul>

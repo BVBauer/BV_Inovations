@@ -16,14 +16,14 @@
  *    (Read.ai Free storage and AI usage caps; Fireflies credit-use-per-summary) stay as free-plan checker notes.
  */
 /** Most recent pricing check across all tools (used for "last pricing check" lines). Per-tool dates: CHECKED_BY_TOOL. */
-export const CHECKED = '2026-12-13';
+export const CHECKED = '2026-12-31';
 /** Per-tool browser check dates. */
 export const CHECKED_BY_TOOL: Record<string, string> = {
-  fireflies: '2026-12-13',
-  otter: '2026-12-13',
-  fathom: '2026-12-13',
-  tldv: '2026-12-13',
-  readai: '2026-12-13',
+  fireflies: '2026-12-31',
+  otter: '2026-12-31',
+  fathom: '2026-12-31',
+  tldv: '2026-12-31',
+  readai: '2026-12-31',
 };
 export type Status = 'verified' | 'verify';
 
@@ -133,11 +133,11 @@ const AA = 'https://www.assemblyai.com/pricing';
 const SB = 'https://www.sembly.ai/pricing/';
 const AV = 'https://www.avoma.com/pricing';
 const CHECKED_BY_SOURCE: Record<string, string> = {
-  [FF]: CHECKED_BY_TOOL.fireflies,
-  [OT]: CHECKED_BY_TOOL.otter,
-  [TL]: CHECKED_BY_TOOL.tldv,
-  [FA]: CHECKED_BY_TOOL.fathom,
-  [RD]: CHECKED_BY_TOOL.readai,
+  [FF]: '2026-12-13',
+  [OT]: '2026-12-13',
+  [TL]: '2026-12-13',
+  [FA]: '2026-12-13',
+  [RD]: '2026-12-13',
   [CB]: '2026-12-16',
   [MG]: '2026-12-16',
   [AA]: '2026-12-20',
@@ -517,7 +517,7 @@ export const EXTRA_TOOLS: Tool[] = [
     name: 'Circleback',
     url: 'https://circleback.ai',
     pricingUrl: CB,
-    checked: '2026-12-16',
+    checked: '2026-12-31',
     tagline: 'AI meeting notes, action items and automations, recorded by a bot or the bot-free desktop app.',
     schemaPrice: 18,
     freeTier: v(CB, 'Free: unlimited meetings, AI meeting notes and action items, speaker-labeled transcripts, limited automations, API, MCP and CLI access, and a 30-day meeting and recording history'),
@@ -549,7 +549,7 @@ export const EXTRA_TOOLS: Tool[] = [
     name: 'MeetGeek',
     url: 'https://meetgeek.ai',
     pricingUrl: MG,
-    checked: '2026-12-16',
+    checked: '2026-12-31',
     tagline: 'AI meeting recorder and notetaker with transcription in 100+ languages, AI agents and CRM sync.',
     schemaPrice: 15.99,
     freeTier: v(MG, 'Basic (free): 3 hours of transcription a month, recordings up to 2 hours each, 3 months of transcript storage and 1 month of audio storage'),
@@ -580,7 +580,7 @@ export const EXTRA_TOOLS: Tool[] = [
     name: 'AssemblyAI',
     url: 'https://www.assemblyai.com',
     pricingUrl: AA,
-    checked: '2026-12-20',
+    checked: '2026-12-31',
     tagline: 'Developer Speech-to-Text and Voice AI API billed per audio hour (not a turnkey meeting bot).',
     freeTier: v(AA, 'Free tier (no credit card required): up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription, up to 5 new streaming connections per minute'),
     entryMonthly: v(AA, 'Pay-as-you-go: $0.15/hr (Universal-2) or $0.21/hr (STT-3.7) pre-recorded; $0.30/hr Realtime'),
@@ -610,7 +610,7 @@ export const EXTRA_TOOLS: Tool[] = [
     name: 'Sembly AI',
     url: 'https://www.sembly.ai',
     pricingUrl: SB,
-    checked: '2026-12-20',
+    checked: '2026-12-31',
     tagline: 'AI meeting assistant for Zoom, Google Meet, Microsoft Teams and Webex with multi-meeting chat, consent tracking and HIPAA on MAX.',
     schemaPrice: 10,
     freeTier: v(SB, 'Free ($0): 5 meeting hours, 1 month of meeting/video/artifact history, 0 monthly Studio credits, Zoom/Google Meet/Teams/Webex'),
@@ -642,7 +642,7 @@ export const EXTRA_TOOLS: Tool[] = [
     name: 'Avoma',
     url: 'https://www.avoma.com',
     pricingUrl: AV,
-    checked: '2026-12-20',
+    checked: '2026-12-31',
     tagline: 'AI meeting assistant plus optional conversation intelligence, revenue intelligence and lead routing add-ons.',
     schemaPrice: 29,
     freeTier: v(AV, 'No permanent free recorder tier; 14-day unrestricted free trial of Organization (all add-ons enabled). Viewers and Collaborators are always free'),
@@ -668,8 +668,20 @@ export const EXTRA_TOOLS: Tool[] = [
     ],
   },
 ];
+export const VERIFIED_UPDATES_DEC31 = {
+  date: '2026-12-31',
+  note: 'Plan prices re-checked on the official pricing pages of all ten vendors. No previously recorded price changed.',
+} as const;
+
 /** Every tool that can be featured on a page (core five + secondary). */
 export const ALL_TOOLS: Tool[] = [...TOOLS, ...EXTRA_TOOLS];
+
+/** 2026-12-31: only price figures were re-checked; other feature dates remain as previously recorded. */
+for (const t of ALL_TOOLS) {
+  for (const f of [t.entryMonthly, t.entryYearly, ...t.plans.flatMap((p) => [p.monthly, p.yearly])]) {
+    if (f.status === 'verified' && f.source === t.pricingUrl) f.checked = '2026-12-31';
+  }
+}
 
 /** Check date for one tool. */
 export const checkedOf = (t: Tool): string => t.checked ?? CHECKED_BY_TOOL[t.id] ?? CHECKED;

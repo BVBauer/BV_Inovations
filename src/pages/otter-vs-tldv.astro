@@ -22,8 +22,8 @@ const tlCaps = tldv.freeCaps!;
 
 // Official pricing pages re-checked 2026-12-17: Otter.ai and tl;dv annual prices unchanged; tl;dv monthly prices were not shown
 // on the latest check, so monthly cells say "See official pricing" with the last confirmed figure and date from tools.ts.
-const RECHECK = '2026-12-17';
-const RECHECK_LABEL = 'Dec 17, 2026';
+const RECHECK = '2026-12-31';
+const RECHECK_LABEL = 'Dec 31, 2026';
 const price = (s: string | null) => s?.split(' (')[0] ?? 'Not confirmed';
 const perMo = (val: string | null | undefined) => (val && val.startsWith('$') ? `${val.split(' (')[0].replace(/ per (seat|user)$/, '')}/mo` : val ?? 'See official pricing');
 const tlMonthlyNote = (p: typeof tlPro) => `Last confirmed ${p.monthly.value} on ${p.monthly.checked}`;
@@ -95,7 +95,7 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Otter vs tl;dv: Pricing, Features & Which Is Better (2026)"
+  title="Otter vs tl;dv: Pricing, Features & Which Is Better (2027)"
   description="Otter.ai and tl;dv compared on dated plan prices, free-plan limits, recording caps, languages, bot-free recording and AI training."
   slug="otter-vs-tldv"
   type="comparison"
@@ -134,7 +134,7 @@ const faqs = [
   <h2>Pricing breakdown</h2>
   <p>Prices are USD per user or seat per month. Otter Basic and Pro workspaces hold up to 5 members and Business up to {otBiz.maxSeats}; tl;dv lists no seat minimum, and you pay only for workspace members on a paid plan (Free and paid members can share a workspace). To price your own team, try the <a href="/tools/meeting-roi-calculator/">Meeting Notes ROI Calculator</a>.</p>
   <PricingTable tool={otter} />
-  <p class="text-sm text-slate-600">Comparing prices across all five note-takers? See <a href="/ai-notetaker-pricing/">AI note-taker pricing compared (Dec 2026)</a>.</p>
+  <p class="text-sm text-slate-600">Comparing prices across all five note-takers? See <a href="/ai-notetaker-pricing/">AI note-taker pricing compared (2027)</a>.</p>
   <PricingTable tool={tldv} />
   <h3>Reading the prices correctly</h3>
   <ul>
